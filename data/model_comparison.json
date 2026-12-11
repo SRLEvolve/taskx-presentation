@@ -1,0 +1,70 @@
+[
+  {
+    "label": "Astra (all campaigns)",
+    "n_valid_nonzero": 65,
+    "step_len_median": 3.892,
+    "step_len_iqr": [
+      2.417,
+      5.591
+    ],
+    "sibling_cos_5seed_mean": 0.0714,
+    "prop_group_share": {
+      "Palm geometry": 0.1746,
+      "Thumb & opposition": 0.2892,
+      "Finger tips & reach": 0.2523,
+      "Topology & actuators": 0.1857,
+      "Range & mass": 0.0982
+    }
+  },
+  {
+    "label": "Astra (hubs 0f08+6f45)",
+    "n_valid_nonzero": 20,
+    "step_len_median": 5.239,
+    "step_len_iqr": [
+      3.567,
+      5.834
+    ],
+    "sibling_cos_5seed_mean": 0.0237,
+    "prop_group_share": {
+      "Palm geometry": 0.0896,
+      "Thumb & opposition": 0.3124,
+      "Finger tips & reach": 0.2679,
+      "Topology & actuators": 0.2277,
+      "Range & mass": 0.1024
+    }
+  },
+  {
+    "label": "gpt-5.6-luna (e3)",
+    "n_valid_nonzero": 55,
+    "step_len_median": 3.219,
+    "step_len_iqr": [
+      2.671,
+      3.853
+    ],
+    "sibling_cos_5seed_mean": 0.2976,
+    "prop_group_share": {
+      "Palm geometry": 0.0,
+      "Thumb & opposition": 0.5205,
+      "Finger tips & reach": 0.3063,
+      "Topology & actuators": 0.1225,
+      "Range & mass": 0.0506
+    }
+  },
+  {
+    "label": "gpt-6.2-sol (e3)",
+    "n_valid_nonzero": 45,
+    "step_len_median": 1.944,
+    "step_len_iqr": [
+      0.305,
+      3.147
+    ],
+    "sibling_cos_5seed_mean": 0.2795,
+    "prop_group_share": {
+      "Palm geometry": 0.0295,
+      "Thumb & opposition": 0.3074,
+      "Finger tips & reach": 0.4322,
+      "Topology & actuators": 0.1491,
+      "Range & mass": 0.0819
+    }
+  }
+]

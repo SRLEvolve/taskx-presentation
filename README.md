@@ -1,11 +1,24 @@
-# Task X · Astra and the ORCA hand
+# Task X · Astra vs. Sol vs. Luna and the ORCA evolution replay
 
 Open [index.html](index.html) locally after downloading the folder. All media and links work offline. GitHub shows HTML source, so download the files to use the interactive controls.
 
+- [Interactive model comparison](comparison.html) separates first-attempt validity and edit size from campaign search behavior.
 - [13.5-second video for slides](figs/astra_replay.mp4)
 - [Interactive evolution replay](replay.html) follows 0f08 → 6f45 → 2214 → f928.
 - [Palm geometry and validity explorer](lab.html) lets you adjust the clearance region and compare 3,600 random mutation trials with and without repair.
 - [Four talk figures and six exploratory figures](figs/)
+
+## Astra vs. Sol vs. Luna
+
+| Model | First attempts passing | Median valid first edit | Median search edit | Sibling cosine | Palm share |
+|---|---:|---:|---:|---:|---:|
+| Astra | 18/29 | 2.71 | 5.24 | 0.024 | 9.0% |
+| Sol | 45/66 | 1.94 | 1.94 | 0.280 | 3.0% |
+| Luna | 55/90 | 3.22 | 3.22 | 0.298 | 0.0% |
+
+The first two columns use the [first-attempt benchmark](data/validity_sweep.json). The final three use [20 Astra edits at two campaign parents and 45 Sol and 55 Luna offline edits](data/model_comparison.json). Astra’s campaign edits can include feedback. The original slide uses all 65 Astra edits for its 17% palm figure. Edit size is 64-dimensional VAE distance. Sibling cosine measures average directional alignment.
+
+[Comparison slide with rendered hands](figs/slide1_how_astra_searches.png) · [Validity sweep](figs/slide4_validity_vs_edit_size.png)
 
 ## What changed?
 
