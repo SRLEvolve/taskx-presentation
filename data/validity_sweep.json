@@ -1,0 +1,327 @@
+{
+ "sweep": {
+  "raw": [
+   {
+    "tag": "k1_s1.0",
+    "label": "1 edit (1\u00d7)",
+    "k_ops": 1,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 246,
+    "valid_rate": 0.82,
+    "step_median": 0.244,
+    "step_iqr": [
+     0.065,
+     2.719
+    ],
+    "stages": {
+     "done": 246,
+     "static": 34,
+     "schema": 14,
+     "buildability": 6
+    }
+   },
+   {
+    "tag": "k2_s1.0",
+    "label": "2 edits (1\u00d7)",
+    "k_ops": 2,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 196,
+    "valid_rate": 0.6533,
+    "step_median": 2.792,
+    "step_iqr": [
+     0.396,
+     3.949
+    ],
+    "stages": {
+     "static": 63,
+     "schema": 24,
+     "done": 196,
+     "buildability": 17
+    }
+   },
+   {
+    "tag": "k3_s1.0",
+    "label": "3 edits (1\u00d7)",
+    "k_ops": 3,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 147,
+    "valid_rate": 0.49,
+    "step_median": 3.859,
+    "step_iqr": [
+     1.787,
+     4.961
+    ],
+    "stages": {
+     "static": 85,
+     "schema": 49,
+     "done": 147,
+     "buildability": 19
+    }
+   },
+   {
+    "tag": "k5_s1.0",
+    "label": "5 edits (1\u00d7)",
+    "k_ops": 5,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 111,
+    "valid_rate": 0.37,
+    "step_median": 4.963,
+    "step_iqr": [
+     3.797,
+     5.958
+    ],
+    "stages": {
+     "static": 103,
+     "done": 111,
+     "schema": 69,
+     "buildability": 17
+    }
+   },
+   {
+    "tag": "k5_s1.5",
+    "label": "5 edits (1.5\u00d7)",
+    "k_ops": 5,
+    "scale": 1.5,
+    "n_trials": 300,
+    "n_valid": 86,
+    "valid_rate": 0.2867,
+    "step_median": 5.413,
+    "step_iqr": [
+     4.377,
+     6.578
+    ],
+    "stages": {
+     "schema": 85,
+     "static": 105,
+     "buildability": 24,
+     "done": 86
+    }
+   },
+   {
+    "tag": "k5_s2.5",
+    "label": "5 edits (2.5\u00d7)",
+    "k_ops": 5,
+    "scale": 2.5,
+    "n_trials": 300,
+    "n_valid": 63,
+    "valid_rate": 0.21,
+    "step_median": 6.22,
+    "step_iqr": [
+     5.54,
+     7.732
+    ],
+    "stages": {
+     "buildability": 27,
+     "static": 101,
+     "schema": 109,
+     "done": 63
+    }
+   }
+  ],
+  "repaired": [
+   {
+    "tag": "k1_s1.0",
+    "label": "1 edit (1\u00d7)",
+    "k_ops": 1,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 242,
+    "valid_rate": 0.8067,
+    "step_median": 0.49,
+    "step_iqr": [
+     0.327,
+     3.033
+    ],
+    "stages": {
+     "done": 242,
+     "static": 58
+    }
+   },
+   {
+    "tag": "k2_s1.0",
+    "label": "2 edits (1\u00d7)",
+    "k_ops": 2,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 216,
+    "valid_rate": 0.72,
+    "step_median": 2.691,
+    "step_iqr": [
+     0.481,
+     3.879
+    ],
+    "stages": {
+     "done": 216,
+     "static": 83,
+     "buildability": 1
+    }
+   },
+   {
+    "tag": "k3_s1.0",
+    "label": "3 edits (1\u00d7)",
+    "k_ops": 3,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 204,
+    "valid_rate": 0.68,
+    "step_median": 3.248,
+    "step_iqr": [
+     1.083,
+     4.545
+    ],
+    "stages": {
+     "done": 204,
+     "static": 96
+    }
+   },
+   {
+    "tag": "k5_s1.0",
+    "label": "5 edits (1\u00d7)",
+    "k_ops": 5,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 155,
+    "valid_rate": 0.5167,
+    "step_median": 4.481,
+    "step_iqr": [
+     3.24,
+     5.982
+    ],
+    "stages": {
+     "done": 155,
+     "static": 143,
+     "buildability": 2
+    }
+   },
+   {
+    "tag": "k5_s1.5",
+    "label": "5 edits (1.5\u00d7)",
+    "k_ops": 5,
+    "scale": 1.5,
+    "n_trials": 300,
+    "n_valid": 127,
+    "valid_rate": 0.4233,
+    "step_median": 5.054,
+    "step_iqr": [
+     3.805,
+     6.036
+    ],
+    "stages": {
+     "static": 169,
+     "done": 127,
+     "buildability": 4
+    }
+   },
+   {
+    "tag": "k5_s2.5",
+    "label": "5 edits (2.5\u00d7)",
+    "k_ops": 5,
+    "scale": 2.5,
+    "n_trials": 300,
+    "n_valid": 98,
+    "valid_rate": 0.3267,
+    "step_median": 5.823,
+    "step_iqr": [
+     4.772,
+     6.867
+    ],
+    "stages": {
+     "done": 98,
+     "static": 200,
+     "buildability": 2
+    }
+   }
+  ]
+ },
+ "llms": [
+  {
+   "model": "gpt-6.2-sol",
+   "label": "Sol (first try)",
+   "n_trials": 66,
+   "n_valid": 45,
+   "valid_rate": 0.6818,
+   "step_median": 1.944,
+   "step_iqr": [
+    0.305,
+    3.147
+   ],
+   "stages": {
+    "done": 45,
+    "schema": 10,
+    "t0static": 7,
+    "build": 4
+   },
+   "valid_small_ops": 0.733,
+   "n_small_ops": 60,
+   "valid_large_ops": 0.167,
+   "n_large_ops": 6
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "label": "Luna (first try)",
+   "n_trials": 90,
+   "n_valid": 55,
+   "valid_rate": 0.6111,
+   "step_median": 3.219,
+   "step_iqr": [
+    2.671,
+    3.853
+   ],
+   "stages": {
+    "done": 55,
+    "schema": 3,
+    "t0static": 13,
+    "build": 19
+   },
+   "valid_small_ops": 0.618,
+   "n_small_ops": 89,
+   "valid_large_ops": 0.0,
+   "n_large_ops": 1
+  },
+  {
+   "model": "astra first try",
+   "label": "Astra (first try)",
+   "n_trials": 29,
+   "n_valid": 18,
+   "valid_rate": 0.6207,
+   "step_median": 2.705,
+   "step_iqr": [
+    0.789,
+    4.632
+   ],
+   "stages": {
+    "schema": 8,
+    "build": 1,
+    "t0static": 2,
+    "done": 18
+   },
+   "valid_small_ops": 0.727,
+   "n_small_ops": 22,
+   "valid_large_ops": 0.286,
+   "n_large_ops": 7
+  },
+  {
+   "model": "astra (loop)",
+   "label": "Astra (+ repair loop)",
+   "n_trials": 30,
+   "n_valid": 30,
+   "valid_rate": 1.0,
+   "step_median": 3.513,
+   "step_iqr": [
+    2.385,
+    5.462
+   ],
+   "stages": {
+    "done": 30
+   },
+   "valid_small_ops": 1.0,
+   "n_small_ops": 20,
+   "valid_large_ops": 1.0,
+   "n_large_ops": 10
+  }
+ ]
+}

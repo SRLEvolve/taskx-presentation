@@ -1,0 +1,374 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Inside Astra • ORCA</title>
+<style>
+body{max-width:880px;margin:10px auto;font:15px/1.45 var(--font-sans,system-ui);color:var(--foreground,#203040)}*{box-sizing:border-box}h2{font-size:clamp(22px,4vw,30px);line-height:1.12;letter-spacing:-.04em;margin:6px 0 12px}p{margin:9px 0 15px}small,.tag{font:11px/1.5 var(--font-mono,monospace);letter-spacing:.05em}.tag{color:var(--info,#087d88);font-weight:bold}section{background:radial-gradient(ellipse at 42% 41%,#193649,#08131e 75%);color:#effaff;padding:16px;border-radius:var(--radius,14px)}button{font:inherit;font-size:13px;cursor:pointer;padding:8px 4px;color:inherit;background:transparent;border:1px solid #879eac66;border-radius:7px;flex:1}button:hover{border-color:#28b6ab}button.on{background:#70efcf;color:#06282c;font-weight:700}.row{display:flex;align-items:center;gap:6px}canvas{width:100%;height:300px;cursor:grab;touch-action:none;display:block}input{flex:1;min-width:0;accent-color:#17bc9f}.stats{display:flex;justify-content:space-around;text-align:center;border-top:1px solid #6789a155;padding:10px 0}.stats b{display:block;font-size:23px;letter-spacing:-.04em}article{margin-top:30px}#dots{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;margin:16px 0}i{border-radius:2px;height:10px}.bar{display:flex;height:15px;overflow:hidden;border-radius:4px;flex:1}.bar i{height:100%;border-radius:0}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}.legend b:before{content:'● ';color:var(--c)}.model{margin:12px 0;font-size:13px}.model strong{width:50px}.model span{width:78px;text-align:right}summary{cursor:pointer}details{font-size:13px;margin:12px 0}#quote{color:#a9c5d7;text-align:center;font-size:14px;margin-top:8px} @media(max-width:480px){canvas{height:245px}.stats b{font-size:18px}small{font-size:10px}#dots{gap:2px}button{font-size:12px}}
+</style>
+<div class=tag>01 / ORCA &nbsp; · &nbsp; PALM GEOMETRY</div>
+<h2>“Recessed palm unchanged.”</h2>
+<p>Astra kept every original palm part. Then it added a mount that reached 44 mm into the space in front of the palm.</p>
+<section>
+<div class=row id=hands></div>
+<div id=quote></div><canvas id=view></canvas>
+<div class=stats><div><small>FITNESS ± SE</small><b id=fit></b></div><div><small>OVERLAP</small><b style="color:#ff986c" id=vol></b></div><div><small>BOX FILLED</small><b id=pct></b></div></div>
+<div class=row><small>BOX TOP</small><input aria-label="Clearance box top" id=topZ type=range min=50 max=70 value=65><small id=mm></small><button style="flex:0 0 60px" id=reset>Reset</button></div>
+</section>
+<p><b>Try 60 mm.</b> The orange overlap vanishes for f928 but remains for 4fa9. Which design blocks more space depends on where the grasp happens.</p>
+<details><summary>How the measurement works</summary>Drag to rotate. Blue shows the original palm hulls, gold the added part and orange its intersection with the mint box. The box spans x = ±20 mm, y = 0–48 mm and z = 25 mm to the slider height. Intersections use exact box dimensions from the specs. Earlier grid estimates of 42 and 22 mm correspond to exact mount fronts of 44 and 24 mm. The box is a geometric proxy. No contact or causal effect on fitness is established.</details>
+<article><div class=tag>02 / RANDOM MUTATIONS &nbsp; · &nbsp; 3,600 TRIALS</div><h2>How hard can you push a design?</h2>
+<div class=row id=levels></div>
+<div class=row style="margin-top:12px"><b id=rate style="font-size:30px"></b><span id=count></span><label style="margin-left:auto"><input type=checkbox id=repair> Repair</label></div>
+<div id=dots></div><div class=legend id=key></div>
+<p id=dist></p>
+<small>Each square is one trial, grouped by outcome. Repair uses a separate sample. The final two settings change mutation strength and type mix.</small></article>
+<article><div class=tag>03 / FIRST ATTEMPTS</div><h2>Similar pass rates, different failures</h2><div id=models></div><div class=legend id=key2></div>
+<p>Of Astra’s 11 failures, 8 stopped at schema checks. Of Luna’s 35 failures, 32 reached build or static checks. Earlier rejection can hide later problems.</p>
+<details><summary>What about larger patches?</summary>With four or more JSON operations, Astra passed 2/7, Sol 1/6 and Luna 0/1. These samples are too small to rank models. JSON operation counts and random mutation counts measure different things. Passing validation says nothing about grasp performance.</details></article>
+<script>
+const H={"2214": [[[[-24.0, -20.0, 0], [24.0, -20.0, 0], [45.0, -20.0, 25.0], [40.0, -20.0, 75.0], [-40.0, -20.0, 80.0], [-45.0, -20.0, 25.0], [-24.0, -7.0, 0], [24.0, -7.0, 0], [45.0, -7.0, 25.0], [40.0, -7.0, 75.0], [-40.0, -7.0, 80.0], [-45.0, -7.0, 25.0]], [[-43.0, -20.0, 27.5], [-23.0, -20.0, 27.5], [-43.0, 10.0, 27.5], [-23.0, 10.0, 27.5], [-43.0, -20.0, 43.5], [-23.0, -20.0, 43.5], [-43.0, 10.0, 43.5], [-23.0, 10.0, 43.5]], [[-39.5, -20.0, 65.4], [-21.5, -20.0, 65.4], [-39.5, 4.0, 65.4], [-21.5, 4.0, 65.4], [-39.5, -20.0, 80.4], [-21.5, -20.0, 80.4], [-39.5, 4.0, 80.4], [-21.5, 4.0, 80.4]], [[-13.4, -20.0, 71.2], [0.6, -20.0, 71.2], [-13.4, 4.0, 71.2], [0.6, 4.0, 71.2], [-13.4, -20.0, 87.2], [0.6, -20.0, 87.2], [-13.4, 4.0, 87.2], [0.6, 4.0, 87.2]]], 1.513436619339003, 0.07382580329464526], "4fa9": [[[[-24.0, -20.0, 0], [24.0, -20.0, 0], [45.0, -20.0, 25.0], [40.0, -20.0, 75.0], [-40.0, -20.0, 80.0], [-45.0, -20.0, 25.0], [-24.0, -7.0, 0], [24.0, -7.0, 0], [45.0, -7.0, 25.0], [40.0, -7.0, 75.0], [-40.0, -7.0, 80.0], [-45.0, -7.0, 25.0]], [[-43.0, -20.0, 27.5], [-23.0, -20.0, 27.5], [-43.0, 10.0, 27.5], [-23.0, 10.0, 27.5], [-43.0, -20.0, 43.5], [-23.0, -20.0, 43.5], [-43.0, 10.0, 43.5], [-23.0, 10.0, 43.5]], [[-39.5, -20.0, 65.4], [-21.5, -20.0, 65.4], [-39.5, 4.0, 65.4], [-21.5, 4.0, 65.4], [-39.5, -20.0, 80.4], [-21.5, -20.0, 80.4], [-39.5, 4.0, 80.4], [-21.5, 4.0, 80.4]], [[-13.4, -20.0, 71.2], [0.6, -20.0, 71.2], [-13.4, 4.0, 71.2], [0.6, 4.0, 71.2], [-13.4, -20.0, 87.2], [0.6, -20.0, 87.2], [-13.4, 4.0, 87.2], [0.6, 4.0, 87.2]], [[7.1, -10.0, 59.0], [23.1, -10.0, 59.0], [7.1, 24.0, 59.0], [23.1, 24.0, 59.0], [7.1, -10.0, 77.0], [23.1, -10.0, 77.0], [7.1, 24.0, 77.0], [23.1, 24.0, 77.0]]], 1.0459858490472604, 0.13239207587518395], "054c": [[[[-24.0, -20.0, 0], [24.0, -20.0, 0], [45.0, -20.0, 25.0], [40.0, -20.0, 75.0], [-40.0, -20.0, 80.0], [-45.0, -20.0, 25.0], [-24.0, -7.0, 0], [24.0, -7.0, 0], [45.0, -7.0, 25.0], [40.0, -7.0, 75.0], [-40.0, -7.0, 80.0], [-45.0, -7.0, 25.0]], [[-43.0, -20.0, 27.5], [-23.0, -20.0, 27.5], [-43.0, 10.0, 27.5], [-23.0, 10.0, 27.5], [-43.0, -20.0, 43.5], [-23.0, -20.0, 43.5], [-43.0, 10.0, 43.5], [-23.0, 10.0, 43.5]], [[-39.5, -20.0, 65.4], [-21.5, -20.0, 65.4], [-39.5, 4.0, 65.4], [-21.5, 4.0, 65.4], [-39.5, -20.0, 80.4], [-21.5, -20.0, 80.4], [-39.5, 4.0, 80.4], [-21.5, 4.0, 80.4]], [[-13.4, -20.0, 71.2], [0.6, -20.0, 71.2], [-13.4, 4.0, 71.2], [0.6, 4.0, 71.2], [-13.4, -20.0, 87.2], [0.6, -20.0, 87.2], [-13.4, 4.0, 87.2], [0.6, 4.0, 87.2]], [[29.0, -20.0, 12.5], [51.0, -20.0, 12.5], [29.0, 10.0, 12.5], [51.0, 10.0, 12.5], [29.0, -20.0, 28.5], [51.0, -20.0, 28.5], [29.0, 10.0, 28.5], [51.0, 10.0, 28.5]]], 1.479752376246831, 0.10031944358245963], "f928": [[[[-24.0, -20.0, 0], [24.0, -20.0, 0], [45.0, -20.0, 25.0], [40.0, -20.0, 75.0], [-40.0, -20.0, 80.0], [-45.0, -20.0, 25.0], [-24.0, -7.0, 0], [24.0, -7.0, 0], [45.0, -7.0, 25.0], [40.0, -7.0, 75.0], [-40.0, -7.0, 80.0], [-45.0, -7.0, 25.0]], [[-43.0, -20.0, 27.5], [-23.0, -20.0, 27.5], [-43.0, 10.0, 27.5], [-23.0, 10.0, 27.5], [-43.0, -20.0, 43.5], [-23.0, -20.0, 43.5], [-43.0, 10.0, 43.5], [-23.0, 10.0, 43.5]], [[-39.5, -20.0, 65.4], [-21.5, -20.0, 65.4], [-39.5, 4.0, 65.4], [-21.5, 4.0, 65.4], [-39.5, -20.0, 80.4], [-21.5, -20.0, 80.4], [-39.5, 4.0, 80.4], [-21.5, 4.0, 80.4]], [[-13.4, -20.0, 71.2], [0.6, -20.0, 71.2], [-13.4, 4.0, 71.2], [0.6, 4.0, 71.2], [-13.4, -20.0, 87.2], [0.6, -20.0, 87.2], [-13.4, 4.0, 87.2], [0.6, 4.0, 87.2]], [[7.1, -9.0, 61.0], [23.1, -9.0, 61.0], [7.1, 44.0, 61.0], [23.1, 44.0, 61.0], [7.1, -9.0, 73.0], [23.1, -9.0, 73.0], [7.1, 44.0, 73.0], [23.1, 44.0, 73.0]]], 0.9540055519856492, 0.09094424882687295]},D={
+ "sweep": {
+  "raw": [
+   {
+    "tag": "k1_s1.0",
+    "label": "1 edit (1\u00d7)",
+    "k_ops": 1,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 246,
+    "valid_rate": 0.82,
+    "step_median": 0.244,
+    "step_iqr": [
+     0.065,
+     2.719
+    ],
+    "stages": {
+     "done": 246,
+     "static": 34,
+     "schema": 14,
+     "buildability": 6
+    }
+   },
+   {
+    "tag": "k2_s1.0",
+    "label": "2 edits (1\u00d7)",
+    "k_ops": 2,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 196,
+    "valid_rate": 0.6533,
+    "step_median": 2.792,
+    "step_iqr": [
+     0.396,
+     3.949
+    ],
+    "stages": {
+     "static": 63,
+     "schema": 24,
+     "done": 196,
+     "buildability": 17
+    }
+   },
+   {
+    "tag": "k3_s1.0",
+    "label": "3 edits (1\u00d7)",
+    "k_ops": 3,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 147,
+    "valid_rate": 0.49,
+    "step_median": 3.859,
+    "step_iqr": [
+     1.787,
+     4.961
+    ],
+    "stages": {
+     "static": 85,
+     "schema": 49,
+     "done": 147,
+     "buildability": 19
+    }
+   },
+   {
+    "tag": "k5_s1.0",
+    "label": "5 edits (1\u00d7)",
+    "k_ops": 5,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 111,
+    "valid_rate": 0.37,
+    "step_median": 4.963,
+    "step_iqr": [
+     3.797,
+     5.958
+    ],
+    "stages": {
+     "static": 103,
+     "done": 111,
+     "schema": 69,
+     "buildability": 17
+    }
+   },
+   {
+    "tag": "k5_s1.5",
+    "label": "5 edits (1.5\u00d7)",
+    "k_ops": 5,
+    "scale": 1.5,
+    "n_trials": 300,
+    "n_valid": 86,
+    "valid_rate": 0.2867,
+    "step_median": 5.413,
+    "step_iqr": [
+     4.377,
+     6.578
+    ],
+    "stages": {
+     "schema": 85,
+     "static": 105,
+     "buildability": 24,
+     "done": 86
+    }
+   },
+   {
+    "tag": "k5_s2.5",
+    "label": "5 edits (2.5\u00d7)",
+    "k_ops": 5,
+    "scale": 2.5,
+    "n_trials": 300,
+    "n_valid": 63,
+    "valid_rate": 0.21,
+    "step_median": 6.22,
+    "step_iqr": [
+     5.54,
+     7.732
+    ],
+    "stages": {
+     "buildability": 27,
+     "static": 101,
+     "schema": 109,
+     "done": 63
+    }
+   }
+  ],
+  "repaired": [
+   {
+    "tag": "k1_s1.0",
+    "label": "1 edit (1\u00d7)",
+    "k_ops": 1,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 242,
+    "valid_rate": 0.8067,
+    "step_median": 0.49,
+    "step_iqr": [
+     0.327,
+     3.033
+    ],
+    "stages": {
+     "done": 242,
+     "static": 58
+    }
+   },
+   {
+    "tag": "k2_s1.0",
+    "label": "2 edits (1\u00d7)",
+    "k_ops": 2,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 216,
+    "valid_rate": 0.72,
+    "step_median": 2.691,
+    "step_iqr": [
+     0.481,
+     3.879
+    ],
+    "stages": {
+     "done": 216,
+     "static": 83,
+     "buildability": 1
+    }
+   },
+   {
+    "tag": "k3_s1.0",
+    "label": "3 edits (1\u00d7)",
+    "k_ops": 3,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 204,
+    "valid_rate": 0.68,
+    "step_median": 3.248,
+    "step_iqr": [
+     1.083,
+     4.545
+    ],
+    "stages": {
+     "done": 204,
+     "static": 96
+    }
+   },
+   {
+    "tag": "k5_s1.0",
+    "label": "5 edits (1\u00d7)",
+    "k_ops": 5,
+    "scale": 1.0,
+    "n_trials": 300,
+    "n_valid": 155,
+    "valid_rate": 0.5167,
+    "step_median": 4.481,
+    "step_iqr": [
+     3.24,
+     5.982
+    ],
+    "stages": {
+     "done": 155,
+     "static": 143,
+     "buildability": 2
+    }
+   },
+   {
+    "tag": "k5_s1.5",
+    "label": "5 edits (1.5\u00d7)",
+    "k_ops": 5,
+    "scale": 1.5,
+    "n_trials": 300,
+    "n_valid": 127,
+    "valid_rate": 0.4233,
+    "step_median": 5.054,
+    "step_iqr": [
+     3.805,
+     6.036
+    ],
+    "stages": {
+     "static": 169,
+     "done": 127,
+     "buildability": 4
+    }
+   },
+   {
+    "tag": "k5_s2.5",
+    "label": "5 edits (2.5\u00d7)",
+    "k_ops": 5,
+    "scale": 2.5,
+    "n_trials": 300,
+    "n_valid": 98,
+    "valid_rate": 0.3267,
+    "step_median": 5.823,
+    "step_iqr": [
+     4.772,
+     6.867
+    ],
+    "stages": {
+     "done": 98,
+     "static": 200,
+     "buildability": 2
+    }
+   }
+  ]
+ },
+ "llms": [
+  {
+   "model": "gpt-6.2-sol",
+   "label": "Sol (first try)",
+   "n_trials": 66,
+   "n_valid": 45,
+   "valid_rate": 0.6818,
+   "step_median": 1.944,
+   "step_iqr": [
+    0.305,
+    3.147
+   ],
+   "stages": {
+    "done": 45,
+    "schema": 10,
+    "t0static": 7,
+    "build": 4
+   },
+   "valid_small_ops": 0.733,
+   "n_small_ops": 60,
+   "valid_large_ops": 0.167,
+   "n_large_ops": 6
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "label": "Luna (first try)",
+   "n_trials": 90,
+   "n_valid": 55,
+   "valid_rate": 0.6111,
+   "step_median": 3.219,
+   "step_iqr": [
+    2.671,
+    3.853
+   ],
+   "stages": {
+    "done": 55,
+    "schema": 3,
+    "t0static": 13,
+    "build": 19
+   },
+   "valid_small_ops": 0.618,
+   "n_small_ops": 89,
+   "valid_large_ops": 0.0,
+   "n_large_ops": 1
+  },
+  {
+   "model": "astra first try",
+   "label": "Astra (first try)",
+   "n_trials": 29,
+   "n_valid": 18,
+   "valid_rate": 0.6207,
+   "step_median": 2.705,
+   "step_iqr": [
+    0.789,
+    4.632
+   ],
+   "stages": {
+    "schema": 8,
+    "build": 1,
+    "t0static": 2,
+    "done": 18
+   },
+   "valid_small_ops": 0.727,
+   "n_small_ops": 22,
+   "valid_large_ops": 0.286,
+   "n_large_ops": 7
+  },
+  {
+   "model": "astra (loop)",
+   "label": "Astra (+ repair loop)",
+   "n_trials": 30,
+   "n_valid": 30,
+   "valid_rate": 1.0,
+   "step_median": 3.513,
+   "step_iqr": [
+    2.385,
+    5.462
+   ],
+   "stages": {
+    "done": 30
+   },
+   "valid_small_ops": 1.0,
+   "n_small_ops": 20,
+   "valid_large_ops": 1.0,
+   "n_large_ops": 10
+  }
+ ]
+},$=id=>document.getElementById(id),v=$('view'),c=v.getContext('2d');let id='f928',a=.91,t=.42;
+function buttons(el,labels,fn){labels.forEach((l,i)=>{let b=document.createElement('button');b.innerHTML=l;b.onclick=()=>{for(let x of $(el).children)x.className='';b.className='on';fn(i)};$(el).append(b)})}
+function bounds(p){return [Math.min,Math.max].map(f=>[0,1,2].map(i=>f(...p.map(q=>q[i]))))}
+function draw(){
+let w=v.clientWidth,h=v.clientHeight,s=Math.min(w/158,h/137);v.width=w*2;v.height=h*2;c.scale(2,2);
+let [parts,f,e]=H[id],z=+$('topZ').value,b=[[-20,0,25],[20,48,z]],m=parts[4]?bounds(parts[4]):b,o=b.map((q,j)=>q.map((x,i)=>(j?Math.min:Math.max)(x,m[j][i]))),vol=parts[4]?o[0].reduce((r,x,i)=>r*Math.max(0,o[1][i]-x),1):0;
+$('fit').textContent=f.toFixed(2)+' ± '+e.toFixed(2);$('vol').textContent=(vol/1000).toFixed(2)+' cm³';$('pct').textContent=(100*vol/(40*48*(z-25))).toFixed(1)+'%';$('mm').textContent=z+' mm';
+function proj([x,y,u]){y-=9;u-=43;let d=x*Math.sin(a)+y*Math.cos(a);return [w/2+s*(x*Math.cos(a)-y*Math.sin(a)),h/2+s*(d*Math.sin(t)-u*Math.cos(t)),d*Math.cos(t)+u*Math.sin(t)]}
+function box([[x,y,z],[X,Y,Z]]){return [y,Y].flatMap(j=>[[x,j,z],[X,j,z],[X,j,Z],[x,j,Z]])}
+let faces=[];function solid(p,col){let n=p.length/2;function face(q,k){let r=q.map(proj);faces.push([r.reduce((l,x)=>l+x[2],0)/r.length,r,col,k])}face(p.slice(0,n),0);face(p.slice(n),1);for(let i=0;i<n;i++){let j=(i+1)%n;face([p[i],p[j],p[j+n],p[i+n]],2+i%2)}}
+function paint(){for(let [,r,col,k] of faces.sort((a,b)=>a[0]-b[0])){c.beginPath();r.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=col[k];c.fill();c.strokeStyle=col[4];c.stroke()}faces=[]}
+for(let i=0;i<parts.length;i++)solid(i?box(bounds(parts[i])):parts[i],i===4?['#a66a2f','#ffc66b','#bd803c','#ffdb91','#ffe2a9']:['#38536b','#729fbe','#476782','#97bbd1','#c0e4ff99']);paint();
+c.setLineDash([4,3]);solid(box(b),Array(4).fill('#54ffda0c').concat('#74f3d699'));paint();c.setLineDash([]);if(vol){solid(box(o),['#e63e1a','#ff7950','#ff5128','#ff9962','#ffdfb8']);paint()}
+c.font='11px monospace';c.fillStyle='#aecbdc';c.fillText('↔ DRAG TO ROTATE',5,16);c.fillStyle='#70efcf';c.fillText('┄ CLEARANCE BOX',5,h-7);c.textAlign='right';c.fillStyle='#ffca76';c.fillText(parts[4]?'+ ADDED MOUNT':'ORIGINAL PALM',w-5,h-7)}
+buttons('hands',['2214<br>Parent','054c<br>Outside','4fa9<br>Short mount','f928<br>Long mount'],i=>{id=['2214','054c','4fa9','f928'][i];$('quote').textContent=['The original recessed palm','The new part sits beside the box','“Retain recessed central palm”','“Other chains and recessed palm unchanged”'][i];draw()});
+let drag;v.onpointerdown=e=>{drag=[e.clientX,e.clientY,a,t];v.setPointerCapture(e.pointerId)};v.onpointermove=e=>{if(drag){a=drag[2]+(e.clientX-drag[0])*.012;t=Math.max(-1,Math.min(1,drag[3]+(e.clientY-drag[1])*.01));draw()}};v.onlostpointercapture=()=>drag=null;$('topZ').oninput=draw;$('reset').onclick=()=>{a=.91;t=.42;$('topZ').value=65;draw()};window.onresize=draw;$('hands').children[3].click();
+const colors=['#17b69b','#ab8ae2','#f4b342','#ef705b'],names=['Valid','Schema','Build','Static'];let level=3;
+function counts(r){let x=r.stages;return [x.done,x.schema||0,x.buildability||x.build||0,x.static||x.t0static||0]}
+function key(n){return names.map((x,i)=>'<b style="--c:'+colors[i]+'">'+x+' '+(n?n[i]:'')+'</b>').join('')}
+function sweep(){let r=D.sweep[$('repair').checked?'repaired':'raw'][level],n=counts(r);$('rate').textContent=Math.round(r.valid_rate*100)+'%';$('count').textContent=r.n_valid+'/300 valid';$('dots').innerHTML=n.map((x,i)=>('<i style="background:'+colors[i]+'"></i>').repeat(x)).join('');$('key').innerHTML=key(n);$('dist').innerHTML='Median design distance among <b>valid hands only</b> was <b>'+r.step_median.toFixed(2)+'</b> in the 64-dimensional VAE. Failed hands have no measured distance.'}
+buttons('levels',['1 edit','2 edits','3 edits','5 edits','5 ×1.5','5 ×2.5'],i=>{level=i;sweep()});$('levels').children[3].click();$('repair').onchange=sweep;
+$('models').innerHTML=D.llms.slice(0,3).map(r=>'<div class="row model"><strong>'+r.label.split(' ')[0]+'</strong><div class=bar>'+counts(r).map((x,i)=>'<i title="'+names[i]+' '+x+'" style="background:'+colors[i]+';width:'+100*x/r.n_trials+'%"></i>').join('')+'</div><span>'+r.n_valid+'/'+r.n_trials+' · '+Math.round(100*r.valid_rate)+'%</span></div>').join('');$('key2').innerHTML=key()
+</script>
