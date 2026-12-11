@@ -20,7 +20,7 @@ const modes=[
 ['First try · size',r=>r[3],4,r=>r[3].toFixed(2),'Median distance from the parent among valid first attempts in the offline comparison. Luna has the largest median here. Failed designs have no distance.'],
 ['Search · size',r=>r[4],6,r=>r[4].toFixed(2),'Median 64-dimensional VAE distance. Astra uses 20 campaign edits from two parents, including final edits after feedback. Sol and Luna use 45 and 55 offline edits.'],
 ['Search · similarity',r=>r[5],.4,r=>r[5].toFixed(3),'Mean cosine similarity between edits from the same parent. Near zero means little average alignment. Opposite directions can also cancel. The samples match Search · size.'],
-['Search · palm',r=>r[6],10,r=>r[6].toFixed(1)+'%','Share of standardized physical change attributed to palm geometry. Astra measures 9.0% at the two parents and 17.46% across all 65 nonzero campaign edits. Sol and Luna use offline edits.']
+['Search · palm',r=>r[6],10,r=>(Math.round(r[6]*10)/10).toFixed(1)+'%','Share of standardized physical change attributed to palm geometry. Astra measures 9.0% at the two parents and 17.46% across all 65 nonzero campaign edits. Sol and Luna use offline edits.']
 ];
 function select(i){const [title,value,max,fmt,note]=modes[i];[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));root.querySelector('.series').innerHTML=data.map((r,j)=>'<b>'+r[0]+'</b><div class="track"><div class="fill" style="width:'+100*value(r)/max+'%;background:'+['#548cff','#ed9b39','#22aa94'][j]+'"></div></div><strong>'+fmt(r)+'</strong>').join('');root.querySelector('.note').textContent=note}
 modes.forEach(([label],i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);nav.append(b)});select(0)
