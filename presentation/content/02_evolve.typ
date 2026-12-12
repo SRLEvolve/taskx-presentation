@@ -23,8 +23,18 @@
 #slide[
   = Evolution loop
 
-  Explain evolution loop in a diagram (different steps). Maybe make it an animation
-
+  // One generation of the trainlab loop on Brev, as an HTML animation (figures/evolve_loop/index.html).
+  #block(height: 1fr, width: 100%, layout(size => media(
+    path("../figures/evolve_loop/index.html"),
+    name: "evolve_loop.html", // both HTML figures are index.html; presio needs distinct attachment names
+    assets: (path("../figures/evolve_loop/Inter-Regular.ttf"), path("../figures/evolve_loop/Inter-SemiBold.ttf")),
+    placeholder: image("../figures/evolve_loop/poster.png", width: 100%, height: 100%, fit: "contain"),
+    controls: false,
+    duration: 31.2, // three scripted generations of 10.4 s each, then it repeats
+    loop: true,
+    width: size.width,
+    height: size.height,
+  )))
 ]
 
 #slide[
