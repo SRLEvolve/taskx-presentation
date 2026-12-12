@@ -5,11 +5,12 @@
 #section-slide[02][Evolution]
 
 #slide[
-  = What is a "Design"?
+  = What is a "Hand Design"?
 
   // Left: a trimmed piece of the JSON spec of b1f7 (gen 6, middle finger removed; evolve's
   // results/design_tree/specs/20261119-0902-g6s2c0-b1f7.json). Right: its CAD, rendered alone at full
   // finish with scripts/lineage_cover.py (the same hand as the last one on the cover).
+  #v(1fr)
   #grid(
     columns: (1.3fr, 1fr),
     column-gutter: 1.5em,
@@ -44,6 +45,7 @@
       ]
     ],
   )
+  #v(1fr)
 
   // #v(1fr)
   // #align(center, text(size: 0.8em)[
@@ -56,6 +58,7 @@
 
   // One generation of the trainlab loop on Brev, as an HTML animation (figures/evolve_loop/index.html).
   // TODO: maybe replace the dots with small renders of the hands, to make it more visually interesting.
+  // TODO: in the animation dont show the subtext under each step just make the lables bigger. Show them for the placeholder though.
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/evolve_loop/index.html"),
     name: "evolve_loop.html", // both HTML figures are index.html; presio needs distinct attachment names
@@ -74,6 +77,8 @@
 #slide[
   = Evolution
 
+  // TODO: update with the newest tree.
+  // TOD: Also remove the dates
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/design_tree/index.html"),
     assets: (path("../figures/design_tree/Inter-Regular.ttf"), path("../figures/design_tree/Inter-SemiBold.ttf")),
