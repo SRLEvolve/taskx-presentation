@@ -58,23 +58,24 @@ const pt = (a, r) => [CX + r * Math.cos(rad(a)), CY + r * Math.sin(rad(a))];
 // ring segments between stations, with a chevron in the middle of each
 const segs = ANG.map((a, i) => {
   const a0 = a + 11, a1 = a + 72 - 11, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
-  const p = el("path", { d: `M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}`, class: "track" });
+  const p = el("path", { d: `M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}`, class: "track", pathLength: 1 });
   const am = a + 36, [mx, my] = pt(am, R);
-  el("path", { d: "M-7 -8 L6 0 L-7 8 Z", class: "chev", transform: `translate(${mx} ${my}) rotate(${am + 90})` });
+  p.chev = el("path", { d: "M-7 -8 L6 0 L-7 8 Z", class: "chev", transform: `translate(${mx} ${my}) rotate(${am + 90})` });
   return p;
 });
 // stations
 const nodes = STEPS.map((s, i) => {
   const a = ANG[i], [x, y] = pt(a, R);
-  const c = el("circle", { cx: x, cy: y, r: 30, class: "node" });
-  const n = el("text", { x, y, class: "num" }); n.textContent = i + 1;
+  const grp = el("g", {});
+  const c = el("circle", { cx: x, cy: y, r: 30, class: "node" }, grp);
+  const n = el("text", { x, y, class: "num" }, grp); n.textContent = i + 1;
   const [lx, ly] = pt(a, R + 52), cos = Math.cos(rad(a));
   const anchor = Math.abs(cos) < 0.3 ? "middle" : cos > 0 ? "start" : "end";
   const top = Math.sin(rad(a)) < -0.5, dy = top ? -58 : Math.sin(rad(a)) > 0.5 ? 6 : -14;
-  const g = el("g", { transform: `translate(${lx} ${ly + dy})`, "text-anchor": anchor });
+  const g = el("g", { transform: `translate(${lx} ${ly + dy})`, "text-anchor": anchor }, grp);
   const nm = el("text", { x: 0, y: 0, class: "name" }, g); nm.textContent = s.name;
   const dets = s.det.map((d, k) => { const t = el("text", { x: 0, y: 26 + k * 21, class: "det" }, g); t.textContent = d; return t; });
-  return { c, n, nm, dets };
+  return { grp, c, n, nm, dets };
 });
 // centre: the current base design
 const baseC = el("circle", { cx: CX, cy: CY, r: 46, class: "base" });
@@ -89,7 +90,10 @@ const kids = [0, 1, 2, 3].map(() => ({
 // Three scripted generations: per child, k = accepted, r = rejected, f = failed T0.
 const GENS = [["r", "k", "f", "r"], ["r", "r", "r", "k"], ["f", "r", "r", "r"]];
 // Timeline of one generation (seconds): [at station i from, to] and travel in between.
-const T = { appear: 0.7, hold: 0.9, move: 0.8, train: 1.8, judge: 1.0, home: 1.0 };
+// SLOW stretches the whole timeline (1 = the original ~10 s per generation).
+const SLOW = 2.5;
+const T = Object.fromEntries(Object.entries({ appear: 0.7, hold: 0.9, move: 0.8, train: 1.8, judge: 1.0, home: 1.0 })
+  .map(([k, v]) => [k, v * SLOW]));
 const stations = [T.appear + T.hold, T.hold, T.train, T.hold, T.judge];   // dwell per station
 const plan = []; let tt = 0;
 stations.forEach((d, i) => { plan.push({ kind: "at", i, t0: tt, t1: tt + d }); tt += d;
@@ -104,6 +108,7 @@ const arcPath = (x, y, r, f) => { if (f <= 0) return ""; if (f >= 1) f = 0.9999;
   return `M${x} ${y - r} A${r} ${r} 0 ${f > 0.5 ? 1 : 0} 1 ${x + r * Math.cos(a)} ${y + r * Math.sin(a)}`; };
 
 function frame(t) {
+  const first = t >= 0 && t < GEN_T;   // very first pass: stations and tracks appear one by one
   t = ((t % LOOP_T) + LOOP_T) % LOOP_T;
   const g = Math.floor(t / GEN_T), tg = t - g * GEN_T, out = GENS[g];
   const step = plan.find(p => tg >= p.t0 && tg < p.t1) || plan[plan.length - 1];
@@ -113,6 +118,15 @@ function frame(t) {
     n.c.classList.toggle("on", on); n.n.classList.toggle("on", on); n.nm.classList.toggle("on", on);
     n.dets.forEach(d => d.classList.toggle("on", on)); });
   segs.forEach((s, i) => s.classList.toggle("on", step.kind === "move" && step.i === i));
+  // reveal (first generation only): a station fades in when the children reach it,
+  // the track to the next one is drawn as they travel along it
+  const FADE = 0.5 * SLOW;
+  nodes.forEach((n, i) => { const at = plan.find(p => p.kind === "at" && p.i === i);
+    n.grp.setAttribute("opacity", first ? clamp((tg - at.t0 + (i ? 0.25 * T.move : FADE)) / FADE) : 1); });
+  segs.forEach((s, i) => { const mv = plan.find(p => p.kind === "move" && p.i === i);
+    const f = !first ? 1 : mv ? clamp((tg - mv.t0) / (mv.t1 - mv.t0)) : 0;   // last segment closes at "home"
+    const g = first && !mv ? clamp((tg - plan[plan.length - 1].t0) / T.home) : f;
+    s.setAttribute("stroke-dasharray", `${ease(g)} 1`); s.chev.setAttribute("opacity", clamp((g - 0.4) / 0.2)); });
   // generation counter; the new base lands during "home"
   const kept = out.indexOf("k"), landed = step.kind === "home" && u > 0.85 && kept >= 0;
   genT.textContent = `generation ${g + 1}` + (landed ? "  ·  new base" : "");
@@ -127,7 +141,7 @@ function frame(t) {
     // position: a short row on the inner lane, tangent to the ring
     const [bx, by] = pt(ang, RC), tx = -Math.sin(rad(ang)), ty = Math.cos(rad(ang)), off = (i - 1.5) * 38;
     let x = bx + tx * off, y = by + ty * off, op = 1, col = COL.run, r = 9;
-    if (step.kind === "at" && step.i === 0) { const a = clamp((tg - step.t0 - i * 0.12) / T.appear); op = a; r = 9 * a; }
+    if (step.kind === "at" && step.i === 0) { const a = clamp((tg - step.t0 - i * 0.12 * SLOW) / T.appear); op = a; r = 9 * a; }
     // build: a failing child turns red, then drops out at the next move
     const failed = res === "f" && (past(1) || (atNow(1) && u > 0.45));
     if (failed) { col = COL.fail; if (past(1)) op = step.kind === "move" && step.i === 1 ? 1 - u : 0; }

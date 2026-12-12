@@ -68,34 +68,27 @@
   })
 ]
 
-// ORCA rotating (scripts/hand_turntable.py), then it moves to the side and we ask what it turns into.
-#let orca-video(..args) = media(
-  path("../figures/videos/orca_turntable.mp4"),
-  placeholder: image("../figures/videos/orca_turntable_poster.png"),
-  controls: false,
-  ..args,
-)
-
+// ORCA turns once filling the slide, then moves to the side and we ask what it turns into: one HTML
+// animation (figures/task_intro/index.html) around the turntable video from scripts/hand_turntable.py.
 #slide[
-  = The task
+  = A better hand?
 
-  #only(1)[
-    // Full height of the space under the title; presio needs a fixed 16:9 box.
-    #block(height: 1fr, width: 100%, layout(size => align(
-      center + horizon,
-      orca-video(width: size.height * 16 / 9, height: size.height),
-    )))
-  ]
-  #only(2)[
-    #grid(
-      columns: (1fr, auto, 1fr),
-      column-gutter: 1.5em,
-      align: center + horizon,
-      orca-video(width: 100%, aspect-ratio: 16 / 9),
-      text(size: 2em, fill: muted)[→],
-      placeholder(text(size: 3em)[?], height: 7cm),
-    )
-  ]
+  #block(height: 1fr, width: 100%, layout(size => media(
+    path("../figures/task_intro/index.html"),
+    name: "task_intro.html", // the HTML figures are all index.html; presio needs distinct attachment names
+    assets: (
+      path("../figures/task_intro/Inter-Regular.ttf"),
+      path("../figures/task_intro/Inter-SemiBold.ttf"),
+      path("../figures/videos/orca_turntable.mp4"),
+      path("../figures/videos/orca_turntable_poster.png"),
+      path("../figures/design/b1f7_render.png"), // the blurred hand behind the "?"
+    ),
+    placeholder: image("../figures/task_intro/poster.png", width: 100%, height: 100%, fit: "contain"),
+    controls: false,
+    poster-at: 14.5, // the end layout: ORCA on the left, arrow, blurred hand
+    width: size.width,
+    height: size.height,
+  )))
 ]
 
 // Some of the example scenes: the ORCA baseline policies (scripts/policy_rollout.py).

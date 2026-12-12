@@ -23,10 +23,46 @@
 #slide[
   = What is a "Design"?
 
-  // Show two columns. 1. snippet of json structure defining a hand design
-  // 2. the corresponding CAD render of that hand (scripts/design_tree_radial.py).
-  //
-  // Add a line saying this allows us to track the entire evolution in git (with all the advantages of vc)
+  // Left: a trimmed piece of the JSON spec of b1f7 (gen 6, middle finger removed; evolve's
+  // results/design_tree/specs/20261119-0902-g6s2c0-b1f7.json). Right: its CAD, rendered alone at full
+  // finish with scripts/lineage_cover.py (the same hand as the last one on the cover).
+  #grid(
+    columns: (1.3fr, 1fr),
+    column-gutter: 1.5em,
+    align: horizon,
+    text(size: 0.68em)[
+      ```json
+      {
+        "schema_version": "2.1",
+        "material": "rigid_plastic",
+        "palm": { "parts": [ … 3 convex hulls … ] },
+        "digits": [
+          { "name": "thumb", … },
+          { "name": "index",
+            "base_pos_m": [-0.0305, -0.0007, 0.0744],
+            "links": [
+              { "shape": "capsule",
+                "length_m": 0.038, "radius_m": 0.0105,
+                "joint": { "mode": "actuated",
+                           "range_deg": [-20, 110] } },
+              …
+            ] },
+          { "name": "ring", … },
+          { "name": "little", … }
+        ]
+      }
+      ```
+    ],
+    align(center)[
+      #image("../figures/design/b1f7_render.png", height: 8.5cm)
+      #text(size: 0.55em, fill: muted)[b1f7 · gen 6 · middle finger removed]
+    ],
+  )
+
+  // #v(1fr)
+  // #align(center, text(size: 0.8em)[
+  //   A design is a plain text file, so the whole evolution lives in git: every child is a diff of its parent.
+  // ])
 ]
 
 #slide[
@@ -48,5 +84,9 @@
 ]
 
 #slide[
-  =
+  = Some more details
+
+  Should we show some screenshots of the UI we made, mention the telegram bot?
+  Maybe some more lighthearted details (In the beginning how the llms were really stupid)
+
 ]

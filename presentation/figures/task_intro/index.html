@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The task</title>
+<!-- "The task" slide: ORCA turns once filling the frame, then moves to the left column and an arrow and a
+     "?" box appear (the layout of the old second subslide; the "?" is a blurred hand in a haze). The frame is the 25.7 cm wide content area of
+     the slide, so 1 cm = 100vw / 25.7. ?static shows the end layout (poster), ?t=<seconds> a chosen moment. -->
+<style>
+  @font-face { font-family: Inter; src: url("Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: Inter; src: url("Inter-SemiBold.ttf"); font-weight: 600; }
+  :root { --cm: calc(100vw / 25.7); --em: calc(var(--cm) * 16.5 / 28.3465); --muted: #969696; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Inter, system-ui, sans-serif; }
+  video { position: absolute; display: block; object-fit: contain; }
+  .arrow, .q { position: absolute; opacity: 0; color: var(--muted); }
+  .arrow { font-size: calc(2 * var(--em)); line-height: 1; transform: translate(-50%, -50%); }
+  /* The answer, not given away yet: a very blurred evolved hand (b1f7) inside a soft haze. */
+  .q { display: flex; align-items: center; justify-content: center; }
+  .q .haze { position: absolute; inset: -15%; border-radius: 50%;
+             background: radial-gradient(closest-side, rgba(235,240,255,0.42), rgba(200,210,235,0.16) 55%, rgba(0,0,0,0) 100%);
+             filter: blur(calc(0.6 * var(--cm))); }
+  .q img { position: relative; height: 62%; filter: blur(calc(0.32 * var(--cm))) brightness(1.05); opacity: 0.85; }
+</style></head>
+<body>
+<video id="v" src="../videos/orca_turntable.mp4" poster="../videos/orca_turntable_poster.png" muted loop autoplay playsinline></video>
+<div class="arrow" id="a">→</div>
+<div class="q" id="q"><div class="haze" id="h"></div><img src="../design/b1f7_render.png" alt=""></div>
+<script>
+const TURN = 12;             // one full turn of orca_turntable.mp4 (s)
+const MOVE = 1.2;            // move into the left column (s)
+const FADE = 0.6;            // arrow and "?" fade in after the move (s)
+const v = document.getElementById("v"), a = document.getElementById("a"), q = document.getElementById("q");
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const clamp = x => Math.min(1, Math.max(0, x));
+
+// Big: 16:9, full height, centred. Small: the old subslide 2 grid (1fr, auto, 1fr), gutter 1.5em.
+function rects() {
+  const W = innerWidth, H = innerHeight, cm = W / 25.7, em = cm * 16.5 / 28.3465;
+  const bw = Math.min(W, H * 16 / 9), bh = bw * 9 / 16;
+  const big = { x: (W - bw) / 2, y: (H - bh) / 2, w: bw, h: bh };
+  const gut = 1.5 * em, aw = 2 * em * 0.62;     // "→" advance at 2em
+  const col = (W - 2 * gut - aw) / 2, sh = col * 9 / 16;
+  const small = { x: 0, y: (H - sh) / 2, w: col, h: sh };
+  return { big, small, arrow: { x: col + gut + aw / 2, y: H / 2 }, q: { x: col + 2 * gut + aw, y: small.y, w: col, h: sh } };
+}
+const place = (e, r) => Object.assign(e.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" });
+
+function frame(t) {
+  const r = rects(), k = ease(clamp((t - TURN) / MOVE)), f = clamp((t - TURN - MOVE) / FADE);
+  const lerp = key => r.big[key] + (r.small[key] - r.big[key]) * k;
+  place(v, { x: lerp("x"), y: lerp("y"), w: lerp("w"), h: lerp("h") });
+  Object.assign(a.style, { left: r.arrow.x + "px", top: r.arrow.y + "px", opacity: f });
+  place(q, r.q); q.style.opacity = f;
+  document.getElementById("h").style.opacity = 0.8 + 0.2 * Math.sin(t * 1.6);   // the haze breathes slowly
+}
+
+const qs = new URLSearchParams(location.search);
+if (qs.has("static") || qs.has("t")) {
+  const t = qs.has("static") ? TURN + MOVE + FADE + 1 : parseFloat(qs.get("t"));
+  v.pause(); v.addEventListener("loadedmetadata", () => { v.currentTime = t % TURN; });
+  frame(t); addEventListener("resize", () => frame(t));
+} else {
+  const t0 = performance.now();
+  const loop = now => { frame((now - t0) / 1000); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script>
+</body></html>
