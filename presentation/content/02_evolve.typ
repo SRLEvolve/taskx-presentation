@@ -38,8 +38,10 @@
       ```
     ],
     align(center)[
-      #image("../figures/design/b1f7_render.png", height: 8.5cm)
-      #text(size: 0.55em, fill: muted)[b1f7 · gen 6 · middle finger removed]
+      #only("2-")[
+        #image("../figures/design/b1f7_render.png", height: 8.5cm)
+        #text(size: 0.55em, fill: muted)[b1f7 · gen 6 · middle finger removed]
+      ]
     ],
   )
 
@@ -85,9 +87,29 @@
 ]
 
 #slide[
-  = Some more details
 
-  // TODO(Ben): screenshots of the dashboard UI, the Telegram bot; a lighthearted note on how bad the
+  = Infrastructure
+
+  // Left: the dashboard (lineage graph, and one node's task scores and accept decision).
+  // Right: the Telegram bot posting each child's plan and scores to the group.
+  //
+  // TODO: Move the following to olivers section:
+  // a lighthearted note on how bad the
   // early (open) models were at this. Could move to the backup slides.
-  #placeholder(height: 1fr)[Dashboard · Telegram bot · early models going off the rails]
+  #block(height: 1fr, width: 100%, grid(
+    columns: (1fr, auto),
+    column-gutter: 1em,
+    align: center + horizon,
+    // The two dashboard shots overlap diagonally, so each can be larger than half the height.
+    block(height: 100%, width: 100%, {
+      let shot(file) = image("../figures/infrastructure/" + file, width: 100%) // window captures bring their own frame
+      place(top + left, box(width: 68%, shot("dashboard_lineage.png")))
+      uncover("2-")[
+        #place(top + right, dx: -0.5em, dy: 1em, box(width: 68%, shot("dashboard_decision.png")))
+      ]
+    }),
+    uncover("3-")[
+      #image("../figures/infrastructure/telegram_bot.png", height: 100%)
+    ],
+  ))
 ]

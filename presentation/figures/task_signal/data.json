@@ -1,0 +1,28 @@
+{
+  "about": {
+    "score": "ORCA twin baseline: CPU mean peak task progress, mean of 8 GPU-trained learners, 20 held-out CPU episodes each (dashboard trainlab/ORCA_BASELINES.md, per-task table; G1/G2/C4 at pomdar_sim a15f9d3f, rest d93e076).",
+    "icc": "Ranking signal: one-way ICC(1) over hands of the per-learner CPU score (between-hand variance / (between + seed variance)), all hands of the task's panel, on the task's ranking statistic (progress). Sources: G1, G2 recomputed 2026-12-12 from the a15f9d3f panels on Brev (simsync/step2, two seed sets pooled: G2 8 hands x 16 learners, G1 4 x 16); G4 recomputed the same way (BraincoRevo3 at its tuned pose from simsync/step2, the other three hands from twin_ports s1 + s11); C2, C3, G6, H2, V2, V3 from pomdar_gpu G5_STEP13 5b (rank.md); G3, H1, H4, H5 from G5_STEP14 6g (icc.md); C1, C4, H3, V1 from G5_STEP5 section 8; G5 from G5_STEP4 (0.07 with 10 hands x 16 learners to 0.17 with 13 x 8; midpoint 0.12). Negative ICC (G3, -0.03) means no between-hand signal.",
+    "gpu_h": "Twin GPU-h per evaluation job (one design, 8 learners, the task's preset; export, preflight, training, screen, dt guard), from ORCA_BASELINES.md. G5, H3, V1, C1 train 1.2M samples, C4 1.8M, the rest 2.4M.",
+    "caveats": "C1, H1 and H5 ICCs are carried by one outlying hand (others saturate or tie), so they separate weak from strong only. H2's CPU ICC measures sim-to-sim transfer, not skill: the twin cannot train it for the CPU (CPU-only). V1-V3, H3 and H4 are not learned by any hand at this budget."
+  },
+  "tasks": [
+    {"task": "G1", "name": "Wheel", "family": "G", "score": 0.184, "icc": 0.24, "gpu_h": 2.197},
+    {"task": "G2", "name": "Sphere", "family": "G", "score": 0.764, "icc": 0.25, "gpu_h": 2.152},
+    {"task": "G3", "name": "Disk", "family": "G", "score": 0.493, "icc": -0.03, "gpu_h": 3.457},
+    {"task": "G4", "name": "Cylinder small", "family": "G", "score": 0.721, "icc": 0.50, "gpu_h": 1.439},
+    {"task": "G5", "name": "Cylinder", "family": "G", "score": 0.596, "icc": 0.12, "gpu_h": 0.853},
+    {"task": "G6", "name": "Cylinder large", "family": "G", "score": 0.704, "icc": 0.23, "gpu_h": 2.002},
+    {"task": "C1", "name": "Thread", "family": "C", "score": 0.591, "icc": 0.82, "gpu_h": 0.552},
+    {"task": "C2", "name": "Stick", "family": "C", "score": 0.176, "icc": 0.41, "gpu_h": 2.202},
+    {"task": "C3", "name": "Wheel", "family": "C", "score": 0.176, "icc": 0.32, "gpu_h": 2.151},
+    {"task": "C4", "name": "Fidget", "family": "C", "score": 0.224, "icc": 0.69, "gpu_h": 0.957},
+    {"task": "H1", "name": "Scissors", "family": "H", "score": 1.000, "icc": 0.49, "gpu_h": 2.304},
+    {"task": "H2", "name": "Chopsticks", "family": "H", "score": 0.178, "icc": 0.50, "gpu_h": 2.026},
+    {"task": "H3", "name": "Squeeze", "family": "H", "score": 0.048, "icc": 0.00, "gpu_h": 1.307},
+    {"task": "H4", "name": "Palmar", "family": "H", "score": 0.110, "icc": 0.02, "gpu_h": 2.111},
+    {"task": "H5", "name": "Pinch", "family": "H", "score": 0.264, "icc": 0.57, "gpu_h": 1.871},
+    {"task": "V1", "name": "Wheel", "family": "V", "score": 0.000, "icc": 0.00, "gpu_h": 1.269},
+    {"task": "V2", "name": "Stick", "family": "V", "score": 0.002, "icc": 0.00, "gpu_h": 1.899},
+    {"task": "V3", "name": "Sphere", "family": "V", "score": 0.002, "icc": 0.00, "gpu_h": 2.025}
+  ]
+}

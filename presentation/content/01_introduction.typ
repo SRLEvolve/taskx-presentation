@@ -76,6 +76,7 @@
 #slide[
   = A better hand?
 
+  //TODO: animate the hand in the blur as well (can be the same animation just copied)
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/task_intro/index.html"),
     name: "task_intro.html", // the HTML figures are all index.html; presio needs distinct attachment names
@@ -94,7 +95,134 @@
   )))
 ]
 
-// Some of the example scenes: the ORCA baseline policies (scripts/policy_rollout.py).
+// Which POMDAR tasks can tell hands apart: per task, ORCA's score (x), the ranking signal (y: ICC over hands, i.e. how much
+// of the score spread is the hand rather than the training seed), the family (colour, as in the paper's overview figure)
+// and the twin GPU-h one design costs on it (dot area). Numbers and sources: figures/task_signal/data.json.
+// Dot area in pt², proportional to the GPU-h (shared by the plot and its size key).
+#let signal-area(gpu-h) = gpu-h * 420
+
+// used: none colours every task by family; an array colours only those tasks and greys the rest.
+#let task-signal(used: none) = {
+  import "@preview/lilaq:0.5.0" as lq
+  let data = json("../figures/task_signal/data.json").tasks
+  // The paper's family colours, lightened for the black slides.
+  let families = (
+    ("V", [Vertical], rgb("#8bc34a")),
+    ("H", [Horizontal], rgb("#5aa9e6")),
+    ("C", [Continuous], rgb("#ef5350")),
+    ("G", [Grasping], rgb("#f5b700")),
+  )
+  // Label side per task (default: right of the dot); V1-V3 and H3 share one label at the origin.
+  let left-of = ("G6", "G3", "G5", "C1", "H1")
+  let below = ("H4",)
+  let hidden = ("V1", "V2", "V3", "H3")
+  let fitness = ("G2", "G4", "C4", "H5") // the tasks the evolution scores on
+  let grey = luma(85)
+  let shown(t) = used == none or t.task in used
+  show: lq.theme.moon
+  set text(size: 0.55em)
+  // Explicit tick labels: lilaq's own are set as math, in a serif font.
+  let axis = (subticks: none, mirror: false, ticks: range(6).map(i => (i * 0.2, [#calc.round(i * 0.2, digits: 1)])))
+  lq.diagram(
+    width: 100%,
+    height: 100%,
+    xlim: (-0.05, 1.08),
+    ylim: (-0.1, 0.92),
+    xaxis: axis,
+    yaxis: axis,
+    xlabel: [ORCA score (CPU task progress)],
+    ylabel: [Ranking signal (ICC across hands)],
+    legend: (position: top + right, fill: none, stroke: none),
+    grid: none,
+    // Greyed tasks first, so a coloured dot is never hidden under a grey one (V1-V3 sit on top of each other).
+    ..if used != none {
+      let rows = data.filter(t => not shown(t))
+      (
+        lq.scatter(
+          rows.map(t => t.score),
+          rows.map(t => t.icc),
+          size: rows.map(t => signal-area(t.gpu_h)),
+          color: grey,
+          stroke: none,
+        ),
+      )
+    },
+    ..families
+      .map(((fam, name, col)) => {
+        let rows = data.filter(t => t.family == fam and shown(t))
+        (
+          lq.scatter(
+            rows.map(t => t.score),
+            rows.map(t => t.icc),
+            size: rows.map(t => signal-area(t.gpu_h)),
+            color: col.transparentize(15%),
+            stroke: none,
+          ),
+          // Legend entry with a fixed dot size: one point outside the axes, clipped away.
+          lq.scatter((-1,), (-1,), size: (90,), color: col, stroke: none, label: name),
+        )
+      })
+      .flatten(),
+    ..data
+      .filter(t => t.task not in hidden)
+      .map(t => {
+        let fit = t.task in fitness
+        let fill = if not shown(t) { grey } else if fit { white } else { muted }
+        let label = text(fill: fill, weight: if fit { "bold" } else { "regular" }, t.task)
+        let r = calc.sqrt(signal-area(t.gpu_h)) / 2 * 1pt + 0.35em // clear of the dot's edge
+        if t.task in below {
+          lq.place(t.score, t.icc, align: top, pad(top: r, label))
+        } else if t.task in left-of {
+          lq.place(t.score, t.icc, align: right, pad(right: r, label))
+        } else {
+          lq.place(t.score, t.icc, align: left, pad(left: r, label))
+        }
+      }),
+    lq.place(0.0, 0.0, align: bottom + left, pad(bottom: 1.3em, text(fill: muted)[V1–V3, H3])),
+  )
+}
+
+// POMDAR part 1 of 3: what the benchmark is (then which tasks rank hands, then two task videos).
+#slide[
+  = POMDAR
+
+  #text(size: 0.6em, fill: muted)[A benchmark of dexterity for anthropomorphic hands, Liconti et al. @liconti2026pomdar]
+
+  #placeholder(
+    height: 1fr,
+  )[one of the POMDAR images]
+]
+
+// POMDAR part 2 of 3.
+#slide[
+  = Pomdar
+
+  #speaker-notes(
+    "Each dot is one POMDAR task. Right: ORCA already scores well. Up: the score separates hands, not training seeds (ICC over 4-8 hands, CPU-scored). Dot area: twin GPU-h to evaluate one design (8 learners). Bold: the tasks the evolution scores on (G2, G4, C4, H5). Caveats: C1, H1 and H5 are carried by one outlying hand; H2's signal is sim-to-sim transfer, the twin cannot train it; V1-V3, H3 and H4 nobody learns.",
+  )
+
+  #grid(
+    columns: (1fr, auto),
+    column-gutter: 1.2em,
+    // Reveal 2: only the tasks the evolution campaigns used (fitness or filter; evolve results/design_tree/tree.json).
+    block(height: 1fr, width: 100%, {
+      only(1, task-signal())
+      only(2, task-signal(used: ("G2", "G4", "C4", "H5", "C1", "V2", "H1")))
+    }),
+    align(bottom, pad(bottom: 2.2em, text(size: 0.5em, fill: muted, stack(
+      spacing: 0.8em,
+      [Training cost \ (GPU-h per design)],
+      ..(1, 2, 3).map(h => grid(
+        columns: (calc.sqrt(signal-area(3)) * 1pt, auto),
+        column-gutter: 0.6em,
+        align: (center + horizon, left + horizon),
+        circle(radius: calc.sqrt(signal-area(h)) / 2 * 1pt, fill: muted.transparentize(40%)), [#h GPU-h],
+      )),
+    )))),
+  )
+]
+
+// POMDAR part 3 of 3. Some of the example scenes: the ORCA baseline policies (scripts/policy_rollout.py).
 // Credits POMDAR, the benchmark we score every hand on @liconti2026pomdar.
 // TODO(Ben/Patrik): camera that pans around the hand during the rollout; the story: PPO with ORCA fails here.
 #let rollout(name) = media(
@@ -107,8 +235,6 @@
 
 #slide[
   = POMDAR
-
-  #text(size: 0.6em, fill: muted)[A benchmark of dexterity for anthropomorphic hands, Liconti et al. @liconti2026pomdar]
 
   #grid(
     columns: (1fr, 1fr),
