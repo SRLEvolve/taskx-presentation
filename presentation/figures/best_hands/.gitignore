@@ -1,0 +1,4 @@
+# Rebuilt by lineage_cover.py (CAD builds and posed OBJs); only the renders are kept.
+cad/
+obj/
+*.frames/

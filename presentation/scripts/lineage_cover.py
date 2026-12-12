@@ -186,7 +186,8 @@ def line_style(scene, t: float, px: float) -> None:
 
 
 def render(out: Path, objs: list[Path], width: int, height: int, samples: int, gap: float,
-           finish: list[float] | None, line_scale: float = 2.0) -> None:
+           finish: list[float] | None, line_scale: float = 2.0, slot_width: float | None = None,
+           zmax: float | None = None) -> None:
     import bpy
     import numpy as np
     from mathutils import Vector
@@ -218,12 +219,12 @@ def render(out: Path, objs: list[Path], width: int, height: int, samples: int, g
         hands.append((new, min(xs), max(xs)))
     # Every hand is centred in a slot as wide as the widest hand, so equal columns on the slide line
     # up with the hands. Each slot is rendered on its own (its own line style), then stitched.
-    slot = max(hi - lo for _, lo, hi in hands) + gap
+    slot = slot_width or max(hi - lo for _, lo, hi in hands) + gap
     total = slot * n
     for i, (new, lo, hi) in enumerate(hands):
         for o in new:
             o.location.x += (i + 0.5) * slot - total / 2 - (lo + hi) / 2
-    zmax = max((o.matrix_world @ Vector(c)).z for new, _, _ in hands for o in new for c in o.bound_box)
+    zmax = zmax or max((o.matrix_world @ Vector(c)).z for new, _, _ in hands for o in new for c in o.bound_box)
 
     # Orthographic camera looking along +y, one slot wide; the height fits the tallest hand.
     slot_px = width // n
@@ -332,11 +333,14 @@ def main() -> None:
                     help="sketch line width; raise it when the image is shown small")
     rd.add_argument("--finish", type=float, nargs="+",
                     help="per hand, 0 (pencil sketch) .. 1 (full render); default evenly 0 .. 1")
+    rd.add_argument("--slot", type=float, help="slot width in metres (default: widest hand + gap); fix it, and "
+                    "--zmax, to render several batches at the same scale")
+    rd.add_argument("--zmax", type=float, help="frame top in metres above the base (default: the tallest hand)")
     a = ap.parse_args(argv)
     if a.cmd == "export":
         export(a.out, a.cad, a.curl, a.azimuth, a.elevation)
     else:
-        render(a.out, a.obj, a.width, a.height, a.samples, a.gap, a.finish, a.line_scale)
+        render(a.out, a.obj, a.width, a.height, a.samples, a.gap, a.finish, a.line_scale, a.slot, a.zmax)
 
 
 if __name__ == "__main__":
