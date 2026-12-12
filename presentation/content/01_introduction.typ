@@ -2,22 +2,69 @@
 // Follows the hand sketch: task intro collage, our task (ORCA), POMDAR scenes.
 #import "../template/template.typ": *
 
-// Loose collage card: a placeholder box placed and tilted on the slide.
-#let card(body, dx, dy, width, height, angle) = place(
+// Loose collage: items placed and tilted on the slide.
+#let tilted(body, dx, dy, width, angle) = place(
   top + left,
   dx: dx,
   dy: dy,
-  rotate(angle, reflow: false, block(width: width, placeholder(body, height: height))),
+  rotate(angle, reflow: false, block(width: width, body)),
 )
 
-// LLMs improve quickly; examples of Astra for robotics.
+// A paper or news clipping: source line, headline, one key number.
+#let clipping(source, headline, body) = block(
+  width: 100%,
+  inset: 0.7em,
+  radius: 0.2em,
+  fill: luma(28),
+  stroke: 0.5pt + luma(70),
+  {
+    text(size: 0.45em, fill: muted, source)
+    v(0.2em)
+    text(size: 0.62em, weight: "bold", headline)
+    v(0.25em)
+    text(size: 0.52em, body)
+  },
+)
+
+// LLMs got good at 3D/CAD work in 2026; Astra is the model behind our evolution loop.
 #slide[
-  = Introduction to the task
+  =
 
   #block(height: 1fr, width: 100%, {
-    card([paper 1], 0%, 0cm, 42%, 4.5cm, -3deg)
-    card([news], 52%, 1.2cm, 40%, 4cm, 2deg)
-    card([quote], 22%, 6cm, 36%, 2.5cm, -1.5deg)
+    tilted(
+      clipping(
+        [arXiv 2611.27967 · Nov 2026],
+        [Task2Hand: an LLM agent designs a dexterous hand],
+        [The agent writes the robot description, validators and training setup; its SAGE Hand beats
+          LEAP Hand on a hexagonal-prism task (45.6% vs 37.3% success) @task2hand.],
+      ),
+      0%,
+      0.2cm,
+      40%,
+      -3deg,
+    )
+    tilted(
+      box(clip: true, radius: 0.2em, stroke: 0.5pt + luma(70), image(
+        "../figures/intro/astra_screenshot.png",
+        width: 100%,
+      )),
+      50%,
+      0cm,
+      46%,
+      2deg,
+    )
+    tilted(
+      clipping(
+        [VoxelMatters · Sep 2026],
+        [GPT-6 Astra turns photos into 3D models],
+        [BenchCAD, CAD code from rendered views (voxel IoU) @benchcad: \
+          *Astra 95.9%* · Claude Fable 5.1 84.3% · GPT-5.6 Sol 83.3%],
+      ),
+      18%,
+      6.8cm,
+      42%,
+      -1.5deg,
+    )
   })
 ]
 

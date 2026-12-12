@@ -59,5 +59,5 @@
 #slide[
   = References
 
-  #bibliography("main.bib")
+  #bibliography("main.bib", style: "ieee")
 ]

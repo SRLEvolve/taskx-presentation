@@ -21,9 +21,19 @@
 ]
 
 #slide[
+  = What is a "Design"?
+
+  // Show two columns. 1. snippet of json structure defining a hand design
+  // 2. the corresponding CAD render of that hand (scripts/design_tree_radial.py).
+  //
+  // Add a line saying this allows us to track the entire evolution in git (with all the advantages of vc)
+]
+
+#slide[
   = Evolution loop
 
   // One generation of the trainlab loop on Brev, as an HTML animation (figures/evolve_loop/index.html).
+  // TODO: maybe replace the dots with small renders of the hands, to make it more visually interesting.
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/evolve_loop/index.html"),
     name: "evolve_loop.html", // both HTML figures are index.html; presio needs distinct attachment names

@@ -302,7 +302,7 @@ def encode(frames: Path, out: Path, fps: float) -> None:
     ffmpeg = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", f"{fps:g}", "-pattern_type", "glob",
                     "-i", str(frames / "f*.png"), "-filter_complex",
-                    "color=black:s=16x16[bg];[bg][0:v]scale2ref[bg][fg];[bg][fg]overlay=shortest=1,format=yuv420p",
+                    f"color=black:s=16x16:r={fps:g}[bg];[bg][0:v]scale2ref[bg][fg];[bg][fg]overlay=shortest=1,format=yuv420p",
                     "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", str(out)],
                    check=True)
     print(out)
