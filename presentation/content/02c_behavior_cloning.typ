@@ -24,13 +24,12 @@
 // them in the file equals the column gutter below, and the empty top of both clips is cropped. Poster: 0.4 s
 // before the end, so a plain PDF viewer shows the outcome.
 #let gutter = 1.5em
-// Column heading: the method on the left, its time (the number to remember) large on the right.
-#let head(name, time, what) = grid(
-  columns: (auto, 1fr),
-  align: (left + bottom, right + bottom),
-  text(size: 1.15em, weight: "bold", name),
-  [#text(size: 1.3em, weight: "bold", time) #h(0.3em) #text(size: 0.8em, fill: muted, what)],
-)
+// Column heading in one run of text: "PPO: 45 min of training on a GPU". The time is the number to remember.
+#let head(name, time, what) = [
+  #text(size: 1.15em, weight: "bold")[#name:] #h(0.2em)
+  #text(size: 1.3em, weight: "bold", time) #h(0.15em)
+  #text(size: 0.8em, fill: muted, what)
+]
 #let outcome(colour, body) = text(fill: colour, weight: "semibold", body)
 
 #slide[
