@@ -67,3 +67,5 @@
 
   #bibliography("main.bib", style: "ieee")
 ]
+
+#include "content/05_appendix.typ" // backup slides (demo backup: Nelson, Andreas)

@@ -134,3 +134,31 @@ blender -b -P $P/scripts/blender_hand_video.py -- render $P/figures/videos/blend
 A GPU (CUDA/OptiX, or Metal on a Mac) is used automatically; on a CPU it is a few seconds per 1080p frame and
 the clips have about 500 frames. Make a new poster frame after re-rendering
 (`ffmpeg -ss 10 -i <video>.mp4 -frames:v 1 <video>_poster.png`).
+
+## `speedup_bars.py`: the "From hours to minutes per generation" slide
+
+`figures/speedup/index.html` grows one stacked bar per milestone: the wall-clock of one evaluation job (one hand
+design trained and scored on one task), split into the phases of the dashboard's job timeline (export, preflight,
+train, screen, CPU score wait, other; same colours), then a "N× faster" callout from the first bar to the last.
+Per campaign and task it takes the median of each phase over the finished jobs of finished designs (generation ≥ 1;
+failed and still-running nodes are left out), and the bar is the mean of those medians over the campaign's fitness
+and filter tasks (aux tasks left out). Queue wait is not in the bars; it is in `data.json` (`queue_s`). The first bar
+is not a campaign: no evolution ever trained on the CPU sim, so it is the ORCA CPU baselines
+(`~/lschen_pomdar/references/cpu/baselines.json`, 1 learner × 1M samples), training time only, as one unsplit segment.
+The milestones are the `MILESTONES` list in the script (8 Dec and 10 Dec are computed but not shown).
+
+The script reads everything read-only over `ssh srl-nvidia` (trainlab `evolution/` and `runs/`, the CPU baselines),
+writes `figures/speedup/data.json` (every number with its source, per task and per campaign, plus generation
+wall-clocks) and puts the numbers the page draws into `index.html` (between `/*DATA*/` and `/*END*/`), so the page
+opens offline.
+
+```sh
+P=taskx-presentation/presentation; D=$P/figures/speedup
+python -I $P/scripts/speedup_bars.py $D                      # add --save-raw raw.json to keep the collection,
+                                                             # --raw raw.json to rebuild from it without ssh
+# poster frame for the PDF (the final frame)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1920,1080 \
+  --virtual-time-budget=8000 --screenshot=$PWD/$D/poster.png "file://$PWD/$D/index.html?static"
+```
+
+`?t=3` shows the animation at 3 s. The animation takes about 6.9 s and then holds the final frame.

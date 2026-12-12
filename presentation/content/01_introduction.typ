@@ -11,20 +11,24 @@
   rotate(angle, reflow: false, block(width: width, body)),
 )
 
-// A paper or news clipping: source line, headline, one key number.
-#let clipping(source, headline, body) = block(
-  width: 100%,
-  inset: 0.7em,
-  radius: 0.2em,
-  fill: luma(28),
-  stroke: 0.5pt + luma(70),
-  {
-    text(size: 0.45em, fill: muted, source)
-    v(0.2em)
-    text(size: 0.62em, weight: "bold", headline)
-    v(0.25em)
-    text(size: 0.52em, body)
-  },
+// A paper: a screenshot of its first page (title and authors, cropped from the arXiv PDF) with a
+// dark tag below it carrying the one number we quote.
+#let paper(file, note) = stack(
+  block(
+    width: 100%,
+    clip: true,
+    radius: (top: 0.2em),
+    fill: white,
+    stroke: 0.5pt + luma(70),
+    image("../figures/intro/" + file, width: 100%),
+  ),
+  block(
+    width: 100%,
+    inset: (x: 0.6em, y: 0.45em),
+    radius: (bottom: 0.2em),
+    fill: luma(28),
+    text(size: 0.5em, note),
+  ),
 )
 
 // LLMs got good at 3D/CAD work in 2026; Astra is the model behind our evolution loop.
@@ -33,11 +37,10 @@
 
   #block(height: 1fr, width: 100%, {
     tilted(
-      clipping(
-        [arXiv 2611.27967 · Nov 2026],
-        [Task2Hand: an LLM agent designs a dexterous hand],
-        [The agent writes the robot description, validators and training setup; its SAGE Hand beats
-          LEAP Hand on a hexagonal-prism task (45.6% vs 37.3% success) @task2hand.],
+      paper(
+        "paper_task2hand.png",
+        [An LLM agent designs a hand: its SAGE Hand beats LEAP Hand on a hexagonal prism
+          (45.6% vs 37.3% success) @task2hand],
       ),
       0%,
       0.2cm,
@@ -55,11 +58,10 @@
       2deg,
     )
     tilted(
-      clipping(
-        [VoxelMatters · Sep 2026],
-        [GPT-6 Astra turns photos into 3D models],
-        [BenchCAD, CAD code from rendered views (voxel IoU) @benchcad: \
-          *Astra 95.9%* · Claude Fable 5.1 84.3% · GPT-5.6 Sol 83.3%],
+      paper(
+        "paper_benchcad.png",
+        [CAD code from rendered views (voxel IoU) @benchcad: \
+          *GPT-6 Astra 95.9%* · Claude Fable 5.1 84.3% · GPT-5.6 Sol 83.3%],
       ),
       18%,
       6.8cm,
@@ -93,8 +95,7 @@
 ]
 
 // Some of the example scenes: the ORCA baseline policies (scripts/policy_rollout.py).
-// TODO(Ben): credit Dennis and POMDAR (his benchmark of tasks for comparing hands; we score on it).
-// Ask him how to cite it (RA-L submission, under review) and add it to main.bib.
+// Credits POMDAR, the benchmark we score every hand on @liconti2026pomdar.
 // TODO(Ben/Patrik): camera that pans around the hand during the rollout; the story: PPO with ORCA fails here.
 #let rollout(name) = media(
   path("../figures/videos/" + name + ".mp4"),
@@ -107,7 +108,7 @@
 #slide[
   = POMDAR
 
-  #text(size: 0.6em, fill: muted)[Benchmark of manipulation tasks for comparing hands, by Dennis (TODO: citation)]
+  #text(size: 0.6em, fill: muted)[A benchmark of dexterity for anthropomorphic hands, Liconti et al. @liconti2026pomdar]
 
   #grid(
     columns: (1fr, 1fr),

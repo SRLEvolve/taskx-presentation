@@ -1,0 +1,2095 @@
+{
+ "what": "Wall-clock of one evaluation job (one hand design on one task), mean over the campaign's fitness + filter tasks of the per-task median of each phase over finished jobs of finished designs (generation >= 1). Queue wait not in the bars (queue_s). Phases as the dashboard's job timeline (trainlab/src/timing.ts).",
+ "collected": "2026-12-12T19:04:05Z",
+ "phases": [
+  "export",
+  "preflight",
+  "train",
+  "screen",
+  "cpu_score",
+  "other"
+ ],
+ "speedup": 4.3,
+ "speedup_first_campaign": 2.3,
+ "bars": [
+  {
+   "key": "cpu",
+   "label": "CPU simulation",
+   "sub": "MuJoCo on CPU",
+   "shown": true,
+   "segments": null,
+   "total_s": 12173.4,
+   "tasks": {
+    "G2Sphere": {
+     "train_wall_h": [
+      2.809,
+      3.101
+     ],
+     "samples": [
+      1000000
+     ],
+     "pomdar_sim": [
+      "a15f9d3f"
+     ],
+     "cost": [
+      "measured"
+     ]
+    },
+    "G4CylinderSmall": {
+     "train_wall_h": [
+      2.97
+     ],
+     "samples": [
+      1000000
+     ],
+     "pomdar_sim": [
+      "d93e076e"
+     ],
+     "cost": [
+      "measured"
+     ]
+    },
+    "C4Fidget": {
+     "train_wall_h": [
+      1.959
+     ],
+     "samples": [
+      1000000
+     ],
+     "pomdar_sim": [
+      "a15f9d3f"
+     ],
+     "cost": [
+      "measured"
+     ]
+    },
+    "H5Pinch": {
+     "train_wall_h": [
+      3.436
+     ],
+     "samples": [
+      1000000
+     ],
+     "pomdar_sim": [
+      "d93e076e"
+     ],
+     "cost": [
+      "measured"
+     ]
+    },
+    "V2Stick": {
+     "train_wall_h": [
+      2.433
+     ],
+     "samples": [
+      1000000
+     ],
+     "pomdar_sim": [
+      "d93e076e"
+     ],
+     "cost": [
+      "measured"
+     ]
+    },
+    "H1Scissors": {
+     "train_wall_h": [
+      6.536
+     ],
+     "samples": [
+      1000000
+     ],
+     "pomdar_sim": [
+      "d93e076e"
+     ],
+     "cost": [
+      "measured"
+     ]
+    }
+   },
+   "unsplit": true,
+   "source": "srl-nvidia:~/lschen_pomdar/references/cpu/baselines.json (updated 2026-11-13T09:27:02Z): ORCA trained on the CPU sim (pomdar_sim ppo_continuous_action.py, 1 learner x 1M samples, 8 envs), train_wall_h per task, mean over seeds, then over the tasks G2Sphere, G4CylinderSmall, C4Fidget, H5Pinch, V2Stick, H1Scissors. Training only; no phase split exists. Not an evolution campaign."
+  },
+  {
+   "key": "20261109-1240-orca_evolution_1_restart",
+   "label": "GPU twin",
+   "sub": "MJWarp, 8 parallel learners",
+   "shown": true,
+   "segments": {
+    "export": 253.1,
+    "preflight": 35.9,
+    "train": 5010.6,
+    "screen": 1135.7,
+    "cpu_score": 0.0,
+    "other": 0.0
+   },
+   "total_s": 6435.3,
+   "total_s_from_means": 6435.3,
+   "mean_of_median_totals_s": 6435.3,
+   "queue_s": 1181.6,
+   "designs": 1,
+   "excluded_nodes": {
+    "status training": 1
+   },
+   "tasks": {
+    "G5Cylinder": {
+     "role": "fitness",
+     "jobs": 1,
+     "designs": 1,
+     "samples": [
+      1200000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 149.2,
+      "preflight": 32.7,
+      "train": 2517.3,
+      "screen": 855.9,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 149.2,
+      "preflight": 32.7,
+      "train": 2517.3,
+      "screen": 855.9,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 3555.1,
+     "median_queue_s": 4.6,
+     "runs": [
+      "20261109-1241-G5Cylinder-EvoOrcaReplica-0cff"
+     ]
+    },
+    "G2Sphere": {
+     "role": "fitness",
+     "jobs": 1,
+     "designs": 1,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 473.2,
+      "preflight": 49.8,
+      "train": 8594.6,
+      "screen": 1249.5,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 473.2,
+      "preflight": 49.8,
+      "train": 8594.6,
+      "screen": 1249.5,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 10367.1,
+     "median_queue_s": 3.2,
+     "runs": [
+      "20261109-1242-G2Sphere-EvoOrcaReplica-7773"
+     ]
+    },
+    "C4Fidget": {
+     "role": "fitness",
+     "jobs": 1,
+     "designs": 1,
+     "samples": [
+      1804800
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 136.8,
+      "preflight": 25.2,
+      "train": 3919.9,
+      "screen": 1301.8,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 136.8,
+      "preflight": 25.2,
+      "train": 3919.9,
+      "screen": 1301.8,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 5383.7,
+     "median_queue_s": 3536.9,
+     "runs": [
+      "20261109-1242-C4Fidget-EvoOrcaReplica-6f31"
+     ]
+    }
+   },
+   "generations": [],
+   "source": "srl-nvidia:/home/nvidia/lschen_pomdar/trainlab/evolution/20261109-1240-orca_evolution_1_restart (nodes, events.jsonl) and runs/<run>/events.jsonl + iterations/<k>/result.json phases of the runs listed per task",
+   "title": "Orca Evolution 1 (restart)"
+  },
+  {
+   "key": "20261113-2027-task_set_v1_g2_g4_c4_h5_",
+   "label": "Solver + contact tuning",
+   "sub": "fewer iterations, contact pruning",
+   "shown": true,
+   "segments": {
+    "export": 125.9,
+    "preflight": 22.4,
+    "train": 3428.2,
+    "screen": 619.9,
+    "cpu_score": 0.0,
+    "other": 0.0
+   },
+   "total_s": 4196.4,
+   "total_s_from_means": 4191.5,
+   "mean_of_median_totals_s": 4182.9,
+   "queue_s": 739.4,
+   "designs": 8,
+   "excluded_nodes": {
+    "seed (generation 0)": 1,
+    "status failed": 2
+   },
+   "tasks": {
+    "G2Sphere": {
+     "role": "fitness",
+     "jobs": 9,
+     "designs": 8,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 131.0,
+      "preflight": 32.4,
+      "train": 6043.6,
+      "screen": 1145.3,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 116.5,
+      "preflight": 29.1,
+      "train": 6026.3,
+      "screen": 1107.3,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 7279.9,
+     "median_queue_s": 0.0,
+     "runs": [
+      "20261114-0854-G2Sphere-EvoOrcaReplica-a986",
+      "20261114-1059-G2Sphere-EvoOrcaReplica-2360",
+      "20261114-1326-G2Sphere-EvoOrcaReplicaV2PoseParity-3b98",
+      "20261114-1543-G2Sphere-EvoOrcaReplica-ad2b",
+      "20261114-1754-G2Sphere-EvoOrcaReplica-0d49",
+      "20261114-2010-G2Sphere-EvoOrcaReplica-ac46",
+      "20261114-2338-G2Sphere-EvoOrcaReplica-b29b",
+      "20261115-0153-G2Sphere-EvoOrcaReplica-1f59",
+      "20261115-0409-G2Sphere-EvoOrcaReplica-e201"
+     ]
+    },
+    "G4CylinderSmall": {
+     "role": "fitness",
+     "jobs": 9,
+     "designs": 8,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 82.0,
+      "preflight": 21.2,
+      "train": 3376.5,
+      "screen": 704.8,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 73.1,
+      "preflight": 18.9,
+      "train": 3388.3,
+      "screen": 708.7,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 4195.2,
+     "median_queue_s": 0.0,
+     "runs": [
+      "20261114-0854-G4CylinderSmall-EvoOrcaReplica-b00f",
+      "20261114-1100-G4CylinderSmall-EvoOrcaReplica-5eb8",
+      "20261114-1327-G4CylinderSmall-EvoOrcaReplicaV2PoseParity-0471",
+      "20261114-1543-G4CylinderSmall-EvoOrcaReplica-8b53",
+      "20261114-1755-G4CylinderSmall-EvoOrcaReplica-3261",
+      "20261114-2010-G4CylinderSmall-EvoOrcaReplica-6a73",
+      "20261114-2339-G4CylinderSmall-EvoOrcaReplica-5d0c",
+      "20261115-0153-G4CylinderSmall-EvoOrcaReplica-6276",
+      "20261115-0409-G4CylinderSmall-EvoOrcaReplica-ca24"
+     ]
+    },
+    "C4Fidget": {
+     "role": "fitness",
+     "jobs": 9,
+     "designs": 8,
+     "samples": [
+      1804800
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 79.2,
+      "preflight": 16.4,
+      "train": 1516.6,
+      "screen": 481.5,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 72.2,
+      "preflight": 14.7,
+      "train": 1505.1,
+      "screen": 478.4,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 2080.3,
+     "median_queue_s": 5.0,
+     "runs": [
+      "20261114-0854-C4Fidget-EvoOrcaReplica-f01a",
+      "20261114-1100-C4Fidget-EvoOrcaReplica-43ab",
+      "20261114-1327-C4Fidget-EvoOrcaReplicaV2PoseParity-3322",
+      "20261114-1543-C4Fidget-EvoOrcaReplica-4f57",
+      "20261114-1755-C4Fidget-EvoOrcaReplica-46c9",
+      "20261114-2011-C4Fidget-EvoOrcaReplica-ce7e",
+      "20261114-2339-C4Fidget-EvoOrcaReplica-f423",
+      "20261115-0153-C4Fidget-EvoOrcaReplica-42d1",
+      "20261115-0409-C4Fidget-EvoOrcaReplica-ba08"
+     ]
+    },
+    "H5Pinch": {
+     "role": "fitness",
+     "jobs": 9,
+     "designs": 8,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 114.1,
+      "preflight": 20.7,
+      "train": 3121.0,
+      "screen": 494.4,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 103.1,
+      "preflight": 18.7,
+      "train": 3148.0,
+      "screen": 490.6,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 3712.2,
+     "median_queue_s": 5.0,
+     "runs": [
+      "20261114-0854-H5Pinch-EvoOrcaReplica-f5f9",
+      "20261114-1100-H5Pinch-EvoOrcaReplica-5b13",
+      "20261114-1327-H5Pinch-EvoOrcaReplicaV2PoseParity-a4ed",
+      "20261114-1543-H5Pinch-EvoOrcaReplica-8766",
+      "20261114-1755-H5Pinch-EvoOrcaReplica-c16a",
+      "20261114-2011-H5Pinch-EvoOrcaReplica-abc2",
+      "20261114-2339-H5Pinch-EvoOrcaReplica-4dc9",
+      "20261115-0154-H5Pinch-EvoOrcaReplica-a315",
+      "20261115-0409-H5Pinch-EvoOrcaReplica-5556"
+     ]
+    },
+    "V2Stick": {
+     "role": "fitness",
+     "jobs": 9,
+     "designs": 8,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 77.0,
+      "preflight": 21.7,
+      "train": 2737.6,
+      "screen": 685.7,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 79.2,
+      "preflight": 21.8,
+      "train": 2767.7,
+      "screen": 683.1,
+      "cpu_score": 0.0,
+      "other": 0.6
+     },
+     "median_total_s": 3530.4,
+     "median_queue_s": 1935.4,
+     "runs": [
+      "20261114-0854-V2Stick-EvoOrcaReplica-16be",
+      "20261114-1100-V2Stick-EvoOrcaReplica-07f9",
+      "20261114-1327-V2Stick-EvoOrcaReplicaV2PoseParity-6042",
+      "20261114-1544-V2Stick-EvoOrcaReplica-cf1e",
+      "20261114-1755-V2Stick-EvoOrcaReplica-12df",
+      "20261114-2011-V2Stick-EvoOrcaReplica-a89f",
+      "20261114-2339-V2Stick-EvoOrcaReplica-663f",
+      "20261115-0154-V2Stick-EvoOrcaReplica-55f1",
+      "20261115-0409-V2Stick-EvoOrcaReplica-e30b"
+     ]
+    },
+    "H1Scissors": {
+     "role": "filter",
+     "jobs": 8,
+     "designs": 8,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      4
+     ],
+     "median_s": {
+      "export": 272.1,
+      "preflight": 22.2,
+      "train": 3773.6,
+      "screen": 207.6,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 278.2,
+      "preflight": 22.6,
+      "train": 3775.6,
+      "screen": 220.8,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 4299.6,
+     "median_queue_s": 2490.7,
+     "runs": [
+      "20261114-0855-H1Scissors-EvoOrcaReplica-d50b",
+      "20261114-1100-H1Scissors-EvoOrcaReplica-e3ee",
+      "20261114-1327-H1Scissors-EvoOrcaReplicaV2PoseParity-c9b0",
+      "20261114-1544-H1Scissors-EvoOrcaReplica-baed",
+      "20261114-1755-H1Scissors-EvoOrcaReplica-cb61",
+      "20261114-2011-H1Scissors-EvoOrcaReplica-cf82",
+      "20261115-0154-H1Scissors-EvoOrcaReplica-1201",
+      "20261115-0410-H1Scissors-EvoOrcaReplica-aaf1"
+     ]
+    }
+   },
+   "generations": [
+    {
+     "generation": 1,
+     "min": 125.4,
+     "children": 1,
+     "done": 1
+    },
+    {
+     "generation": 2,
+     "min": 147.4,
+     "children": 1,
+     "done": 1
+    },
+    {
+     "generation": 3,
+     "min": 131.0,
+     "children": 1,
+     "done": 1
+    },
+    {
+     "generation": 4,
+     "min": 5.5,
+     "children": 1,
+     "done": 0
+    },
+    {
+     "generation": 5,
+     "min": 129.7,
+     "children": 1,
+     "done": 1
+    },
+    {
+     "generation": 6,
+     "min": 137.5,
+     "children": 1,
+     "done": 1
+    },
+    {
+     "generation": 7,
+     "min": 334.4,
+     "children": 1,
+     "done": 1
+    },
+    {
+     "generation": 8,
+     "min": 7.4,
+     "children": 1,
+     "done": 0
+    },
+    {
+     "generation": 9,
+     "min": 135.0,
+     "children": 1,
+     "done": 1
+    },
+    {
+     "generation": 10,
+     "min": 128.1,
+     "children": 1,
+     "done": 1
+    }
+   ],
+   "source": "srl-nvidia:/home/nvidia/lschen_pomdar/trainlab/evolution/20261113-2027-task_set_v1_g2_g4_c4_h5_ (nodes, events.jsonl) and runs/<run>/events.jsonl + iterations/<k>/result.json phases of the runs listed per task",
+   "title": "Task set v1: G2 G4 C4 H5 V2Stick"
+  },
+  {
+   "key": "20261116-2028-fastiter_v1_train_fitnes",
+   "label": "Shorter training",
+   "sub": "1.8M instead of 2.4M samples",
+   "shown": true,
+   "segments": {
+    "export": 76.8,
+    "preflight": 8.3,
+    "train": 2780.2,
+    "screen": 567.5,
+    "cpu_score": 381.2,
+    "other": 0.0
+   },
+   "total_s": 3814.0,
+   "total_s_from_means": 4455.8,
+   "mean_of_median_totals_s": 3761.4,
+   "queue_s": 3.0,
+   "designs": 15,
+   "excluded_nodes": {
+    "seed (generation 0)": 1,
+    "status failed": 6
+   },
+   "tasks": {
+    "G2Sphere": {
+     "role": "fitness",
+     "jobs": 57,
+     "designs": 15,
+     "samples": [
+      1804800
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 0.0,
+      "preflight": 0.0,
+      "train": 3235.7,
+      "screen": 964.4,
+      "cpu_score": 300.2,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 10.8,
+      "preflight": 5.6,
+      "train": 3237.8,
+      "screen": 980.5,
+      "cpu_score": 305.2,
+      "other": 0.0
+     },
+     "median_total_s": 4526.8,
+     "median_queue_s": 0.0,
+     "runs": [
+      "20261116-2219-G2Sphere-EvoOrcaReplica-3877",
+      "20261117-0135-G2Sphere-EvoOrcaReplica-61c1",
+      "20261117-0249-G2Sphere-EvoOrcaReplica-7923",
+      "20261117-0403-G2Sphere-EvoOrcaReplica-ab13",
+      "20261117-0718-G2Sphere-EvoOrcaReplica-7ef6",
+      "20261117-0718-G2Sphere-EvoOrcaReplica-ad22",
+      "20261117-0832-G2Sphere-EvoOrcaReplica-829f",
+      "20261117-0834-G2Sphere-EvoOrcaReplica-5051",
+      "20261117-0947-G2Sphere-EvoOrcaReplica-0878",
+      "20261117-0957-G2Sphere-EvoOrcaReplica-a9f2",
+      "20261117-1106-G2Sphere-EvoOrcaReplica-ee23",
+      "20261117-1949-G2Sphere-EvoOrcaReplica-6965",
+      "20261118-0114-G2Sphere-EvoOrcaReplica-4944",
+      "20261118-0704-G2Sphere-EvoOrcaReplica-5a82",
+      "20261118-0716-G2Sphere-EvoOrcaReplica-1820",
+      "20261118-0716-G2Sphere-EvoOrcaReplica-831e",
+      "20261118-0822-G2Sphere-EvoOrcaReplica-0a14",
+      "20261118-0830-G2Sphere-EvoOrcaReplica-73e0",
+      "20261118-0833-G2Sphere-EvoOrcaReplica-5751",
+      "20261118-0938-G2Sphere-EvoOrcaReplica-e8c1",
+      "20261118-0946-G2Sphere-EvoOrcaReplica-26db",
+      "20261118-0948-G2Sphere-EvoOrcaReplica-643c",
+      "20261118-1102-G2Sphere-EvoOrcaReplica-8a54",
+      "20261118-1103-G2Sphere-EvoOrcaReplica-f900",
+      "20261118-1946-G2Sphere-EvoOrcaReplica-5d57",
+      "20261118-1946-G2Sphere-EvoOrcaReplica-83c7",
+      "20261118-2101-G2Sphere-EvoOrcaReplica-44ca",
+      "20261118-2102-G2Sphere-EvoOrcaReplica-e432",
+      "20261118-2220-G2Sphere-EvoOrcaReplica-f4f7",
+      "20261118-2245-G2Sphere-EvoOrcaReplica-e009",
+      "20261118-2336-G2Sphere-EvoOrcaReplica-5fab",
+      "20261119-0003-G2Sphere-EvoOrcaReplica-47d1",
+      "20261119-0323-G2Sphere-EvoOrcaReplica-3a9f",
+      "20261119-0323-G2Sphere-EvoOrcaReplica-8afc",
+      "20261119-0438-G2Sphere-EvoOrcaReplica-ff3d",
+      "20261119-0441-G2Sphere-EvoOrcaReplica-e32b",
+      "20261119-0554-G2Sphere-EvoOrcaReplica-4665",
+      "20261119-0627-G2Sphere-EvoOrcaReplica-eec8",
+      "20261119-0715-G2Sphere-EvoOrcaReplica-1d53",
+      "20261119-0741-G2Sphere-EvoOrcaReplica-3f7c",
+      "20261119-0909-G2Sphere-EvoOrcaReplica-8617",
+      "20261119-1041-G2Sphere-EvoOrcaReplica-b315",
+      "20261119-1157-G2Sphere-EvoOrcaReplica-73d3",
+      "20261119-1310-G2Sphere-EvoOrcaReplica-93aa",
+      "20261119-1620-G2Sphere-EvoOrcaReplica-b56b"
+     ]
+    },
+    "G4CylinderSmall": {
+     "role": "fitness",
+     "jobs": 44,
+     "designs": 15,
+     "samples": [
+      1804800
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 0.0,
+      "preflight": 0.0,
+      "train": 2194.4,
+      "screen": 698.2,
+      "cpu_score": 210.1,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 22.9,
+      "preflight": 7.8,
+      "train": 2341.8,
+      "screen": 699.3,
+      "cpu_score": 219.7,
+      "other": 428.8
+     },
+     "median_total_s": 3138.3,
+     "median_queue_s": 0.0,
+     "runs": [
+      "20261116-2219-G4CylinderSmall-EvoOrcaReplica-3291",
+      "20261117-0135-G4CylinderSmall-EvoOrcaReplica-9b6e",
+      "20261117-0249-G4CylinderSmall-EvoOrcaReplica-bd4c",
+      "20261117-0718-G4CylinderSmall-EvoOrcaReplica-e934",
+      "20261117-0719-G4CylinderSmall-EvoOrcaReplica-8980",
+      "20261117-0833-G4CylinderSmall-EvoOrcaReplica-041c",
+      "20261117-0834-G4CylinderSmall-EvoOrcaReplica-f6a7",
+      "20261117-0947-G4CylinderSmall-EvoOrcaReplica-fe15",
+      "20261117-0957-G4CylinderSmall-EvoOrcaReplica-af28",
+      "20261117-1949-G4CylinderSmall-EvoOrcaReplica-bcc9",
+      "20261118-0111-G4CylinderSmall-EvoOrcaReplica-bc9d",
+      "20261118-0112-G4CylinderSmall-EvoOrcaReplica-6636",
+      "20261118-0114-G4CylinderSmall-EvoOrcaReplica-5fab",
+      "20261118-0830-G4CylinderSmall-EvoOrcaReplica-788e",
+      "20261118-0834-G4CylinderSmall-EvoOrcaReplica-1ae6",
+      "20261118-0946-G4CylinderSmall-EvoOrcaReplica-fc48",
+      "20261118-0948-G4CylinderSmall-EvoOrcaReplica-a7c3",
+      "20261118-1103-G4CylinderSmall-EvoOrcaReplica-ece5",
+      "20261118-1103-G4CylinderSmall-EvoOrcaReplica-f7c2",
+      "20261118-1548-G4CylinderSmall-EvoOrcaReplica-2852",
+      "20261118-1550-G4CylinderSmall-EvoOrcaReplica-66a5",
+      "20261118-2102-G4CylinderSmall-EvoOrcaReplica-68b7",
+      "20261118-2102-G4CylinderSmall-EvoOrcaReplica-7f06",
+      "20261118-2220-G4CylinderSmall-EvoOrcaReplica-ca20",
+      "20261118-2245-G4CylinderSmall-EvoOrcaReplica-e858",
+      "20261118-2336-G4CylinderSmall-EvoOrcaReplica-65fd",
+      "20261119-0128-G4CylinderSmall-EvoOrcaReplica-b456",
+      "20261119-0129-G4CylinderSmall-EvoOrcaReplica-a108",
+      "20261119-0438-G4CylinderSmall-EvoOrcaReplica-57c8",
+      "20261119-0441-G4CylinderSmall-EvoOrcaReplica-7c90",
+      "20261119-0627-G4CylinderSmall-EvoOrcaReplica-08a6",
+      "20261119-0909-G4CylinderSmall-EvoOrcaReplica-3c14",
+      "20261119-1041-G4CylinderSmall-EvoOrcaReplica-6552",
+      "20261119-1157-G4CylinderSmall-EvoOrcaReplica-e41a",
+      "20261119-1310-G4CylinderSmall-EvoOrcaReplica-6713",
+      "20261119-1620-G4CylinderSmall-EvoOrcaReplica-813a"
+     ]
+    },
+    "C4Fidget": {
+     "role": "fitness",
+     "jobs": 40,
+     "designs": 15,
+     "samples": [
+      1804800
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 0.0,
+      "preflight": 0.0,
+      "train": 1471.3,
+      "screen": 484.0,
+      "cpu_score": 195.1,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 28.7,
+      "preflight": 6.2,
+      "train": 1583.9,
+      "screen": 481.8,
+      "cpu_score": 201.1,
+      "other": 581.6
+     },
+     "median_total_s": 2174.9,
+     "median_queue_s": 5.0,
+     "runs": [
+      "20261116-2219-C4Fidget-EvoOrcaReplica-1a7e",
+      "20261117-0135-C4Fidget-EvoOrcaReplica-637d",
+      "20261117-0249-C4Fidget-EvoOrcaReplica-71f3",
+      "20261117-0403-C4Fidget-EvoOrcaReplica-5739",
+      "20261117-0530-C4Fidget-EvoOrcaReplica-1c10",
+      "20261117-0531-C4Fidget-EvoOrcaReplica-95ee",
+      "20261117-0834-C4Fidget-EvoOrcaReplica-5bac",
+      "20261117-0957-C4Fidget-EvoOrcaReplica-daf4",
+      "20261117-1949-C4Fidget-EvoOrcaReplica-5492",
+      "20261118-0111-C4Fidget-EvoOrcaReplica-f12d",
+      "20261118-0112-C4Fidget-EvoOrcaReplica-9865",
+      "20261118-0114-C4Fidget-EvoOrcaReplica-204c",
+      "20261118-0704-C4Fidget-EvoOrcaReplica-e8f2",
+      "20261118-0822-C4Fidget-EvoOrcaReplica-80a0",
+      "20261118-0938-C4Fidget-EvoOrcaReplica-2ccf",
+      "20261118-1548-C4Fidget-EvoOrcaReplica-3730",
+      "20261118-1550-C4Fidget-EvoOrcaReplica-fe86",
+      "20261119-0128-C4Fidget-EvoOrcaReplica-086b",
+      "20261119-0129-C4Fidget-EvoOrcaReplica-03d6",
+      "20261119-0438-C4Fidget-EvoOrcaReplica-4044",
+      "20261119-0442-C4Fidget-EvoOrcaReplica-237f",
+      "20261119-0554-C4Fidget-EvoOrcaReplica-5df7",
+      "20261119-0628-C4Fidget-EvoOrcaReplica-43a7",
+      "20261119-0716-C4Fidget-EvoOrcaReplica-3374",
+      "20261119-0741-C4Fidget-EvoOrcaReplica-2576",
+      "20261119-0909-C4Fidget-EvoOrcaReplica-fe6e",
+      "20261119-1041-C4Fidget-EvoOrcaReplica-6703",
+      "20261119-1620-C4Fidget-EvoOrcaReplica-e3fa"
+     ]
+    },
+    "H5Pinch": {
+     "role": "fitness",
+     "jobs": 22,
+     "designs": 15,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 100.4,
+      "preflight": 19.6,
+      "train": 3105.1,
+      "screen": 500.9,
+      "cpu_score": 315.2,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 71.6,
+      "preflight": 14.1,
+      "train": 3777.0,
+      "screen": 474.5,
+      "cpu_score": 320.0,
+      "other": 1300.3
+     },
+     "median_total_s": 3915.9,
+     "median_queue_s": 5.0,
+     "runs": [
+      "20261116-2219-H5Pinch-EvoOrcaReplica-b981",
+      "20261117-0530-H5Pinch-EvoOrcaReplica-d736",
+      "20261117-0531-H5Pinch-EvoOrcaReplica-642e",
+      "20261117-2056-H5Pinch-EvoOrcaReplica-4272",
+      "20261117-2146-H5Pinch-EvoOrcaReplica-5519",
+      "20261117-2252-H5Pinch-EvoOrcaReplica-fa3a",
+      "20261117-2357-H5Pinch-EvoOrcaReplica-43f0",
+      "20261118-0111-H5Pinch-EvoOrcaReplica-dd95",
+      "20261118-0112-H5Pinch-EvoOrcaReplica-bdec",
+      "20261118-0114-H5Pinch-EvoOrcaReplica-61df",
+      "20261118-1221-H5Pinch-EvoOrcaReplica-0c78",
+      "20261118-1327-H5Pinch-EvoOrcaReplica-91bd",
+      "20261118-1431-H5Pinch-EvoOrcaReplica-d4b1",
+      "20261118-1548-H5Pinch-EvoOrcaReplica-6c4a",
+      "20261118-1550-H5Pinch-EvoOrcaReplica-9e9c",
+      "20261119-0128-H5Pinch-EvoOrcaReplica-e2f2",
+      "20261119-0129-H5Pinch-EvoOrcaReplica-2777",
+      "20261119-0909-H5Pinch-EvoOrcaReplica-37d2",
+      "20261119-1620-H5Pinch-EvoOrcaReplica-4bb1"
+     ]
+    },
+    "H1Scissors": {
+     "role": "filter",
+     "jobs": 15,
+     "designs": 15,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      4
+     ],
+     "median_s": {
+      "export": 283.8,
+      "preflight": 22.1,
+      "train": 3894.7,
+      "screen": 190.1,
+      "cpu_score": 885.4,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 285.9,
+      "preflight": 22.5,
+      "train": 3949.2,
+      "screen": 167.9,
+      "cpu_score": 752.4,
+      "other": 0.3
+     },
+     "median_total_s": 5050.9,
+     "median_queue_s": 5.0,
+     "runs": [
+      "20261116-2219-H1Scissors-EvoOrcaReplica-ca11",
+      "20261117-0530-H1Scissors-EvoOrcaReplica-1ed3",
+      "20261117-0531-H1Scissors-EvoOrcaReplica-2606",
+      "20261118-0111-H1Scissors-EvoOrcaReplica-86b4",
+      "20261118-0112-H1Scissors-EvoOrcaReplica-1b23",
+      "20261118-0114-H1Scissors-EvoOrcaReplica-a384",
+      "20261118-1548-H1Scissors-EvoOrcaReplica-00b8",
+      "20261118-1550-H1Scissors-EvoOrcaReplica-2e5c",
+      "20261119-0128-H1Scissors-EvoOrcaReplica-3ff7",
+      "20261119-0129-H1Scissors-EvoOrcaReplica-26cf",
+      "20261119-0909-H1Scissors-EvoOrcaReplica-4945",
+      "20261119-1620-H1Scissors-EvoOrcaReplica-c95c"
+     ]
+    }
+   },
+   "generations": [
+    {
+     "generation": 1,
+     "min": 428.7,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 2,
+     "min": 1182.7,
+     "children": 3,
+     "done": 2
+    },
+    {
+     "generation": 3,
+     "min": 875.9,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 4,
+     "min": 580.3,
+     "children": 3,
+     "done": 2
+    },
+    {
+     "generation": 5,
+     "min": 459.0,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 6,
+     "min": 433.5,
+     "children": 3,
+     "done": 1
+    },
+    {
+     "generation": 7,
+     "min": 213.1,
+     "children": 3,
+     "done": 1
+    }
+   ],
+   "source": "srl-nvidia:/home/nvidia/lschen_pomdar/trainlab/evolution/20261116-2028-fastiter_v1_train_fitnes (nodes, events.jsonl) and runs/<run>/events.jsonl + iterations/<k>/result.json phases of the runs listed per task",
+   "title": "fastiter v1 (train fitness, elite, racing)"
+  },
+  {
+   "key": "20261208-0926-orca_replica_evolution",
+   "label": "8 Dec",
+   "sub": "evolution",
+   "shown": false,
+   "segments": {
+    "export": 120.0,
+    "preflight": 19.6,
+    "train": 2687.0,
+    "screen": 138.0,
+    "cpu_score": 18.0,
+    "other": 0.0
+   },
+   "total_s": 2982.6,
+   "total_s_from_means": 3084.3,
+   "mean_of_median_totals_s": 3004.3,
+   "queue_s": 1928.9,
+   "designs": 28,
+   "excluded_nodes": {
+    "status failed": 8,
+    "seed (generation 0)": 1
+   },
+   "tasks": {
+    "G2Sphere": {
+     "role": "fitness",
+     "jobs": 31,
+     "designs": 28,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 121.4,
+      "preflight": 21.4,
+      "train": 3788.8,
+      "screen": 209.0,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 113.9,
+      "preflight": 20.3,
+      "train": 3818.7,
+      "screen": 203.4,
+      "cpu_score": 75.0,
+      "other": 0.0
+     },
+     "median_total_s": 4213.7,
+     "median_queue_s": 5.0,
+     "runs": [
+      "20261208-1144-G2Sphere-EvoOrcaReplica-beb6",
+      "20261208-1146-G2Sphere-EvoOrcaReplica-1df7",
+      "20261208-1619-G2Sphere-EvoOrcaFullHandTendonIndex-6a9e",
+      "20261208-1621-G2Sphere-EvoOrcaReplica-e0c1",
+      "20261208-1847-G2Sphere-EvoOrcaReplica-13b8",
+      "20261208-1848-G2Sphere-EvoOrcaReplica-1ca3",
+      "20261208-1849-G2Sphere-EvoOrcaXhandUlnarPair-6b6b",
+      "20261208-2152-G2Sphere-EvoOrcaUlnarPairLowV2Pregrasp-50ba",
+      "20261208-2153-G2Sphere-EvoOrcaReplica-6cb6",
+      "20261208-2155-G2Sphere-EvoOrcaAllegroUlnarDip-3f37",
+      "20261208-2322-G2Sphere-EvoOrcaReplica-cf0d",
+      "20261209-0056-G2Sphere-EvoOrcaStandoffInsertionPinch-fcc1",
+      "20261209-0057-G2Sphere-EvoOrcaReplica-5cda",
+      "20261209-0059-G2Sphere-EvoOrcaXhandSteppedUlnarRow-f28c",
+      "20261209-0408-G2Sphere-EvoOrcaReplica-2d17",
+      "20261209-0409-G2Sphere-EvoOrcaLeapBasalMiddle-c99c",
+      "20261209-0707-G2Sphere-EvoOrcaHookedRingCapture-5fdd",
+      "20261209-0708-G2Sphere-EvoOrcaReplica-eec7",
+      "20261209-0710-G2Sphere-EvoOrcaRadialSteeringThumb-93b2",
+      "20261209-0901-G2Sphere-EvoOrcaReplica-1c4f",
+      "20261209-1033-G2Sphere-EvoOrcaRadialSteeringThumb-aab1",
+      "20261209-1219-G2Sphere-EvoOrcaRecessedDorsalPalm-cad8",
+      "20261209-1220-G2Sphere-EvoOrcaReplica-bda7",
+      "20261209-1222-G2Sphere-EvoOrcaParallelRingReturnThumb-a9e8",
+      "20261209-1506-G2Sphere-EvoOrcaPalmarDropjawRing-bdeb",
+      "20261209-1507-G2Sphere-EvoOrcaReplica-f487",
+      "20261209-1509-G2Sphere-EvoOrcaDualTierOpposition-b31b",
+      "20261209-1850-G2Sphere-EvoOrcaCrossClosingRingJaw-e46e",
+      "20261209-1851-G2Sphere-EvoOrcaReplica-493d",
+      "20261209-2158-G2Sphere-EvoOrcaReverseFacingRingClamp-6d73",
+      "20261209-2159-G2Sphere-EvoOrcaReplica-5b33"
+     ]
+    },
+    "C1Thread": {
+     "role": "fitness",
+     "jobs": 30,
+     "designs": 28,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 64.6,
+      "preflight": 15.6,
+      "train": 1456.4,
+      "screen": 83.7,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 65.1,
+      "preflight": 15.7,
+      "train": 1447.4,
+      "screen": 83.0,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 1624.8,
+     "median_queue_s": 1512.9,
+     "runs": [
+      "20261208-1144-C1Thread-EvoOrcaReplica-b805",
+      "20261208-1146-C1Thread-EvoOrcaReplica-7e70",
+      "20261208-1619-C1Thread-EvoOrcaFullHandTendonIndex-14bd",
+      "20261208-1622-C1Thread-EvoOrcaReplica-caa5",
+      "20261208-1847-C1Thread-EvoOrcaReplica-a7b9",
+      "20261208-1848-C1Thread-EvoOrcaReplica-a6ac",
+      "20261208-1849-C1Thread-EvoOrcaXhandUlnarPair-4a8d",
+      "20261208-2152-C1Thread-EvoOrcaUlnarPairLowV2Pregrasp-126a",
+      "20261208-2153-C1Thread-EvoOrcaReplica-928f",
+      "20261208-2155-C1Thread-EvoOrcaAllegroUlnarDip-4bd2",
+      "20261209-0056-C1Thread-EvoOrcaStandoffInsertionPinch-77ba",
+      "20261209-0057-C1Thread-EvoOrcaReplica-a732",
+      "20261209-0059-C1Thread-EvoOrcaXhandSteppedUlnarRow-d88e",
+      "20261209-0408-C1Thread-EvoOrcaReplica-cfb0",
+      "20261209-0409-C1Thread-EvoOrcaLeapBasalMiddle-8eb6",
+      "20261209-0707-C1Thread-EvoOrcaHookedRingCapture-7aa3",
+      "20261209-0708-C1Thread-EvoOrcaReplica-09fb",
+      "20261209-0710-C1Thread-EvoOrcaRadialSteeringThumb-562c",
+      "20261209-0902-C1Thread-EvoOrcaReplica-8894",
+      "20261209-1033-C1Thread-EvoOrcaRadialSteeringThumb-d864",
+      "20261209-1219-C1Thread-EvoOrcaRecessedDorsalPalm-6ddb",
+      "20261209-1221-C1Thread-EvoOrcaReplica-a0d6",
+      "20261209-1222-C1Thread-EvoOrcaParallelRingReturnThumb-6984",
+      "20261209-1506-C1Thread-EvoOrcaPalmarDropjawRing-e376",
+      "20261209-1508-C1Thread-EvoOrcaReplica-1a1c",
+      "20261209-1509-C1Thread-EvoOrcaDualTierOpposition-5f5f",
+      "20261209-1850-C1Thread-EvoOrcaCrossClosingRingJaw-594a",
+      "20261209-1852-C1Thread-EvoOrcaReplica-8d33",
+      "20261209-2158-C1Thread-EvoOrcaReverseFacingRingClamp-cb32",
+      "20261209-2200-C1Thread-EvoOrcaReplica-71ac"
+     ]
+    },
+    "H5Pinch": {
+     "role": "fitness",
+     "jobs": 30,
+     "designs": 28,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 100.5,
+      "preflight": 19.9,
+      "train": 2652.1,
+      "screen": 100.2,
+      "cpu_score": 15.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 103.9,
+      "preflight": 20.1,
+      "train": 2648.0,
+      "screen": 99.8,
+      "cpu_score": 116.1,
+      "other": 0.0
+     },
+     "median_total_s": 2896.9,
+     "median_queue_s": 2340.4,
+     "runs": [
+      "20261208-1144-H5Pinch-EvoOrcaReplica-4530",
+      "20261208-1146-H5Pinch-EvoOrcaReplica-16e4",
+      "20261208-1619-H5Pinch-EvoOrcaFullHandTendonIndex-b049",
+      "20261208-1622-H5Pinch-EvoOrcaReplica-db25",
+      "20261208-1847-H5Pinch-EvoOrcaReplica-0043",
+      "20261208-1848-H5Pinch-EvoOrcaReplica-7fe3",
+      "20261208-1849-H5Pinch-EvoOrcaXhandUlnarPair-0697",
+      "20261208-2152-H5Pinch-EvoOrcaUlnarPairLowV2Pregrasp-52c4",
+      "20261208-2154-H5Pinch-EvoOrcaReplica-bdbb",
+      "20261208-2155-H5Pinch-EvoOrcaAllegroUlnarDip-daf0",
+      "20261209-0056-H5Pinch-EvoOrcaStandoffInsertionPinch-8c95",
+      "20261209-0058-H5Pinch-EvoOrcaReplica-846c",
+      "20261209-0059-H5Pinch-EvoOrcaXhandSteppedUlnarRow-e5b7",
+      "20261209-0408-H5Pinch-EvoOrcaReplica-7e8a",
+      "20261209-0410-H5Pinch-EvoOrcaLeapBasalMiddle-d490",
+      "20261209-0707-H5Pinch-EvoOrcaHookedRingCapture-6540",
+      "20261209-0709-H5Pinch-EvoOrcaReplica-a35c",
+      "20261209-0710-H5Pinch-EvoOrcaRadialSteeringThumb-87e2",
+      "20261209-0902-H5Pinch-EvoOrcaReplica-54f9",
+      "20261209-1034-H5Pinch-EvoOrcaRadialSteeringThumb-179b",
+      "20261209-1219-H5Pinch-EvoOrcaRecessedDorsalPalm-744c",
+      "20261209-1221-H5Pinch-EvoOrcaReplica-f615",
+      "20261209-1222-H5Pinch-EvoOrcaParallelRingReturnThumb-bac5",
+      "20261209-1506-H5Pinch-EvoOrcaPalmarDropjawRing-27c5",
+      "20261209-1508-H5Pinch-EvoOrcaReplica-eb6b",
+      "20261209-1509-H5Pinch-EvoOrcaDualTierOpposition-5c85",
+      "20261209-1850-H5Pinch-EvoOrcaCrossClosingRingJaw-53a9",
+      "20261209-1852-H5Pinch-EvoOrcaReplica-ee94",
+      "20261209-2158-H5Pinch-EvoOrcaReverseFacingRingClamp-4dcf",
+      "20261209-2200-H5Pinch-EvoOrcaReplica-efee"
+     ]
+    },
+    "V2Stick": {
+     "role": "fitness",
+     "jobs": 32,
+     "designs": 28,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 73.6,
+      "preflight": 20.6,
+      "train": 2282.7,
+      "screen": 123.4,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 77.7,
+      "preflight": 21.4,
+      "train": 2260.3,
+      "screen": 121.3,
+      "cpu_score": 76.9,
+      "other": 0.2
+     },
+     "median_total_s": 2503.7,
+     "median_queue_s": 2710.6,
+     "runs": [
+      "20261208-1144-V2Stick-EvoOrcaReplica-784d",
+      "20261208-1146-V2Stick-EvoOrcaReplica-ad4c",
+      "20261208-1616-V2Stick-EvoOrcaReplica-0685",
+      "20261208-1620-V2Stick-EvoOrcaFullHandTendonIndex-2cd8",
+      "20261208-1622-V2Stick-EvoOrcaReplica-8c59",
+      "20261208-1847-V2Stick-EvoOrcaReplica-e097",
+      "20261208-1848-V2Stick-EvoOrcaReplica-ac2a",
+      "20261208-1849-V2Stick-EvoOrcaXhandUlnarPair-e6d7",
+      "20261208-2152-V2Stick-EvoOrcaUlnarPairLowV2Pregrasp-8703",
+      "20261208-2154-V2Stick-EvoOrcaReplica-09cb",
+      "20261208-2155-V2Stick-EvoOrcaAllegroUlnarDip-8d6a",
+      "20261209-0057-V2Stick-EvoOrcaStandoffInsertionPinch-d311",
+      "20261209-0058-V2Stick-EvoOrcaReplica-c61b",
+      "20261209-0059-V2Stick-EvoOrcaXhandSteppedUlnarRow-12f2",
+      "20261209-0409-V2Stick-EvoOrcaReplica-d15d",
+      "20261209-0410-V2Stick-EvoOrcaLeapBasalMiddle-8911",
+      "20261209-0707-V2Stick-EvoOrcaHookedRingCapture-483d",
+      "20261209-0709-V2Stick-EvoOrcaReplica-5f9d",
+      "20261209-0711-V2Stick-EvoOrcaRadialSteeringThumb-7608",
+      "20261209-0902-V2Stick-EvoOrcaReplica-9351",
+      "20261209-1034-V2Stick-EvoOrcaRadialSteeringThumb-869e",
+      "20261209-1220-V2Stick-EvoOrcaRecessedDorsalPalm-5135",
+      "20261209-1221-V2Stick-EvoOrcaReplica-e82a",
+      "20261209-1223-V2Stick-EvoOrcaParallelRingReturnThumb-e8da",
+      "20261209-1507-V2Stick-EvoOrcaPalmarDropjawRing-7d15",
+      "20261209-1508-V2Stick-EvoOrcaReplica-e332",
+      "20261209-1509-V2Stick-EvoOrcaDualTierOpposition-5ff9",
+      "20261209-1704-V2Stick-EvoOrcaReplica-eca5",
+      "20261209-1851-V2Stick-EvoOrcaCrossClosingRingJaw-158b",
+      "20261209-1852-V2Stick-EvoOrcaReplica-aed7",
+      "20261209-2159-V2Stick-EvoOrcaReverseFacingRingClamp-6aad",
+      "20261209-2200-V2Stick-EvoOrcaReplica-599c"
+     ]
+    },
+    "H1Scissors": {
+     "role": "filter",
+     "jobs": 23,
+     "designs": 23,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      4
+     ],
+     "median_s": {
+      "export": 240.1,
+      "preflight": 20.5,
+      "train": 3254.8,
+      "screen": 173.5,
+      "cpu_score": 75.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 251.8,
+      "preflight": 21.0,
+      "train": 3441.9,
+      "screen": 129.4,
+      "cpu_score": 188.6,
+      "other": 0.2
+     },
+     "median_total_s": 3782.2,
+     "median_queue_s": 3075.4,
+     "runs": [
+      "20261208-1144-H1Scissors-EvoOrcaReplica-e609",
+      "20261208-1147-H1Scissors-EvoOrcaReplica-6b3d",
+      "20261208-1620-H1Scissors-EvoOrcaFullHandTendonIndex-3616",
+      "20261208-1622-H1Scissors-EvoOrcaReplica-ac4b",
+      "20261208-1848-H1Scissors-EvoOrcaReplica-b527",
+      "20261208-1849-H1Scissors-EvoOrcaReplica-3092",
+      "20261208-1850-H1Scissors-EvoOrcaXhandUlnarPair-8dcc",
+      "20261208-2153-H1Scissors-EvoOrcaUlnarPairLowV2Pregrasp-9ceb",
+      "20261208-2155-H1Scissors-EvoOrcaAllegroUlnarDip-2eff",
+      "20261209-0057-H1Scissors-EvoOrcaStandoffInsertionPinch-827b",
+      "20261209-0058-H1Scissors-EvoOrcaReplica-906a",
+      "20261209-0100-H1Scissors-EvoOrcaXhandSteppedUlnarRow-eb8f",
+      "20261209-0410-H1Scissors-EvoOrcaLeapBasalMiddle-5d72",
+      "20261209-0708-H1Scissors-EvoOrcaHookedRingCapture-052e",
+      "20261209-0709-H1Scissors-EvoOrcaReplica-4186",
+      "20261209-0711-H1Scissors-EvoOrcaRadialSteeringThumb-c3b3",
+      "20261209-1220-H1Scissors-EvoOrcaRecessedDorsalPalm-2744",
+      "20261209-1221-H1Scissors-EvoOrcaReplica-1a27",
+      "20261209-1507-H1Scissors-EvoOrcaPalmarDropjawRing-7cd5",
+      "20261209-1508-H1Scissors-EvoOrcaReplica-2d30",
+      "20261209-1510-H1Scissors-EvoOrcaDualTierOpposition-9f54",
+      "20261209-1851-H1Scissors-EvoOrcaCrossClosingRingJaw-588a",
+      "20261209-2159-H1Scissors-EvoOrcaReverseFacingRingClamp-760b"
+     ]
+    }
+   },
+   "generations": [
+    {
+     "generation": 1,
+     "min": 27.5,
+     "children": 3,
+     "done": 0
+    },
+    {
+     "generation": 2,
+     "min": 22.7,
+     "children": 1,
+     "done": 0
+    },
+    {
+     "generation": 3,
+     "min": 488.0,
+     "children": 5,
+     "done": 4
+    },
+    {
+     "generation": 4,
+     "min": 189.9,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 5,
+     "min": 184.3,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 6,
+     "min": 175.4,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 7,
+     "min": 188.2,
+     "children": 3,
+     "done": 2
+    },
+    {
+     "generation": 8,
+     "min": 310.0,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 9,
+     "min": 163.2,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 10,
+     "min": 236.1,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 11,
+     "min": 173.0,
+     "children": 3,
+     "done": 2
+    },
+    {
+     "generation": 12,
+     "min": 253.6,
+     "children": 3,
+     "done": 2
+    }
+   ],
+   "source": "srl-nvidia:/home/nvidia/lschen_pomdar/trainlab/evolution/20261208-0926-orca_replica_evolution (nodes, events.jsonl) and runs/<run>/events.jsonl + iterations/<k>/result.json phases of the runs listed per task",
+   "title": "orca_replica evolution"
+  },
+  {
+   "key": "20261210-0144-orca_replica_keep_all_fi",
+   "label": "10 Dec",
+   "sub": "keep all fingers",
+   "shown": false,
+   "segments": {
+    "export": 112.1,
+    "preflight": 20.0,
+    "train": 2741.6,
+    "screen": 111.2,
+    "cpu_score": 6.0,
+    "other": 0.0
+   },
+   "total_s": 2990.9,
+   "total_s_from_means": 3071.1,
+   "mean_of_median_totals_s": 3000.8,
+   "queue_s": 1571.4,
+   "designs": 33,
+   "excluded_nodes": {
+    "status failed": 3,
+    "seed (generation 0)": 1,
+    "status evaluating": 1,
+    "status training": 2
+   },
+   "tasks": {
+    "G2Sphere": {
+     "role": "fitness",
+     "jobs": 38,
+     "designs": 33,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 122.7,
+      "preflight": 21.2,
+      "train": 3838.9,
+      "screen": 216.6,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 122.5,
+      "preflight": 21.8,
+      "train": 3831.5,
+      "screen": 215.3,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 4192.5,
+     "median_queue_s": 0.1,
+     "runs": [
+      "20261210-0212-G2Sphere-EvoOrcaStandoffCmcSweep-a0e1",
+      "20261210-0214-G2Sphere-EvoOrcaCopiedRecessedPalm16-adff",
+      "20261210-0215-G2Sphere-EvoOrcaFixedUlnarSpread-13e8",
+      "20261210-0530-G2Sphere-EvoOrcaInwardLittleSweep-0cef",
+      "20261210-0533-G2Sphere-EvoOrcaStandoffThumbReturnHook-ba53",
+      "20261210-0925-G2Sphere-EvoOrcaStandoffDorsalMiddle-d739",
+      "20261210-0926-G2Sphere-EvoOrcaNativeUlnarSpringPips-aa86",
+      "20261210-1442-G2Sphere-EvoOrcaHalfStandoffThumb-eab0",
+      "20261210-1443-G2Sphere-EvoOrcaCopiedObliqueMiddle-51c9",
+      "20261210-1445-G2Sphere-EvoOrcaSingleRingTendon-6c65",
+      "20261210-2016-G2Sphere-EvoOrcaLongNativeIndexDistal-d52e",
+      "20261210-2018-G2Sphere-EvoOrcaClearancedWideSweepPair-fa46",
+      "20261210-2020-G2Sphere-EvoOrcaCantCompactOpposition-7add",
+      "20261210-2303-G2Sphere-EvoOrcaNativeRingObliqueSupport-b74e",
+      "20261210-2305-G2Sphere-EvoOrcaInwardCantedNativeRing-04e7",
+      "20261210-2307-G2Sphere-EvoOrcaCompactCaptureWideIndex-f11a",
+      "20261211-0156-G2Sphere-EvoOrcaObliqueNativeLittle-02af",
+      "20261211-0159-G2Sphere-EvoOrcaCompactThumbObliqueRing-c1f2",
+      "20261211-0306-G2Sphere-EvoOrcaObliqueNativeLittle-62d1",
+      "20261211-0506-G2Sphere-EvoOrcaRingReverseExtension-e167",
+      "20261211-0508-G2Sphere-EvoOrcaPalmarPitchedNativeRing-a37f",
+      "20261211-0510-G2Sphere-EvoOrcaCompactThumbLittleCant-2c89",
+      "20261211-0638-G2Sphere-EvoOrcaPalmarPitchedNativeRing-ff4d",
+      "20261211-0717-G2Sphere-EvoOrcaCompactThumbLittleCant-c876",
+      "20261211-0851-G2Sphere-EvoOrcaStandoffThumbInwardPlane-e942",
+      "20261211-0853-G2Sphere-EvoOrcaObliqueNativeRingPip-7832",
+      "20261211-0855-G2Sphere-EvoOrcaRingDiagonalMcpCopy-dd3a",
+      "20261211-1023-G2Sphere-EvoOrcaObliqueNativeRingPip-d2cb",
+      "20261211-1158-G2Sphere-EvoOrcaCompactUlnarDistals-5c3c",
+      "20261211-1200-G2Sphere-EvoOrcaCompactRingProximal-0d84",
+      "20261211-1202-G2Sphere-EvoOrcaInwardThumbRecessedPalm-3435",
+      "20261211-1309-G2Sphere-EvoOrcaCompactUlnarDistals-4bff",
+      "20261211-1439-G2Sphere-EvoOrcaDistalBankClearance-0e8b",
+      "20261211-1441-G2Sphere-EvoOrcaCantedRingInwardThumb-2458",
+      "20261211-1443-G2Sphere-EvoOrcaInwardThumbWideIndex-ad50",
+      "20261211-1708-G2Sphere-EvoOrcaCounterObliqueRing-f1bb",
+      "20261211-1710-G2Sphere-EvoOrcaRadialIndexBias-6458",
+      "20261211-1712-G2Sphere-EvoOrcaInwardThumbDistalMount-9d39"
+     ]
+    },
+    "C1Thread": {
+     "role": "fitness",
+     "jobs": 37,
+     "designs": 33,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 67.1,
+      "preflight": 17.4,
+      "train": 1479.5,
+      "screen": 84.2,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 64.0,
+      "preflight": 16.2,
+      "train": 1475.3,
+      "screen": 83.6,
+      "cpu_score": 66.5,
+      "other": 0.1
+     },
+     "median_total_s": 1646.3,
+     "median_queue_s": 1550.3,
+     "runs": [
+      "20261210-0212-C1Thread-EvoOrcaStandoffCmcSweep-486b",
+      "20261210-0214-C1Thread-EvoOrcaCopiedRecessedPalm16-ddd5",
+      "20261210-0215-C1Thread-EvoOrcaFixedUlnarSpread-aee2",
+      "20261210-0531-C1Thread-EvoOrcaInwardLittleSweep-abf5",
+      "20261210-0533-C1Thread-EvoOrcaStandoffThumbReturnHook-30fb",
+      "20261210-0925-C1Thread-EvoOrcaStandoffDorsalMiddle-3c82",
+      "20261210-0926-C1Thread-EvoOrcaNativeUlnarSpringPips-e8ed",
+      "20261210-1442-C1Thread-EvoOrcaHalfStandoffThumb-81b7",
+      "20261210-1444-C1Thread-EvoOrcaCopiedObliqueMiddle-a9a6",
+      "20261210-1445-C1Thread-EvoOrcaSingleRingTendon-8d49",
+      "20261210-2016-C1Thread-EvoOrcaLongNativeIndexDistal-ddb2",
+      "20261210-2018-C1Thread-EvoOrcaClearancedWideSweepPair-fa58",
+      "20261210-2020-C1Thread-EvoOrcaCantCompactOpposition-c480",
+      "20261210-2304-C1Thread-EvoOrcaNativeRingObliqueSupport-a6dc",
+      "20261210-2305-C1Thread-EvoOrcaInwardCantedNativeRing-5d0f",
+      "20261210-2307-C1Thread-EvoOrcaCompactCaptureWideIndex-9c04",
+      "20261211-0156-C1Thread-EvoOrcaObliqueNativeLittle-b2b8",
+      "20261211-0200-C1Thread-EvoOrcaCompactThumbObliqueRing-8781",
+      "20261211-0306-C1Thread-EvoOrcaObliqueNativeLittle-08ea",
+      "20261211-0506-C1Thread-EvoOrcaRingReverseExtension-2af0",
+      "20261211-0508-C1Thread-EvoOrcaPalmarPitchedNativeRing-e4c0",
+      "20261211-0510-C1Thread-EvoOrcaCompactThumbLittleCant-98dd",
+      "20261211-0638-C1Thread-EvoOrcaPalmarPitchedNativeRing-a332",
+      "20261211-0852-C1Thread-EvoOrcaStandoffThumbInwardPlane-6a48",
+      "20261211-0853-C1Thread-EvoOrcaObliqueNativeRingPip-ca2b",
+      "20261211-0855-C1Thread-EvoOrcaRingDiagonalMcpCopy-9b12",
+      "20261211-1023-C1Thread-EvoOrcaObliqueNativeRingPip-7d5a",
+      "20261211-1158-C1Thread-EvoOrcaCompactUlnarDistals-ae72",
+      "20261211-1200-C1Thread-EvoOrcaCompactRingProximal-0b80",
+      "20261211-1203-C1Thread-EvoOrcaInwardThumbRecessedPalm-cbd3",
+      "20261211-1309-C1Thread-EvoOrcaCompactUlnarDistals-0b8c",
+      "20261211-1439-C1Thread-EvoOrcaDistalBankClearance-fe42",
+      "20261211-1441-C1Thread-EvoOrcaCantedRingInwardThumb-8236",
+      "20261211-1443-C1Thread-EvoOrcaInwardThumbWideIndex-7a04",
+      "20261211-1709-C1Thread-EvoOrcaCounterObliqueRing-08b9",
+      "20261211-1710-C1Thread-EvoOrcaRadialIndexBias-a6df",
+      "20261211-1712-C1Thread-EvoOrcaInwardThumbDistalMount-4efb"
+     ]
+    },
+    "H5Pinch": {
+     "role": "fitness",
+     "jobs": 37,
+     "designs": 33,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 114.5,
+      "preflight": 21.4,
+      "train": 2680.8,
+      "screen": 105.3,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 116.9,
+      "preflight": 22.2,
+      "train": 2687.2,
+      "screen": 105.0,
+      "cpu_score": 52.7,
+      "other": 0.1
+     },
+     "median_total_s": 2933.2,
+     "median_queue_s": 1660.5,
+     "runs": [
+      "20261210-0212-H5Pinch-EvoOrcaStandoffCmcSweep-5af0",
+      "20261210-0214-H5Pinch-EvoOrcaCopiedRecessedPalm16-43fc",
+      "20261210-0215-H5Pinch-EvoOrcaFixedUlnarSpread-cb94",
+      "20261210-0531-H5Pinch-EvoOrcaInwardLittleSweep-3e9d",
+      "20261210-0533-H5Pinch-EvoOrcaStandoffThumbReturnHook-ebb1",
+      "20261210-0926-H5Pinch-EvoOrcaStandoffDorsalMiddle-e565",
+      "20261210-0927-H5Pinch-EvoOrcaNativeUlnarSpringPips-bacb",
+      "20261210-1442-H5Pinch-EvoOrcaHalfStandoffThumb-61df",
+      "20261210-1444-H5Pinch-EvoOrcaCopiedObliqueMiddle-cd96",
+      "20261210-1445-H5Pinch-EvoOrcaSingleRingTendon-b6da",
+      "20261210-2016-H5Pinch-EvoOrcaLongNativeIndexDistal-1aa0",
+      "20261210-2018-H5Pinch-EvoOrcaClearancedWideSweepPair-0949",
+      "20261210-2020-H5Pinch-EvoOrcaCantCompactOpposition-5aa6",
+      "20261210-2304-H5Pinch-EvoOrcaNativeRingObliqueSupport-6829",
+      "20261210-2305-H5Pinch-EvoOrcaInwardCantedNativeRing-b541",
+      "20261210-2307-H5Pinch-EvoOrcaCompactCaptureWideIndex-1c8c",
+      "20261211-0156-H5Pinch-EvoOrcaObliqueNativeLittle-d0e6",
+      "20261211-0200-H5Pinch-EvoOrcaCompactThumbObliqueRing-3704",
+      "20261211-0306-H5Pinch-EvoOrcaObliqueNativeLittle-c27d",
+      "20261211-0507-H5Pinch-EvoOrcaRingReverseExtension-10c6",
+      "20261211-0508-H5Pinch-EvoOrcaPalmarPitchedNativeRing-7066",
+      "20261211-0510-H5Pinch-EvoOrcaCompactThumbLittleCant-20bf",
+      "20261211-0638-H5Pinch-EvoOrcaPalmarPitchedNativeRing-1fa4",
+      "20261211-0852-H5Pinch-EvoOrcaStandoffThumbInwardPlane-0876",
+      "20261211-0853-H5Pinch-EvoOrcaObliqueNativeRingPip-2101",
+      "20261211-0855-H5Pinch-EvoOrcaRingDiagonalMcpCopy-47c0",
+      "20261211-1023-H5Pinch-EvoOrcaObliqueNativeRingPip-4db3",
+      "20261211-1158-H5Pinch-EvoOrcaCompactUlnarDistals-4ace",
+      "20261211-1200-H5Pinch-EvoOrcaCompactRingProximal-ac96",
+      "20261211-1203-H5Pinch-EvoOrcaInwardThumbRecessedPalm-0a47",
+      "20261211-1310-H5Pinch-EvoOrcaCompactUlnarDistals-3d87",
+      "20261211-1440-H5Pinch-EvoOrcaDistalBankClearance-24b2",
+      "20261211-1441-H5Pinch-EvoOrcaCantedRingInwardThumb-493b",
+      "20261211-1443-H5Pinch-EvoOrcaInwardThumbWideIndex-49b2",
+      "20261211-1709-H5Pinch-EvoOrcaCounterObliqueRing-254f",
+      "20261211-1710-H5Pinch-EvoOrcaRadialIndexBias-ad3e",
+      "20261211-1712-H5Pinch-EvoOrcaInwardThumbDistalMount-9456"
+     ]
+    },
+    "V2Stick": {
+     "role": "fitness",
+     "jobs": 42,
+     "designs": 33,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 75.3,
+      "preflight": 20.9,
+      "train": 2332.4,
+      "screen": 128.6,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 80.4,
+      "preflight": 22.6,
+      "train": 2320.7,
+      "screen": 126.8,
+      "cpu_score": 34.3,
+      "other": 0.2
+     },
+     "median_total_s": 2570.1,
+     "median_queue_s": 1545.4,
+     "runs": [
+      "20261210-0213-V2Stick-EvoOrcaStandoffCmcSweep-ef9f",
+      "20261210-0214-V2Stick-EvoOrcaCopiedRecessedPalm16-0c2d",
+      "20261210-0215-V2Stick-EvoOrcaFixedUlnarSpread-0f4b",
+      "20261210-0531-V2Stick-EvoOrcaInwardLittleSweep-77c1",
+      "20261210-0534-V2Stick-EvoOrcaStandoffThumbReturnHook-a3b7",
+      "20261210-0926-V2Stick-EvoOrcaStandoffDorsalMiddle-0246",
+      "20261210-0927-V2Stick-EvoOrcaNativeUlnarSpringPips-41ac",
+      "20261210-1305-V2Stick-EvoOrcaStandoffDorsalMiddle-0e47",
+      "20261210-1443-V2Stick-EvoOrcaHalfStandoffThumb-21a5",
+      "20261210-1444-V2Stick-EvoOrcaCopiedObliqueMiddle-ff8a",
+      "20261210-1445-V2Stick-EvoOrcaSingleRingTendon-a85e",
+      "20261210-1552-V2Stick-EvoOrcaHalfStandoffThumb-3027",
+      "20261210-2017-V2Stick-EvoOrcaLongNativeIndexDistal-3f90",
+      "20261210-2019-V2Stick-EvoOrcaClearancedWideSweepPair-b222",
+      "20261210-2021-V2Stick-EvoOrcaCantCompactOpposition-7d0b",
+      "20261210-2304-V2Stick-EvoOrcaNativeRingObliqueSupport-3b9a",
+      "20261210-2306-V2Stick-EvoOrcaInwardCantedNativeRing-46cb",
+      "20261210-2307-V2Stick-EvoOrcaCompactCaptureWideIndex-bfac",
+      "20261211-0014-V2Stick-EvoOrcaNativeRingObliqueSupport-4e6b",
+      "20261211-0157-V2Stick-EvoOrcaObliqueNativeLittle-5641",
+      "20261211-0200-V2Stick-EvoOrcaCompactThumbObliqueRing-85cd",
+      "20261211-0307-V2Stick-EvoOrcaObliqueNativeLittle-eb0e",
+      "20261211-0507-V2Stick-EvoOrcaRingReverseExtension-2b8b",
+      "20261211-0509-V2Stick-EvoOrcaPalmarPitchedNativeRing-f558",
+      "20261211-0510-V2Stick-EvoOrcaCompactThumbLittleCant-e38e",
+      "20261211-0639-V2Stick-EvoOrcaPalmarPitchedNativeRing-9a54",
+      "20261211-0717-V2Stick-EvoOrcaCompactThumbLittleCant-75b9",
+      "20261211-0852-V2Stick-EvoOrcaStandoffThumbInwardPlane-85a6",
+      "20261211-0854-V2Stick-EvoOrcaObliqueNativeRingPip-05fa",
+      "20261211-0855-V2Stick-EvoOrcaRingDiagonalMcpCopy-b1b1",
+      "20261211-1024-V2Stick-EvoOrcaObliqueNativeRingPip-8332",
+      "20261211-1159-V2Stick-EvoOrcaCompactUlnarDistals-5326",
+      "20261211-1201-V2Stick-EvoOrcaCompactRingProximal-7729",
+      "20261211-1203-V2Stick-EvoOrcaInwardThumbRecessedPalm-a148",
+      "20261211-1310-V2Stick-EvoOrcaCompactUlnarDistals-7483",
+      "20261211-1440-V2Stick-EvoOrcaDistalBankClearance-a399",
+      "20261211-1442-V2Stick-EvoOrcaCantedRingInwardThumb-d279",
+      "20261211-1444-V2Stick-EvoOrcaInwardThumbWideIndex-273a",
+      "20261211-1709-V2Stick-EvoOrcaCounterObliqueRing-442e",
+      "20261211-1711-V2Stick-EvoOrcaRadialIndexBias-d557",
+      "20261211-1712-V2Stick-EvoOrcaInwardThumbDistalMount-6e8b",
+      "20261211-1917-V2Stick-EvoOrcaInwardThumbDistalMount-b81e"
+     ]
+    },
+    "H1Scissors": {
+     "role": "filter",
+     "jobs": 33,
+     "designs": 33,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      4
+     ],
+     "median_s": {
+      "export": 180.7,
+      "preflight": 19.3,
+      "train": 3376.5,
+      "screen": 21.2,
+      "cpu_score": 30.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 191.2,
+      "preflight": 19.7,
+      "train": 3531.1,
+      "screen": 56.3,
+      "cpu_score": 91.0,
+      "other": 0.0
+     },
+     "median_total_s": 3661.7,
+     "median_queue_s": 3100.6,
+     "runs": [
+      "20261210-0213-H1Scissors-EvoOrcaStandoffCmcSweep-fe85",
+      "20261210-0214-H1Scissors-EvoOrcaCopiedRecessedPalm16-1ef6",
+      "20261210-0215-H1Scissors-EvoOrcaFixedUlnarSpread-087b",
+      "20261210-0532-H1Scissors-EvoOrcaInwardLittleSweep-8023",
+      "20261210-0534-H1Scissors-EvoOrcaStandoffThumbReturnHook-7259",
+      "20261210-0926-H1Scissors-EvoOrcaStandoffDorsalMiddle-941d",
+      "20261210-0927-H1Scissors-EvoOrcaNativeUlnarSpringPips-da6a",
+      "20261210-1443-H1Scissors-EvoOrcaHalfStandoffThumb-d563",
+      "20261210-1444-H1Scissors-EvoOrcaCopiedObliqueMiddle-9934",
+      "20261210-1446-H1Scissors-EvoOrcaSingleRingTendon-af20",
+      "20261210-2017-H1Scissors-EvoOrcaLongNativeIndexDistal-6614",
+      "20261210-2019-H1Scissors-EvoOrcaClearancedWideSweepPair-2982",
+      "20261210-2021-H1Scissors-EvoOrcaCantCompactOpposition-7ea4",
+      "20261210-2304-H1Scissors-EvoOrcaNativeRingObliqueSupport-80ed",
+      "20261210-2306-H1Scissors-EvoOrcaInwardCantedNativeRing-8345",
+      "20261210-2307-H1Scissors-EvoOrcaCompactCaptureWideIndex-3c32",
+      "20261211-0157-H1Scissors-EvoOrcaObliqueNativeLittle-5d11",
+      "20261211-0200-H1Scissors-EvoOrcaCompactThumbObliqueRing-ea96",
+      "20261211-0507-H1Scissors-EvoOrcaRingReverseExtension-5038",
+      "20261211-0509-H1Scissors-EvoOrcaPalmarPitchedNativeRing-8432",
+      "20261211-0511-H1Scissors-EvoOrcaCompactThumbLittleCant-347b",
+      "20261211-0853-H1Scissors-EvoOrcaStandoffThumbInwardPlane-6a81",
+      "20261211-0854-H1Scissors-EvoOrcaObliqueNativeRingPip-3388",
+      "20261211-0856-H1Scissors-EvoOrcaRingDiagonalMcpCopy-3436",
+      "20261211-1159-H1Scissors-EvoOrcaCompactUlnarDistals-9a61",
+      "20261211-1201-H1Scissors-EvoOrcaCompactRingProximal-1059",
+      "20261211-1204-H1Scissors-EvoOrcaInwardThumbRecessedPalm-afed",
+      "20261211-1440-H1Scissors-EvoOrcaDistalBankClearance-b67a",
+      "20261211-1442-H1Scissors-EvoOrcaCantedRingInwardThumb-9087",
+      "20261211-1444-H1Scissors-EvoOrcaInwardThumbWideIndex-428e",
+      "20261211-1710-H1Scissors-EvoOrcaCounterObliqueRing-2091",
+      "20261211-1711-H1Scissors-EvoOrcaRadialIndexBias-4723",
+      "20261211-1713-H1Scissors-EvoOrcaInwardThumbDistalMount-81ca"
+     ]
+    }
+   },
+   "generations": [
+    {
+     "generation": 1,
+     "min": 194.8,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 2,
+     "min": 241.7,
+     "children": 3,
+     "done": 2
+    },
+    {
+     "generation": 3,
+     "min": 317.2,
+     "children": 3,
+     "done": 2
+    },
+    {
+     "generation": 4,
+     "min": 336.6,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 5,
+     "min": 175.0,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 6,
+     "min": 170.8,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 7,
+     "min": 187.4,
+     "children": 3,
+     "done": 2
+    },
+    {
+     "generation": 8,
+     "min": 225.0,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 9,
+     "min": 185.4,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 10,
+     "min": 162.7,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 11,
+     "min": 145.3,
+     "children": 3,
+     "done": 3
+    },
+    {
+     "generation": 12,
+     "min": 197.6,
+     "children": 3,
+     "done": 3
+    }
+   ],
+   "source": "srl-nvidia:/home/nvidia/lschen_pomdar/trainlab/evolution/20261210-0144-orca_replica_keep_all_fi (nodes, events.jsonl) and runs/<run>/events.jsonl + iterations/<k>/result.json phases of the runs listed per task",
+   "title": "orca_replica keep all fingers"
+  },
+  {
+   "key": "20261211-2228-orca_replica_astra_6_3_n",
+   "label": "Faster screening",
+   "sub": "today",
+   "shown": true,
+   "segments": {
+    "export": 109.6,
+    "preflight": 20.1,
+    "train": 2563.0,
+    "screen": 110.1,
+    "cpu_score": 10.0,
+    "other": 0.0
+   },
+   "total_s": 2812.8,
+   "total_s_from_means": 2856.1,
+   "mean_of_median_totals_s": 2850.1,
+   "queue_s": 1636.1,
+   "designs": 13,
+   "excluded_nodes": {
+    "seed (generation 0)": 1,
+    "status failed": 3,
+    "status training": 4
+   },
+   "tasks": {
+    "G2Sphere": {
+     "role": "fitness",
+     "jobs": 13,
+     "designs": 13,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 125.8,
+      "preflight": 22.5,
+      "train": 3903.3,
+      "screen": 208.2,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 127.6,
+      "preflight": 23.2,
+      "train": 3908.5,
+      "screen": 207.6,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 4231.5,
+     "median_queue_s": 0.1,
+     "runs": [
+      "20261212-0006-G2Sphere-EvoOrcaLongCrank-c036",
+      "20261212-0009-G2Sphere-EvoOrcaReplica-ba2b",
+      "20261212-0011-G2Sphere-EvoOrcaDoubleSteerIndex-8855",
+      "20261212-0014-G2Sphere-EvoSidewinder-715a",
+      "20261212-0441-G2Sphere-EvoRockersole-3a2c",
+      "20261212-0444-G2Sphere-EvoBowbridge-62c3",
+      "20261212-0904-G2Sphere-EvoKeelshoe-84d2",
+      "20261212-0907-G2Sphere-EvoScoopwing-484d",
+      "20261212-0910-G2Sphere-EvoScrollindex-5252",
+      "20261212-1309-G2Sphere-EvoBellcrank-f847",
+      "20261212-1311-G2Sphere-EvoLevelindex-954d",
+      "20261212-1314-G2Sphere-EvoFoldhelm-61db",
+      "20261212-1317-G2Sphere-EvoGantryring-e21f"
+     ]
+    },
+    "G4CylinderSmall": {
+     "role": "fitness",
+     "jobs": 13,
+     "designs": 13,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 80.1,
+      "preflight": 19.2,
+      "train": 2435.0,
+      "screen": 121.9,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 79.6,
+      "preflight": 19.2,
+      "train": 2420.3,
+      "screen": 121.9,
+      "cpu_score": 17.3,
+      "other": 0.0
+     },
+     "median_total_s": 2662.6,
+     "median_queue_s": 1080.2,
+     "runs": [
+      "20261212-0007-G4CylinderSmall-EvoOrcaLongCrank-beb6",
+      "20261212-0009-G4CylinderSmall-EvoOrcaReplica-4698",
+      "20261212-0012-G4CylinderSmall-EvoOrcaDoubleSteerIndex-6960",
+      "20261212-0014-G4CylinderSmall-EvoSidewinder-1731",
+      "20261212-0441-G4CylinderSmall-EvoRockersole-adf4",
+      "20261212-0444-G4CylinderSmall-EvoBowbridge-3753",
+      "20261212-0905-G4CylinderSmall-EvoKeelshoe-1749",
+      "20261212-0907-G4CylinderSmall-EvoScoopwing-ea71",
+      "20261212-0910-G4CylinderSmall-EvoScrollindex-8a62",
+      "20261212-1309-G4CylinderSmall-EvoBellcrank-28b6",
+      "20261212-1311-G4CylinderSmall-EvoLevelindex-34e6",
+      "20261212-1314-G4CylinderSmall-EvoFoldhelm-ad31",
+      "20261212-1317-G4CylinderSmall-EvoGantryring-5560"
+     ]
+    },
+    "C4Fidget": {
+     "role": "fitness",
+     "jobs": 13,
+     "designs": 13,
+     "samples": [
+      1804800
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 75.6,
+      "preflight": 16.3,
+      "train": 1016.2,
+      "screen": 80.0,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 74.8,
+      "preflight": 17.0,
+      "train": 1024.0,
+      "screen": 79.2,
+      "cpu_score": 54.3,
+      "other": 0.0
+     },
+     "median_total_s": 1220.8,
+     "median_queue_s": 2460.4,
+     "runs": [
+      "20261212-0007-C4Fidget-EvoOrcaLongCrank-b0a4",
+      "20261212-0009-C4Fidget-EvoOrcaReplica-a87d",
+      "20261212-0012-C4Fidget-EvoOrcaDoubleSteerIndex-f009",
+      "20261212-0014-C4Fidget-EvoSidewinder-5ba4",
+      "20261212-0442-C4Fidget-EvoRockersole-402b",
+      "20261212-0444-C4Fidget-EvoBowbridge-7aff",
+      "20261212-0905-C4Fidget-EvoKeelshoe-ad07",
+      "20261212-0908-C4Fidget-EvoScoopwing-6026",
+      "20261212-0910-C4Fidget-EvoScrollindex-d1cf",
+      "20261212-1309-C4Fidget-EvoBellcrank-22aa",
+      "20261212-1312-C4Fidget-EvoLevelindex-3058",
+      "20261212-1315-C4Fidget-EvoFoldhelm-dc2c",
+      "20261212-1318-C4Fidget-EvoGantryring-eda9"
+     ]
+    },
+    "H5Pinch": {
+     "role": "fitness",
+     "jobs": 13,
+     "designs": 13,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 110.5,
+      "preflight": 19.9,
+      "train": 2443.0,
+      "screen": 97.7,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 109.1,
+      "preflight": 21.5,
+      "train": 2467.9,
+      "screen": 98.6,
+      "cpu_score": 23.1,
+      "other": 0.0
+     },
+     "median_total_s": 2687.4,
+     "median_queue_s": 2425.4,
+     "runs": [
+      "20261212-0007-H5Pinch-EvoOrcaLongCrank-14b2",
+      "20261212-0010-H5Pinch-EvoOrcaReplica-d891",
+      "20261212-0012-H5Pinch-EvoOrcaDoubleSteerIndex-82e1",
+      "20261212-0015-H5Pinch-EvoSidewinder-2c3d",
+      "20261212-0442-H5Pinch-EvoRockersole-c80d",
+      "20261212-0445-H5Pinch-EvoBowbridge-0e82",
+      "20261212-0905-H5Pinch-EvoKeelshoe-b145",
+      "20261212-0908-H5Pinch-EvoScoopwing-0205",
+      "20261212-0911-H5Pinch-EvoScrollindex-615a",
+      "20261212-1310-H5Pinch-EvoBellcrank-994e",
+      "20261212-1312-H5Pinch-EvoLevelindex-0512",
+      "20261212-1315-H5Pinch-EvoFoldhelm-4420",
+      "20261212-1318-H5Pinch-EvoGantryring-aa66"
+     ]
+    },
+    "V2Stick": {
+     "role": "fitness",
+     "jobs": 13,
+     "designs": 13,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      8
+     ],
+     "median_s": {
+      "export": 75.1,
+      "preflight": 20.9,
+      "train": 2274.1,
+      "screen": 127.1,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 79.5,
+      "preflight": 22.4,
+      "train": 2287.0,
+      "screen": 121.9,
+      "cpu_score": 0.0,
+      "other": 0.0
+     },
+     "median_total_s": 2495.2,
+     "median_queue_s": 1230.3,
+     "runs": [
+      "20261212-0008-V2Stick-EvoOrcaLongCrank-900c",
+      "20261212-0010-V2Stick-EvoOrcaReplica-f522",
+      "20261212-0013-V2Stick-EvoOrcaDoubleSteerIndex-545c",
+      "20261212-0015-V2Stick-EvoSidewinder-fe3f",
+      "20261212-0442-V2Stick-EvoRockersole-45fb",
+      "20261212-0445-V2Stick-EvoBowbridge-09a2",
+      "20261212-0906-V2Stick-EvoKeelshoe-9a40",
+      "20261212-0909-V2Stick-EvoScoopwing-75ef",
+      "20261212-0911-V2Stick-EvoScrollindex-3d14",
+      "20261212-1310-V2Stick-EvoBellcrank-58c5",
+      "20261212-1313-V2Stick-EvoLevelindex-7e01",
+      "20261212-1316-V2Stick-EvoFoldhelm-84a0",
+      "20261212-1319-V2Stick-EvoGantryring-83ec"
+     ]
+    },
+    "H1Scissors": {
+     "role": "filter",
+     "jobs": 13,
+     "designs": 13,
+     "samples": [
+      2400000
+     ],
+     "learners": [
+      4
+     ],
+     "median_s": {
+      "export": 190.6,
+      "preflight": 21.5,
+      "train": 3306.3,
+      "screen": 25.8,
+      "cpu_score": 60.0,
+      "other": 0.0
+     },
+     "mean_s": {
+      "export": 204.3,
+      "preflight": 21.4,
+      "train": 3330.8,
+      "screen": 96.8,
+      "cpu_score": 77.4,
+      "other": 0.0
+     },
+     "median_total_s": 3803.3,
+     "median_queue_s": 2620.3,
+     "runs": [
+      "20261212-0008-H1Scissors-EvoOrcaLongCrank-1d4d",
+      "20261212-0011-H1Scissors-EvoOrcaReplica-6408",
+      "20261212-0013-H1Scissors-EvoOrcaDoubleSteerIndex-2346",
+      "20261212-0015-H1Scissors-EvoSidewinder-4cc1",
+      "20261212-0443-H1Scissors-EvoRockersole-410e",
+      "20261212-0446-H1Scissors-EvoBowbridge-386d",
+      "20261212-0906-H1Scissors-EvoKeelshoe-8ec5",
+      "20261212-0909-H1Scissors-EvoScoopwing-d14f",
+      "20261212-0911-H1Scissors-EvoScrollindex-91e6",
+      "20261212-1310-H1Scissors-EvoBellcrank-37b3",
+      "20261212-1313-H1Scissors-EvoLevelindex-8dca",
+      "20261212-1316-H1Scissors-EvoFoldhelm-fd45",
+      "20261212-1319-H1Scissors-EvoGantryring-972c"
+     ]
+    }
+   },
+   "generations": [
+    {
+     "generation": 1,
+     "min": 259.0,
+     "children": 4,
+     "done": 4
+    },
+    {
+     "generation": 2,
+     "min": 265.5,
+     "children": 4,
+     "done": 2
+    },
+    {
+     "generation": 3,
+     "min": 286.3,
+     "children": 4,
+     "done": 3
+    },
+    {
+     "generation": 4,
+     "min": 236.3,
+     "children": 4,
+     "done": 4
+    }
+   ],
+   "source": "srl-nvidia:/home/nvidia/lschen_pomdar/trainlab/evolution/20261211-2228-orca_replica_astra_6_3_n (nodes, events.jsonl) and runs/<run>/events.jsonl + iterations/<k>/result.json phases of the runs listed per task",
+   "title": "orca_replica astra 6.3 novel manufacturable"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Time to evaluate one design</title>
+<!-- Wall-clock of one evaluation job (one hand design, one task) per milestone, split into the dashboard's phases.
+     Numbers: data.json, written into DATA below by scripts/speedup_bars.py.
+     ?static shows the final frame (poster), ?t=<seconds> a chosen moment. -->
+<style>
+  @font-face { font-family: Inter; src: url("Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: Inter; src: url("Inter-SemiBold.ttf"); font-weight: 600; }
+  /* phase colours: the dashboard's dark-theme series colours, as in components/job-timeline.tsx */
+  :root { --surface:#000; --ink:#fff; --ink2:#969696; --edge:#4a4a4a; --accent:#2fd14a;
+          --export:#c98500; --preflight:#d55181; --train:#3987e5; --screen:#d95926; --cpu_score:#199e70;
+          --other:#5c5c5c; --cpu:#bdbdbd; }
+  html,body { margin:0; height:100%; background:var(--surface); color:var(--ink); overflow:hidden;
+              font:14px/1.35 Inter, system-ui, sans-serif; }
+  svg { position:absolute; inset:0; width:100%; height:100%; }
+  .lbl { fill:var(--ink); font-size:34px; font-weight:600; text-anchor:end; }
+  .sub { fill:var(--ink2); font-size:24px; text-anchor:end; }
+  .tot { fill:var(--ink); font-size:34px; font-weight:600; }
+  .leg { fill:var(--ink2); font-size:26px; }
+  .note { fill:var(--ink2); font-size:17px; }
+  .big { fill:var(--accent); font-size:64px; font-weight:600; }
+  .big2 { fill:var(--ink); font-size:26px; font-weight:600; }
+  .brk { fill:none; stroke:var(--accent); stroke-width:3px; stroke-linecap:round; }
+</style></head>
+<body>
+<svg viewBox="0 0 1600 900" id="s" role="img" aria-label="Wall-clock to evaluate one hand design on one task, per milestone, split into phases"></svg>
+<script>
+const DATA = /*DATA*/{"speedup": 4.3, "phases": ["export", "preflight", "train", "screen", "cpu_score", "other"], "bars": [{"label": "CPU simulation", "sub": "MuJoCo on CPU", "total_s": 12173.4, "segments": null}, {"label": "GPU twin", "sub": "MJWarp, 8 parallel learners", "total_s": 6435.3, "segments": {"export": 253.1, "preflight": 35.9, "train": 5010.6, "screen": 1135.7, "cpu_score": 0.0, "other": 0.0}}, {"label": "Solver + contact tuning", "sub": "fewer iterations, contact pruning", "total_s": 4196.4, "segments": {"export": 125.9, "preflight": 22.4, "train": 3428.2, "screen": 619.9, "cpu_score": 0.0, "other": 0.0}}, {"label": "Shorter training", "sub": "1.8M instead of 2.4M samples", "total_s": 3814.0, "segments": {"export": 76.8, "preflight": 8.3, "train": 2780.2, "screen": 567.5, "cpu_score": 381.2, "other": 0.0}}, {"label": "Faster screening", "sub": "today", "total_s": 2812.8, "segments": {"export": 109.6, "preflight": 20.1, "train": 2563.0, "screen": 110.1, "cpu_score": 10.0, "other": 0.0}}]}/*END*/;
+
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("s");
+const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const txt = (s, attrs, parent) => { const t = el("text", attrs, parent); t.textContent = s; return t; };
+
+const LABEL = { export: "export", preflight: "preflight", train: "train", screen: "screen", cpu_score: "CPU score wait",
+                other: "other", cpu: "CPU sim (not split)" };
+const fmt = s => s >= 5400 ? `${(s / 3600).toFixed(1)} h` : `${Math.round(s / 60)} min`;
+
+// layout (viewBox 1600 x 900)
+const X0 = 520, XMAX = 1210, BAR_H = 66, TOP = 175, ROW = 128;
+const bars = DATA.bars, maxS = Math.max(...bars.map(b => b.total_s)), sx = s => (XMAX - X0) * s / maxS;
+
+// legend: the phases that appear, in the dashboard's order
+const used = DATA.phases.filter(p => bars.some(b => b.segments && b.segments[p] > 0));
+if (bars.some(b => !b.segments)) used.unshift("cpu");
+const leg = el("g", { transform: `translate(${X0 - 60} 80)` });
+const items = used.map(p => [el("rect", { y: -20, width: 23, height: 23, rx: 3, fill: `var(--${p})` }, leg),
+                             txt(LABEL[p], { y: 0, class: "leg" }, leg)]);
+const layoutLegend = () => { let lx = 0;
+  for (const [r, t] of items) { r.setAttribute("x", lx); t.setAttribute("x", lx + 33); lx += 33 + t.getComputedTextLength() + 34; } };
+layoutLegend(); if (document.fonts) document.fonts.ready.then(layoutLegend);
+
+// one row per milestone: label, a clip that grows left to right over the phase segments, total at the end
+const rows = bars.map((b, i) => {
+  const y = TOP + i * ROW, g = el("g", {});
+  const lab = el("g", { opacity: 0 }, g);   // label and subtitle appear with their bar
+  txt(b.label, { x: X0 - 28, y: y + 30, class: "lbl" }, lab);
+  txt(b.sub, { x: X0 - 28, y: y + 61, class: "sub" }, lab);
+  const clip = el("clipPath", { id: `c${i}` }), cr = el("rect", { x: X0, y: y - 2, width: 0, height: BAR_H + 4 }, clip);
+  const bg = el("g", { "clip-path": `url(#c${i})` }, g);
+  const segs = b.segments ? DATA.phases.filter(p => b.segments[p] > 0).map(p => [p, b.segments[p]]) : [["cpu", b.total_s]];
+  let x = X0;
+  for (const [p, s] of segs) {
+    const w = sx(s);
+    el("rect", { x, y, width: Math.max(w - 3, 1.5), height: BAR_H, rx: 3, fill: `var(--${p})` }, bg);
+    x += w;
+  }
+  const tot = txt(fmt(b.total_s), { x: X0 + sx(b.total_s) + 18, y: y + BAR_H / 2 + 12, class: "tot", opacity: 0 }, g);
+  return { y, w: sx(b.total_s), cr, tot, lab };
+});
+
+// callout: bracket from the first bar to the last, "N× faster"
+const first = rows[0], last = rows[rows.length - 1];
+const BX = 1390, cy0 = first.y + BAR_H / 2, cy1 = last.y + BAR_H / 2;
+const call = el("g", { opacity: 0 });
+const brk = el("path", { class: "brk", pathLength: 1,
+  d: `M${BX - 22} ${cy0} H${BX} V${cy1} H${BX - 22}` }, call);
+const ym = (cy0 + cy1) / 2;
+txt(`${DATA.speedup}×`, { x: BX + 24, y: ym + 8, class: "big" }, call);
+txt("faster", { x: BX + 28, y: ym + 46, class: "big2" }, call);
+
+// footnote: only on the poster (?static, the PDF still image); in the animation it is in the speaker notes
+if (new URLSearchParams(location.search).has("static")) {
+txt("One hand design on one task (GPU twin, 8 learners, 4 on the filter task): median per phase over finished designs, mean over each campaign's tasks; queue wait not shown.",
+    { x: 40, y: 862, class: "note" });
+txt("CPU sim: ORCA trained on the CPU benchmark (1 learner, 1M samples), training time only.", { x: 40, y: 884, class: "note" });
+}
+
+// timeline (s): bars one after another, a longer bar takes a little longer; then the callout
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const clamp = x => Math.max(0, Math.min(1, x));
+const grow = x => 1 - Math.pow(1 - x, 4);   // bars: shoot out fast, then settle slowly into their length
+const GROW_T0 = 0.5, GROW_D = 2.6;   // all bars start together; with the ease-out the short ones settle first
+const plan = rows.map(() => ({ t0: GROW_T0, t1: GROW_T0 + GROW_D }));
+const t = GROW_T0 + GROW_D;
+const CALL_T0 = t + 0.1, CALL_T1 = CALL_T0 + 0.6;
+const END_T = CALL_T1;   // ≈ 3.8 s
+
+function frame(t) {
+  rows.forEach((r, i) => {
+    const u = clamp((t - plan[i].t0) / (plan[i].t1 - plan[i].t0));
+    r.cr.setAttribute("width", u > 0 ? r.w * grow(u) + 2 : 0);
+    r.tot.setAttribute("opacity", clamp((t - plan[i].t1 + 0.1) / 0.35));
+    const l = clamp((t - plan[i].t0 + 0.15) / 0.35);   // fades in just before the bar starts growing
+    r.lab.setAttribute("opacity", l);
+    r.lab.setAttribute("transform", `translate(${-16 * (1 - ease(l))} 0)`);
+  });
+  const c = clamp((t - CALL_T0) / (CALL_T1 - CALL_T0));
+  call.setAttribute("opacity", ease(c));   // bracket and "N× faster" fade in together
+}
+
+const q = new URLSearchParams(location.search);
+if (q.has("static")) frame(END_T + 1);
+else if (q.has("t")) frame(parseFloat(q.get("t")));
+else { const go = () => { const t0 = performance.now();
+         const loop = now => { const tt = (now - t0) / 1000; frame(tt); if (tt < END_T + 0.5) requestAnimationFrame(loop); };
+         requestAnimationFrame(loop); };
+       frame(0); (document.fonts ? document.fonts.ready : Promise.resolve()).then(go); }
+</script>
+</body></html>

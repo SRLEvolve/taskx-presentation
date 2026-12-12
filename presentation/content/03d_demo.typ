@@ -8,10 +8,3 @@
   // Shown while the live demo runs: the design we built and the task it runs.
   #placeholder(height: 1fr)[Which design we built · photo of the physical hand]
 ]
-
-// TODO(Nelson): backup if the live demo fails: a video of the real hand doing the task.
-#slide[
-  = Demo (backup)
-
-  #placeholder(height: 1fr)[Video: physical hand on the task]
-]

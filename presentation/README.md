@@ -4,7 +4,7 @@ The Task X talk in Typst (polylux, same stack as the Robotics Seminar decks). Ma
 
 | Path | What it is |
 |---|---|
-| `slides.typ` | The deck: cover, then each subchapter from `content/`, then references |
+| `slides.typ` | The deck: cover, then each subchapter from `content/`, then references and the appendix |
 | `content/` | One file per subchapter (`01_introduction.typ`, …), included from `slides.typ` |
 | `template/` | `template.typ` (slide setup, look and helpers), `assets/` (SRL logo), `fonts/` (Inter) |
 | `figures/` | Figures used on the slides; `figures/videos/` holds the hand turntable videos |
@@ -24,9 +24,10 @@ Each slide group is its own file in `content/`, with its owner in the header and
 | `03_results.typ` | Best hands grid and zooms, best fitness vs ORCA | Ben |
 | `03b_model_comparison.typ` | Score per model (open → Sol → 6.2 → 6.3 Astra), how Astra searches | Oliver |
 | `03c_best_lineage.typ` | Replay of the best lineage, changes highlighted | Ben |
-| `03d_demo.typ` | Live demo and backup video | Nelson, Andreas |
+| `03d_demo.typ` | Live demo | Nelson, Andreas |
 | `04b_limitations.typ` | Tasks, not models, are the bottleneck | Patrik |
 | `04_conclusion.typ` | Conclusion; outlook (reusable pipeline) | Ben; outlook Klaus |
+| `05_appendix.typ` | Appendix after the references: demo backup video | Nelson, Andreas |
 
 Goal: a rough full draft to Dennis by the end of 2026-12-12.
 

@@ -18,8 +18,19 @@
 #slide[
   = From hours to minutes per generation
 
-  // TODO(Ben): animated bar/line of wall-clock time per generation across the campaigns
-  // (first evolution run: several hours; now ~22-30 min). Numbers from the dashboard.
-  // As an HTML animation in figures/speedup/index.html, like figures/evolve_loop.
-  #placeholder(height: 1fr)[Time per generation, first campaign → now (animation)]
+  #speaker-notes("One hand design on one task (GPU twin, 8 learners, 4 on the filter task): median per phase over finished designs, mean over each campaign's tasks; queue wait not shown. CPU sim: ORCA trained on the CPU benchmark (1 learner, 1M samples), training time only, so per unit of training the speedup is even larger than 4.3x.")
+
+  // Wall-clock of one design's evaluation job per task (dashboard phases), mean over tasks, per milestone.
+  // Numbers and sources: figures/speedup/data.json, made by scripts/speedup_bars.py.
+  #block(height: 1fr, width: 100%, layout(size => media(
+    path("../figures/speedup/index.html"),
+    name: "speedup.html", // the HTML figures are all index.html; presio needs distinct attachment names
+    assets: (path("../figures/speedup/Inter-Regular.ttf"), path("../figures/speedup/Inter-SemiBold.ttf")),
+    placeholder: image("../figures/speedup/poster.png", width: 100%, height: 100%, fit: "contain"),
+    controls: false,
+    duration: 4, // all bars grow together (ease-out), then the callout fades in; done by about 3.8 s
+    loop: false, // hold the final frame
+    width: size.width,
+    height: size.height,
+  )))
 ]
