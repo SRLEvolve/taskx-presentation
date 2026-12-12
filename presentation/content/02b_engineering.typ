@@ -16,7 +16,7 @@
 ]
 
 #slide[
-  = From hours to minutes per generation
+  = From hours to minutes per design
 
   #speaker-notes("One hand design on one task (GPU twin, 8 learners, 4 on the filter task): median per phase over finished designs, mean over each campaign's tasks; queue wait not shown. CPU sim: ORCA trained on the CPU benchmark (1 learner, 1M samples), training time only, so per unit of training the speedup is even larger than 4.3x.")
 
