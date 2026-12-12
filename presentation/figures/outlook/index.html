@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Outlook — Reusable Evolution Loop</title>
+<!-- Minimalist reusable evolution loop: smooth transitions across ORCA -> SURF-eDNA -> ORBIT,
+     consistent left-to-right LLM switcher (OpenAI -> Claude -> Gemini) at Evolver. Ends on ORBIT.
+     ?static shows the final frame (poster), ?t=<seconds> a chosen moment. -->
+<style>
+  @font-face { font-family: Inter; src: url("Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: Inter; src: url("Inter-SemiBold.ttf"); font-weight: 600; }
+  :root {
+    --surface: #000;
+    --ink: #fff;
+    --ink2: #969696;
+    --edge: #4a4a4a;
+  }
+  html, body {
+    margin: 0; height: 100%; background: var(--surface); color: var(--ink);
+    overflow: hidden; font: 14px/1.35 Inter, system-ui, sans-serif;
+  }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .track { fill: none; stroke: var(--edge); stroke-width: 2.4px; }
+  .track-hi { fill: none; stroke: var(--ink); stroke-width: 2.8px; }
+  .chev { fill: var(--edge); }
+  .chev-hi { fill: var(--ink); }
+  .node { fill: var(--surface); stroke: var(--edge); stroke-width: 2.4px; }
+  .node-hi { fill: none; stroke: var(--ink); stroke-width: 3.2px; }
+  .num { fill: var(--ink2); font-size: 22px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .num-hi { fill: var(--ink); font-size: 22px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .sname { fill: var(--ink2); font-size: 28px; font-weight: 600; }
+  .sname-hi { fill: var(--ink); font-size: 28px; font-weight: 600; }
+  .rname { fill: var(--ink2); font-size: 22px; font-weight: 600; text-anchor: middle; letter-spacing: 0.04em; }
+  .llm-pill { fill: #0d0d0d; stroke: #3a3a3a; stroke-width: 2px; }
+  .llm-slider { fill: rgba(255, 255, 255, 0.10); stroke: var(--ink); stroke-width: 2px; }
+</style></head>
+<body>
+<svg viewBox="0 0 1600 900" id="s" role="img" aria-label="Reusable evolution loop switching LLMs and robots, ending on ORBIT"></svg>
+<script>
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("s");
+const XLINK = "http://www.w3.org/1999/xlink";
+const el = (tag, attrs, parent = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) {
+    if (k === "href") { e.setAttributeNS(XLINK, "href", attrs[k]); e.setAttribute("href", attrs[k]); }
+    else e.setAttribute(k, attrs[k]);
+  }
+  parent.appendChild(e);
+  return e;
+};
+const txt = (s, attrs, parent = svg) => { const t = el("text", attrs, parent); t.textContent = s; return t; };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+// Smooth quintic ease-in-out
+const ease5 = u => {
+  u = clamp(u);
+  return u < 0.5 ? 16 * u * u * u * u * u : 1 - Math.pow(-2 * u + 2, 5) / 2;
+};
+
+// 3 robots paired 1:1 with the 3 LLMs (consistent 0 -> 1 -> 2 progression, ends on ORBIT)
+const ROBOTS = [
+  { name: "ORCA",      img: "orca.png",      scale: 1.18 },
+  { name: "SURF-eDNA", img: "surf_edna.jpg", scale: 1.02 },
+  { name: "ORBIT",     img: "orbit.jpg",     scale: 1.04 },
+];
+
+const CX = 800, CY = 490, R = 315, CR = 192;
+
+// Defs: circular clip + Gemini brand gradient
+const defs = el("defs", {});
+const cClip = el("clipPath", { id: "centerClip" }, defs);
+el("circle", { cx: CX, cy: CY, r: CR - 3 }, cClip);
+
+const gemGrad = el("linearGradient", { id: "geminiGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" }, defs);
+el("stop", { offset: "0%", "stop-color": "#4285F4" }, gemGrad);
+el("stop", { offset: "55%", "stop-color": "#9B72CB" }, gemGrad);
+el("stop", { offset: "100%", "stop-color": "#D96570" }, gemGrad);
+
+// 5 stations (titles only)
+const STEPS = [
+  { name: "Evolver", anchor: "middle", dx: 0,   dy: -40 },
+  { name: "Build",   anchor: "start",  dx: 42,  dy: 8   },
+  { name: "Train",   anchor: "start",  dx: 40,  dy: 10  },
+  { name: "Score",   anchor: "end",    dx: -40, dy: 10  },
+  { name: "Judge",   anchor: "end",    dx: -42, dy: 8   },
+];
+const ANG = STEPS.map((_, i) => -90 + i * 72);
+const rad = a => a * Math.PI / 180;
+const pt = (a, r) => [CX + r * Math.cos(rad(a)), CY + r * Math.sin(rad(a))];
+
+// Ring segments + chevrons (base muted + white overlay for smooth opacity)
+const segHi = [], chevHi = [];
+ANG.forEach((a, i) => {
+  const a0 = a + 10.5, a1 = a + 72 - 10.5;
+  const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+  const d = `M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`;
+  el("path", { d, class: "track" });
+  segHi.push(el("path", { d, class: "track-hi", opacity: 0 }));
+
+  const am = a + 36, [xm, ym] = pt(am, R);
+  const tf = `translate(${xm.toFixed(1)},${ym.toFixed(1)}) rotate(${(am + 90).toFixed(1)})`;
+  el("polygon", { points: "-7,-5 8,0 -7,5", class: "chev", transform: tf });
+  chevHi.push(el("polygon", { points: "-7,-5 8,0 -7,5", class: "chev-hi", transform: tf, opacity: 0 }));
+});
+
+// Station nodes + titles
+const nodeHi = [], numHi = [], nameHi = [];
+STEPS.forEach((st, i) => {
+  const [x, y] = pt(ANG[i], R);
+  el("circle", { cx: x, cy: y, r: 26, class: "node" });
+  nodeHi.push(el("circle", { cx: x, cy: y, r: 26, class: "node-hi", opacity: 0 }));
+  txt(String(i + 1), { x, y, class: "num" });
+  numHi.push(txt(String(i + 1), { x, y, class: "num-hi", opacity: 0 }));
+
+  if (i === 0) {
+    txt(st.name, { x: CX, y: 42, class: "sname", "text-anchor": "middle" });
+    nameHi.push(txt(st.name, { x: CX, y: 42, class: "sname-hi", "text-anchor": "middle", opacity: 0 }));
+  } else {
+    txt(st.name, { x: x + st.dx, y: y + st.dy, class: "sname", "text-anchor": st.anchor });
+    nameHi.push(txt(st.name, { x: x + st.dx, y: y + st.dy, class: "sname-hi", "text-anchor": st.anchor, opacity: 0 }));
+  }
+});
+
+// Official LLM Logo Switcher Pill at Evolver (OpenAI · Claude · Gemini)
+const dockG = el("g", { transform: `translate(${CX - 144}, 62)` });
+el("rect", { width: 288, height: 76, rx: 38, class: "llm-pill" }, dockG);
+el("line", { x1: 144, y1: 76, x2: 144, y2: 88, stroke: "#4a4a4a", "stroke-width": 2.2 }, dockG);
+
+const LLM_X = [54, 144, 234];
+const llmSlider = el("circle", { cx: LLM_X[0], cy: 38, r: 28, class: "llm-slider" }, dockG);
+
+// 1. Official OpenAI Blossom SVG path (24x24 -> centered at 54, 38, size 34x34)
+const gOpenAI = el("g", { transform: "translate(37, 21) scale(1.4167)" }, dockG);
+el("path", {
+  d: "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z",
+  fill: "#ffffff"
+}, gOpenAI);
+
+// 2. Official Claude (Anthropic) starburst mark (24x24 -> centered at 144, 38, size 34x34)
+const gClaude = el("g", { transform: "translate(127, 21) scale(1.4167)" }, dockG);
+el("path", {
+  d: "M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z",
+  fill: "#D97757"
+}, gClaude);
+
+// 3. Official Gemini 4-point star SVG path (24x24 -> centered at 234, 38, size 34x34)
+const gGemini = el("g", { transform: "translate(217, 21) scale(1.4167)" }, dockG);
+el("path", {
+  d: "M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81",
+  fill: "url(#geminiGrad)"
+}, gGemini);
+
+const llmIcons = [gOpenAI, gClaude, gGemini];
+
+// Center robot stage
+el("circle", { cx: CX, cy: CY, r: CR, fill: "#000", stroke: "#2a2a2a", "stroke-width": 2.2 });
+const centerGroups = ROBOTS.map(r => {
+  const g = el("g", { "clip-path": "url(#centerClip)", opacity: 0 });
+  const inner = el("g", { transform: `translate(${CX}, ${CY})` }, g);
+  const sz = (CR * 2) * r.scale;
+  el("image", {
+    href: r.img,
+    x: -sz / 2, y: -sz / 2, width: sz, height: sz,
+    preserveAspectRatio: "xMidYMid slice",
+  }, inner);
+  return { g, inner };
+});
+
+// Robot names (each its own text element for smooth cross-fade)
+const rNames = ROBOTS.map(r => txt(r.name, { x: CX, y: 858, class: "rname", opacity: 0 }));
+
+// Timeline: 9.0s total (3.0s per robot), butter-smooth 0.9s overlapping transitions, ends & holds on ORBIT
+const PER = 3.0, XFER = 0.9;
+const TOTAL = PER * ROBOTS.length; // 9.0s
+
+function stationWeight(phase, i) {
+  let d = Math.abs(phase - i);
+  if (d > 2.5) d = 5 - d;
+  return Math.pow(clamp(1 - d / 0.95), 2);
+}
+
+function render(t) {
+  const tt = ((t % TOTAL) + TOTAL) % TOTAL;
+
+  // Seamless 3-stage loop (9.0s total):
+  // [0.0..2.1] hold ORCA + OpenAI (0)
+  // [2.1..3.0] smooth ease 0 -> 1 (ORCA -> SURF-eDNA, OpenAI -> Claude)
+  // [3.0..5.1] hold SURF-eDNA + Claude (1)
+  // [5.1..6.0] smooth ease 1 -> 2 (SURF-eDNA -> ORBIT, Claude -> Gemini)
+  // [6.0..8.1] hold ORBIT + Gemini (2)
+  // [8.1..9.0] smooth ease 2 -> 0 (ORBIT -> ORCA, Gemini -> OpenAI)
+  let weights = [0, 0, 0];
+  let llmPos = 0;
+
+  if (tt < PER - XFER) {
+    weights = [1, 0, 0];
+    llmPos = 0;
+  } else if (tt < PER) {
+    const u = ease5((tt - (PER - XFER)) / XFER);
+    weights = [1 - u, u, 0];
+    llmPos = u;
+  } else if (tt < 2 * PER - XFER) {
+    weights = [0, 1, 0];
+    llmPos = 1;
+  } else if (tt < 2 * PER) {
+    const u = ease5((tt - (2 * PER - XFER)) / XFER);
+    weights = [0, 1 - u, u];
+    llmPos = 1 + u;
+  } else if (tt < 3 * PER - XFER) {
+    weights = [0, 0, 1];
+    llmPos = 2;
+  } else {
+    const u = ease5((tt - (3 * PER - XFER)) / XFER);
+    weights = [u, 0, 1 - u];
+    llmPos = 2 * (1 - u);
+  }
+
+  ROBOTS.forEach((_, i) => {
+    const w = weights[i];
+    centerGroups[i].g.setAttribute("opacity", w.toFixed(4));
+    const sc = 0.965 + 0.035 * w;
+    centerGroups[i].inner.setAttribute("transform", `translate(${CX}, ${CY}) scale(${sc.toFixed(4)})`);
+    rNames[i].setAttribute("opacity", w.toFixed(4));
+  });
+
+  // Smooth sliding LLM selector circle synced 1:1 with transitions
+  const sliderX = LLM_X[0] + llmPos * (LLM_X[1] - LLM_X[0]);
+  llmSlider.setAttribute("cx", sliderX.toFixed(2));
+  llmIcons.forEach((ic, i) => {
+    const op = 0.28 + 0.72 * clamp(1 - Math.abs(llmPos - i));
+    ic.setAttribute("opacity", op.toFixed(3));
+  });
+
+  // Smooth continuous ring highlight around the 5 stations (1 full revolution per robot)
+  const loopPhase = (tt / PER * 5) % 5;
+  STEPS.forEach((_, i) => {
+    const w = stationWeight(loopPhase, i);
+    const wSeg = stationWeight(loopPhase, (i + 0.5) % 5);
+    nodeHi[i].setAttribute("opacity", w.toFixed(3));
+    numHi[i].setAttribute("opacity", w.toFixed(3));
+    nameHi[i].setAttribute("opacity", w.toFixed(3));
+    segHi[i].setAttribute("opacity", wSeg.toFixed(3));
+    chevHi[i].setAttribute("opacity", wSeg.toFixed(3));
+  });
+}
+
+const params = new URLSearchParams(location.search);
+if (params.has("static")) {
+  render(7.0); // Clean static poster frame: ORBIT + Gemini
+} else if (params.has("t")) {
+  render(parseFloat(params.get("t")) || 0);
+} else {
+  let t0 = null;
+  function tick(ts) {
+    if (t0 === null) t0 = ts;
+    render((ts - t0) / 1000);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+</script>
+</body></html>

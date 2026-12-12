@@ -18,9 +18,23 @@
 #slide[
   = Outlook
 
-  // TODO(Klaus): sell the pipeline as a product: plug in a newer model and get better hands; nothing in
-  // it is specific to the ORCA hand or POMDAR, so it works for other design/optimisation problems.
-  - A finished pipeline: plug in the next model, get better designs
-  - Not tied to ORCA or POMDAR: any text-specified design with a simulator score
-  - Harder tasks, as better models become better teachers
+  #speaker-notes("We proved the pipeline works end-to-end and it is still running right now on Brev. Because the Evolver is model-agnostic—you can plug in OpenAI, Claude, or Gemini—and the loop only needs a text-specified design and a simulator score, the same pipeline transfers directly from ORCA to other robots like SURF-eDNA or ORBIT, and unlocks harder tasks as models improve.")
+
+  #block(height: 1fr, width: 100%, layout(size => media(
+    path("../figures/outlook/index.html"),
+    name: "outlook.html",
+    assets: (
+      path("../figures/outlook/Inter-Regular.ttf"),
+      path("../figures/outlook/Inter-SemiBold.ttf"),
+      path("../figures/outlook/orca.png"),
+      path("../figures/outlook/surf_edna.jpg"),
+      path("../figures/outlook/orbit.jpg"),
+    ),
+    placeholder: image("../figures/outlook/poster.png", width: 100%, height: 100%, fit: "contain"),
+    controls: false,
+    duration: 9,
+    loop: true,
+    width: size.width,
+    height: size.height,
+  )))
 ]
