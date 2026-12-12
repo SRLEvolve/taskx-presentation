@@ -9,6 +9,8 @@
 #slide[
   = Conclusion
 
+  #text(fill: red)[WIP]
+
   // Story of the talk: when we started, the models could not do this; this week (GPT-6.3 Astra) it works.
   - When we started, LLMs could not design hands: no valid designs from open models, few from Sol
 

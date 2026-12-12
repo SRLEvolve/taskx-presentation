@@ -179,46 +179,42 @@ python -I $P/scripts/speedup_bars.py $D                      # add --save-raw ra
 ## `best_hands.py`: the "The best hands" slide
 
 `figures/best_hands/index.html` shows the 16 best evolved hands as a 4×4 grid (rank and fitness × ORCA on each
-tile), then the other tiles fade and the top three move out large. Under each: fitness relative to ORCA, the
-evolver model, generation and id, and the dashboard's per-learner dots (task progress 0 to 1, the hand in blue,
-its campaign's ORCA replica seed in red) for every fitness task. The ranking covers every finished evolved design
-(generation ≥ 1) of every campaign except the simplify ones (their seeds are copies of astra 6.3 hands);
-`--max-from "GPT-6.3 Astra=1"` keeps only its best hand, since its top hands are near copies of each other. Each
-campaign scores its own task set, so × ORCA is the only number compared across campaigns.
+tile), holds it for 5 s, then the other tiles fade and the top three move out large, turning slowly (their
+turntable videos start just after the move starts). Under each: fitness relative to ORCA, the evolver model,
+generation and id, and the dashboard's per-learner dots (task progress 0 to 1, the hand in blue, its campaign's ORCA
+replica seed in red) for every fitness task. The hands then keep turning (one turn in 24 s, looping). The ranking
+covers every finished evolved design (generation ≥ 1) of every campaign except the simplify ones (their seeds are
+copies of astra 6.3 hands); `--max-from "GPT-6.3 Astra=1"` keeps only its best hand, since its top hands are near
+copies of each other. Each campaign scores its own task set, so × ORCA is the only number compared across campaigns.
 
-The pictures are the CAD models in the cover's style: each spec is built with evolve's CAD build, posed and
-exported, and rendered alone in Blender at full finish with a fixed frame (`--slot 0.24 --zmax 0.24`, so every
-hand has the same scale and light), then shrunk to 600 px. The script reads evolve's campaign mirror (refresh it
-with `python tools/design_tree.py --fetch` in evolve), writes `data.json` and puts the numbers and the renders (as
-data URIs) into `index.html` between `/*DATA*/` and `/*END*/`. `cad/` and `obj/` are ignored by git.
+The pictures are the CAD models in the cover's style (`blender_hand_video.py`): each spec is built with evolve's CAD
+build and exported as a 24 s still-hand turntable; the grid still is its frame 0, and the top three get the whole
+turn as `<short id>_turntable.mp4`, whose first frame is that still, so a tile just starts to rotate. The script
+reads evolve's campaign mirror (refresh it with `python tools/design_tree.py --fetch` in evolve), writes `data.json`
+and puts the numbers and the stills (as data URIs) into `index.html` between `/*DATA*/` and `/*END*/`, linking each
+turntable it finds. The slide lists the videos as media assets. `cad/`, `obj/` and `*.frames/` are ignored by git.
 
 ```sh
 P=taskx-presentation/presentation; D=$P/figures/best_hands; M=evolve/results/design_tree/mirror
+S=$P/scripts/blender_hand_video.py; R="--width 640 --height 640 --samples 16"
 python -I $P/scripts/best_hands.py $M $D --max-from "GPT-6.3 Astra=1" --list > /tmp/hands.txt   # short id, spec
-while read s spec; do   # CAD build (needs bun, see evolve/cad/README.md), pose + export, render (~10 s each)
+while read s spec; do   # CAD build (needs bun, see evolve/cad/README.md), turntable export, frame 0 as the still
   (cd evolve && uv run python -m evolve.design.build.cad $spec -o ../$D/cad/$s)
-  evolve/.venv/bin/python -I $P/scripts/lineage_cover.py export $D/obj $D/cad/$s
-  blender -b -P $P/scripts/lineage_cover.py -- render $PWD/$D/renders/$s.png $D/obj/$s.obj \
-    --width 800 --height 800 --slot 0.24 --zmax 0.24 --samples 64 --finish 1
-  magick $D/renders/$s.png -resize 600x600 $D/renders/$s.png
+  evolve/.venv/bin/python -I $S turntable $D/cad/$s $D/obj/tt_$s --still --seconds 24 --fps 24
+  blender -b -P $S -- render $D/obj/tt_$s $PWD/$D/obj/still_$s.mp4 $R --frames 0:1
+  magick $D/obj/still_$s.frames/f00000.png -resize 600x600 $D/renders/$s.png
 done < /tmp/hands.txt
+for s in 3af4 ce76 8662; do   # the top three: the whole turn (576 frames, ~15-20 min each on an M-series GPU)
+  blender -b -P $S -- render $D/obj/tt_$s $PWD/$D/${s}_turntable.mp4 $R
+  magick $D/${s}_turntable.frames/f00000.png -resize 600x600 $D/renders/$s.png
+done
 python -I $P/scripts/best_hands.py $M $D --max-from "GPT-6.3 Astra=1"
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=2400,1080 \
   --virtual-time-budget=3000 --screenshot=$PWD/$D/poster.png "file://$PWD/$D/index.html?static"
 ```
 
-Once large, the top three crossfade to their turntables (`<short id>_turntable.mp4` next to `index.html`, a
-camera orbit around the still hand, 8 s loop; the script links each one it finds). The slide lists them as media
-assets. Per hand (~10 min on an M-series GPU):
-
-```sh
-evolve/.venv/bin/python -I $P/scripts/blender_hand_video.py turntable $D/cad/<s> $D/obj/tt_<s> --still --seconds 8
-blender -b -P $P/scripts/blender_hand_video.py -- render $D/obj/tt_<s> $PWD/$D/<s>_turntable.mp4 \
-  --width 720 --height 720 --samples 24
-```
-
-The animation takes about 4.3 s and then holds the final frame with the videos looping; `?t=2` shows the grid
-(`?t` and `?static` show the stills, not the videos).
+The moves end by about 7.6 s; the slide's media duration is 60 s so the hands keep turning. `?t=2` shows the grid;
+`?t` and `?static` show the stills, not the videos.
 
 ## Behaviour-cloning slides (`content/02c_behavior_cloning.typ`, Patrik)
 

@@ -35,7 +35,11 @@
 #slide[
   = Adapting the evolve pipeline for future use
 
-  #speaker-notes("Same hand (stock ORCA), same task (H5 Pinch: pull the rod through between thumb and index). Left: PPO, best of 8 learners after 2.4 million steps each, peak progress 0.33; training such a job takes about 45 minutes on one GPU (median train phase of the pinch jobs, 41 to 52 minutes, figures/speedup/data.json). Right: a scripted controller that GPT-6.3 Astra wrote in under 5 minutes; the rod travels the full 0.2 m in about 17 s. So instead of training a policy for every hand we can ask the model to write one.")
+  #text(fill: red, size: 0.6em)[WIP: remove some text in these sections still]
+
+  #speaker-notes(
+    "Same hand (stock ORCA), same task (H5 Pinch: pull the rod through between thumb and index). Left: PPO, best of 8 learners after 2.4 million steps each, peak progress 0.33; training such a job takes about 45 minutes on one GPU (median train phase of the pinch jobs, 41 to 52 minutes, figures/speedup/data.json). Right: a scripted controller that GPT-6.3 Astra wrote in under 5 minutes; the rod travels the full 0.2 m in about 17 s. So instead of training a policy for every hand we can ask the model to write one.",
+  )
 
   // This line also stands in for a limitations slide (04b_limitations.typ holds no slide).
   #text(size: 1em)[
@@ -68,8 +72,10 @@
 #slide[
   = Behaviour cloning like in Task 2
 
-  #speaker-notes("For each hand and task, Astra gets a fresh session, a toolkit and up to 20 minutes. It cannot see earlier controllers. If the controller solves the task on the starting poses, it becomes our teacher; nobody designs a reward. We record its runs in the stock CPU simulator and train three small neural policies to imitate it: 1 to 2 minutes for sphere, cylinder and pinch, about 14 for scissors, on CPU only. We test them on ordinary starts and with disturbances: a finger joint is knocked away, or a finger is switched off for the rest of the run. The hand's score for the task is the median of the three. For Pinch we score the teacher directly, because the students struggled to copy its recovery. Fitness: each task score divided by its ORCA reference, averaged over the four tasks."
-    + " Sources: campaign/taskkit/README.md and campaign/taskkit_evolve/README.md in pomdar_gpu; training times are the median students phase over the 22 runs per task of 12 Dec.")
+  #speaker-notes(
+    "For each hand and task, Astra gets a fresh session, a toolkit and up to 20 minutes. It cannot see earlier controllers. If the controller solves the task on the starting poses, it becomes our teacher; nobody designs a reward. We record its runs in the stock CPU simulator and train three small neural policies to imitate it: 1 to 2 minutes for sphere, cylinder and pinch, about 14 for scissors, on CPU only. We test them on ordinary starts and with disturbances: a finger joint is knocked away, or a finger is switched off for the rest of the run. The hand's score for the task is the median of the three. For Pinch we score the teacher directly, because the students struggled to copy its recovery. Fitness: each task score divided by its ORCA reference, averaged over the four tasks."
+      + " Sources: campaign/taskkit/README.md and campaign/taskkit_evolve/README.md in pomdar_gpu; training times are the median students phase over the 22 runs per task of 12 Dec.",
+  )
 
   #block(width: 100%, height: 1fr, pipeline)
 ]
@@ -101,7 +107,9 @@
 #slide[
   = Evolution: similar scores, four motors fewer
 
-  #speaker-notes("One tree run with this pipeline, started from a 16-motor ORCA variant. Five rounds, ten children. The accepted line couples or fixes one joint per step: 16, 15, 14, 13, 12 motors, all five fingers kept, while fitness stays level (1.02 to 1.07, ORCA = 1). The rule behind it: a child replaces its parent if it is better by 0.02, or if it is not worse and simpler. Each removed motor's joint is then driven together with a neighbouring joint or fixed. Taking a whole finger away was tried twice (once the little finger, once the ring finger). Against their parents these hands scored 8% and 12% lower on the mean of the two grasping tasks (sphere and cylinder); the loss is on the cylinder (minus 23% and minus 20%), the sphere changed by plus 7% and minus 6%. Neither continued the line. Caveat if asked: scoring the same hand again with newly written controllers moves its fitness by 0.1 to 0.3, more than these steps, so read this as not worse, not as better.")
+  #speaker-notes(
+    "One tree run with this pipeline, started from a 16-motor ORCA variant. Five rounds, ten children. The accepted line couples or fixes one joint per step: 16, 15, 14, 13, 12 motors, all five fingers kept, while fitness stays level (1.02 to 1.07, ORCA = 1). The rule behind it: a child replaces its parent if it is better by 0.02, or if it is not worse and simpler. Each removed motor's joint is then driven together with a neighbouring joint or fixed. Taking a whole finger away was tried twice (once the little finger, once the ring finger). Against their parents these hands scored 8% and 12% lower on the mean of the two grasping tasks (sphere and cylinder); the loss is on the cylinder (minus 23% and minus 20%), the sphere changed by plus 7% and minus 6%. Neither continued the line. Caveat if asked: scoring the same hand again with newly written controllers moves its fitness by 0.1 to 0.3, more than these steps, so read this as not worse, not as better.",
+  )
 
   #block(width: 100%, height: 1fr, layout(size => {
     let n = line-steps.len()

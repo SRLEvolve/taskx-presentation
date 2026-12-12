@@ -1,4 +1,4 @@
-# Rebuilt by lineage_cover.py (CAD builds and posed OBJs); only the renders are kept.
+# Rebuilt as in scripts/README.md (CAD builds, exports, Blender frames); only the stills and videos are kept.
 cad/
 obj/
 *.frames/

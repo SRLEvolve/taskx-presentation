@@ -22,7 +22,7 @@
       + ("3af4", "ce76", "8662").map(s => path("../figures/best_hands/" + s + "_turntable.mp4")),
     placeholder: image("../figures/best_hands/poster.png", width: 100%, height: 100%, fit: "contain"),
     controls: false,
-    duration: 4.5, // grid in, hold, the top three move out, their scores fade in; done by about 4.3 s
+    duration: 60, // grid (held 5 s), the top three move out turning, details by ~7.6 s; then they keep turning
     loop: false, // hold the final frame
     width: size.width,
     height: size.height,
