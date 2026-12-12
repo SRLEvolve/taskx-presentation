@@ -11,6 +11,25 @@ The Task X talk in Typst (polylux, same stack as the Robotics Seminar decks). Ma
 | `scripts/` | `hand_turntable.py` (looping hand videos), `lineage_cover.py` (the cover's Blender render of a lineage) and `design_tree_radial.py` (the radial tree of every design on the Evolution slide); see `scripts/README.md` |
 | `main.bib` | Bibliography; cite with `#cite(<key>)` |
 
+## Who edits what
+
+Each slide group is its own file in `content/`, with its owner in the header and `TODO(name)` notes on what goes on each slide. Edit your own file (or add a new one and `#include` it in `slides.typ`), so we rarely touch the same lines. Animations go in `figures/<name>/index.html` as HTML, like `figures/evolve_loop/`.
+
+| File | Slides | Owner |
+|---|---|---|
+| `01_introduction.typ` | Hook (LLMs and 3D), the task, POMDAR (credit Dennis) | Ben |
+| `02_evolve.typ` | Design spec, evolution loop, tree of all designs, UI and bot | Ben |
+| `02b_engineering.typ` | What we changed (GPU sim, start poses, training); time per generation | Klaus; speedup chart Ben |
+| `02c_behavior_cloning.typ` | LLM as teacher, behaviour cloning results | Patrik |
+| `03_results.typ` | Best hands grid and zooms, best fitness vs ORCA | Ben |
+| `03b_model_comparison.typ` | Score per model (open → Sol → 6.2 → 6.3 Astra), how Astra searches | Oliver |
+| `03c_best_lineage.typ` | Replay of the best lineage, changes highlighted | Ben |
+| `03d_demo.typ` | Live demo and backup video | Nelson, Andreas |
+| `04b_limitations.typ` | Tasks, not models, are the bottleneck | Patrik |
+| `04_conclusion.typ` | Conclusion; outlook (reusable pipeline) | Ben; outlook Klaus |
+
+Goal: a rough full draft to Dennis by the end of 2026-12-12.
+
 Build with Typst 0.15 and the bundled Inter fonts: `typst compile --font-path template/fonts slides.typ`, or live with `typst watch --font-path template/fonts slides.typ`. In VS Code, Tinymist picks up the fonts from `.vscode/settings.json`.
 
 Videos are embedded with presio `media(...)`: they play in the [presio.xyz](https://presio.xyz) viewer, and other PDF viewers show the poster frame.

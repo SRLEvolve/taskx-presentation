@@ -1,24 +1,8 @@
 // Method: included from slides.typ, which applies the show rules.
+// OWNER: Ben. Order (from the 2026-12-12 call): design → loop → tree of everything we tried.
 #import "../template/template.typ": *
 
 #section-slide[02][Evolution]
-
-// Every hand design we tried, as a radial tree that grows out from ORCA (scripts/design_tree_radial.py).
-// An HTML animation: presio plays it (hover a node for its details); other PDF viewers show the poster.
-#slide[
-  = Evolution
-
-  #block(height: 1fr, width: 100%, layout(size => media(
-    path("../figures/design_tree/index.html"),
-    assets: (path("../figures/design_tree/Inter-Regular.ttf"), path("../figures/design_tree/Inter-SemiBold.ttf")),
-    placeholder: image("../figures/design_tree/poster.png", width: 100%, height: 100%, fit: "contain"),
-    controls: false,
-    duration: 5, // the tree finishes growing at about 4.5 s
-    loop: false, // stop on the grown tree
-    width: size.width,
-    height: size.height,
-  )))
-]
 
 #slide[
   = What is a "Design"?
@@ -83,10 +67,27 @@
   )))
 ]
 
+// Every hand design we tried, as a radial tree that grows out from ORCA (scripts/design_tree_radial.py).
+// An HTML animation: presio plays it (hover a node for its details); other PDF viewers show the poster.
+#slide[
+  = Evolution
+
+  #block(height: 1fr, width: 100%, layout(size => media(
+    path("../figures/design_tree/index.html"),
+    assets: (path("../figures/design_tree/Inter-Regular.ttf"), path("../figures/design_tree/Inter-SemiBold.ttf")),
+    placeholder: image("../figures/design_tree/poster.png", width: 100%, height: 100%, fit: "contain"),
+    controls: false,
+    duration: 5, // the tree finishes growing at about 4.5 s
+    loop: false, // stop on the grown tree
+    width: size.width,
+    height: size.height,
+  )))
+]
+
 #slide[
   = Some more details
 
-  Should we show some screenshots of the UI we made, mention the telegram bot?
-  Maybe some more lighthearted details (In the beginning how the llms were really stupid)
-
+  // TODO(Ben): screenshots of the dashboard UI, the Telegram bot; a lighthearted note on how bad the
+  // early (open) models were at this. Could move to the backup slides.
+  #placeholder(height: 1fr)[Dashboard · Telegram bot · early models going off the rails]
 ]

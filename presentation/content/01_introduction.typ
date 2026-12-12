@@ -1,4 +1,5 @@
 // Introduction: included from slides.typ, which applies the show rules.
+// OWNER: Ben.
 // Follows the hand sketch: task intro collage, our task (ORCA), POMDAR scenes.
 #import "../template/template.typ": *
 
@@ -92,6 +93,9 @@
 ]
 
 // Some of the example scenes: the ORCA baseline policies (scripts/policy_rollout.py).
+// TODO(Ben): credit Dennis and POMDAR (his benchmark of tasks for comparing hands; we score on it).
+// Ask him how to cite it (RA-L submission, under review) and add it to main.bib.
+// TODO(Ben/Patrik): camera that pans around the hand during the rollout; the story: PPO with ORCA fails here.
 #let rollout(name) = media(
   path("../figures/videos/" + name + ".mp4"),
   placeholder: image("../figures/videos/" + name + "_poster.png"),
@@ -102,6 +106,8 @@
 
 #slide[
   = POMDAR
+
+  #text(size: 0.6em, fill: muted)[Benchmark of manipulation tasks for comparing hands, by Dennis (TODO: citation)]
 
   #grid(
     columns: (1fr, 1fr),
