@@ -211,7 +211,7 @@
 
 // POMDAR part 2 of 3.
 #slide[
-  = Pomdar
+  = POMDAR
 
   #speaker-notes(
     "Each dot is one POMDAR task. Right: ORCA already scores well. Up: the score separates hands, not training seeds (ICC over 4-8 hands, CPU-scored). Dot area: twin GPU-h to evaluate one design (8 learners). Bold: the tasks the evolution scores on (G2, G4, C4, H5). Caveats: C1, H1 and H5 are carried by one outlying hand; H2's signal is sim-to-sim transfer, the twin cannot train it; V1-V3, H3 and H4 nobody learns.",

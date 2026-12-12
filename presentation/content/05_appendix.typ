@@ -8,5 +8,5 @@
 #slide[
   = Demo (backup)
 
-  #placeholder(height: 1fr)[Video: physical hand on the task]
+  #placeholder(height: 1fr)[Video: physical hand on the task (To be recorded)]
 ]

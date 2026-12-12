@@ -11,14 +11,18 @@
 
   // Story of the talk: when we started, the models could not do this; this week (GPT-6.3 Astra) it works.
   - When we started, LLMs could not design hands: no valid designs from open models, few from Sol
+
   - With GPT-6.3 Astra the loop finds hands ~2× better than ORCA on our tasks
+
   - TODO(Ben): one line on the physical hand
 ]
 
 #slide[
   = Outlook
 
-  #speaker-notes("We proved the pipeline works end-to-end and it is still running right now on Brev. Because the Evolver is model-agnostic—you can plug in OpenAI, Claude, or Gemini—and the loop only needs a text-specified design and a simulator score, the same pipeline transfers directly from ORCA to other robots like SURF-eDNA or ORBIT, and unlocks harder tasks as models improve.")
+  #speaker-notes(
+    "We proved the pipeline works end-to-end and it is still running right now on Brev. Because the Evolver is model-agnostic—you can plug in OpenAI, Claude, or Gemini—and the loop only needs a text-specified design and a simulator score, the same pipeline transfers directly from ORCA to other robots like SURF-eDNA or ORBIT, and unlocks harder tasks as models improve.",
+  )
 
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/outlook/index.html"),
