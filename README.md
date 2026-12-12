@@ -4,6 +4,7 @@ Open [index.html](index.html) locally after downloading the folder. All media an
 
 - [3D challenge](orbit.html) lets you rotate eight trios and reveal their designers. Five rounds are scored. Three bonus rounds show geometry ties. The cases were selected for illustration.
 - [3D lineup for Blender or a GLB viewer](figs/orca_lineup.glb) shows the first case in metres. From left to right in the front view (+Z camera), the hands are parent 0f08, Astra, Sol and Luna. Mint indicates changed fingers. The static file includes no joints or contact simulation.
+- [Scientific comparison figure](figs/hand_edits.png) · [Scalable SVG](figs/hand_edits.svg) · [Standalone HTML](figs/hand_edits.html)
 - [Interactive model comparison](comparison.html) separates first-attempt validity and edit size from campaign search behavior.
 - [13.5-second video for slides](figs/astra_replay.mp4)
 - [Interactive evolution replay](replay.html) follows 0f08 → 6f45 → 2214 → f928.
