@@ -41,9 +41,15 @@ evolve/.venv/bin/python -I $S export $L/obj $L/cad/{cdf3,101e,4cf3,b1f7}
 blender -b -P $S -- render $L/lineage_cover.png $L/obj/{cdf3,101e,4cf3,b1f7}.obj --width 3840 --samples 128
 ```
 
-Options: export `--curl 0.15 --azimuth -58 --elevation -8`; render `--gap 0.03` (metres between slots), `--height`
-(default fits the tallest hand). Every hand sits in a slot of the same width, so the four equal caption columns
-on the slide line up with them. `cad/` and `obj/` are ignored by git (~400 MB). The render takes about 1.5 min on an
+Each hand gets a "finish" from pencil sketch to full render, evenly from left to right (`--finish 0 0.33 0.67 1` to
+set it per hand): rough, overshooting white Freestyle strokes with no surface, then thinner lines over a
+see-through clay wash, then solid clay with ink outlines, then the CAD materials with no lines. Each hand is
+rendered on its own and the tiles are stitched into one PNG.
+
+Options: export `--curl 0.15 --azimuth -58 --elevation -8`; render `--gap 0.06` (metres between the widest hands, room for the arrows), `--height`
+(default fits the tallest hand), `--line-scale 2` (sketch line width; raise it if the image is shown smaller).
+Every hand sits in a slot of the same width, so the four equal caption columns on the slide line up with them.
+`cad/` and `obj/` are ignored by git (~400 MB). The render takes about 3.5 min on an
 M-series GPU.
 
 ## `policy_rollout.py`: video of a trained policy
@@ -65,3 +71,20 @@ Videos on the slides (ORCA baselines, best of 8 learners, best of 8 seeds; neith
 |---|---|---|---|---|
 | `h5_pinch_rollout.mp4` | `twin_ports/jobs/Orca__H5Pinch__s1__port`, learner l2, 2.4M steps | `pomdar_gpu` | 200006 | 0.33 |
 | `g2_sphere_rollout.mp4` | `references/jobs/ref_Orca__G2Sphere__s21__b716dd7e`, learner l7, 2.4M steps | `deploy/pomdar_gpu/b716dd7ee02f` | 200004 | 0.86 |
+
+## `design_tree_radial.py`: the Evolution slide's radial tree of every design
+
+Every hand design we tried (all campaigns, including failed and unfinished ones) as a radial tree: ORCA in the
+centre, the campaigns on the first ring, each design under its parent, coloured by status. It is an HTML
+animation for presio: the tree grows outward one generation at a time, and hovering a node shows its id,
+campaign, status, fitness and mutation. The data is evolve's `results/design_tree/tree.json` (refresh it with
+`python tools/design_tree.py --fetch` in evolve). Any d3 v7 `d3.min.js` works for `--d3`; it is inlined so the
+page runs offline.
+
+```sh
+D=taskx-presentation/presentation/figures/design_tree
+python -I taskx-presentation/presentation/scripts/design_tree_radial.py evolve/results/design_tree/tree.json $D --d3 d3.min.js
+# poster frame for the PDF (the finished tree, no animation)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=2200,1000 \
+  --virtual-time-budget=8000 --screenshot=$PWD/$D/poster.png "file://$PWD/$D/index.html?static"
+```

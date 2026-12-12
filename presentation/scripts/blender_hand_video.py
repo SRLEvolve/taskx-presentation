@@ -1,0 +1,305 @@
+"""Hand videos rendered in Blender in the cover's style (lineage_cover.py: CAD materials, Cycles, rim lights).
+
+Two steps, like lineage_cover.py. Run them from the folder that holds the `taskx-presentation` checkout.
+
+1. Export (any Python with mujoco and numpy, e.g. evolve/.venv): a folder with
+     parts.obj   every visible part once, in its own frame, `usemtl` = its material name
+     anim.npz    per frame: each part's world position and quaternion, and the camera
+     meta.json   fps, frame count, part names
+   from one of
+     turntable <cad dir | model.xml> <out dir> [--seconds 12] [--fps 30] [--still]
+         the scripted loop of hand_turntable.py on a CAD build (model_cad.xml from
+         `python -m evolve.design.build.cad`); the hand turns, the camera and lights stay put, so the
+         video loops seamlessly.
+   (Policy rollouts are exported by policy_rollout.py --export, which writes the same three files.)
+
+       evolve/.venv/bin/python -I taskx-presentation/presentation/scripts/blender_hand_video.py \
+         turntable taskx-presentation/presentation/figures/lineage/cad/cdf3 <out dir>
+
+2. Render (Blender, Cycles): frames on a transparent background, then ffmpeg puts them on black and
+   encodes an H.264 mp4.
+
+       blender -b -P taskx-presentation/presentation/scripts/blender_hand_video.py -- render \
+         <export dir> <out.mp4> [--width 1920] [--height 1080] [--samples 48] [--frames 0:360]
+
+Materials come from lineage_cover.py (MATERIALS, styled_material at finish 1), so the videos and the
+cover share colours. Part materials that are not CAD materials (task scenes) use SCENE_MATERIALS below.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+# --- 1. Export (mujoco) ----------------------------------------------------------------------------
+
+
+def write_parts(out: Path, m, geoms: list[int], material_of) -> list[str]:
+    """One OBJ object per geom, vertices in the geom's own frame."""
+    names = []
+    with (out / "parts.obj").open("w") as f:
+        f.write("mtllib parts.mtl\n")
+        base = 1
+        for g in geoms:
+            mesh = m.geom_dataid[g]
+            v0, nv = m.mesh_vertadr[mesh], m.mesh_vertnum[mesh]
+            f0, nf = m.mesh_faceadr[mesh], m.mesh_facenum[mesh]
+            name = f"p{len(names):04d}"
+            names.append(name)
+            f.write(f"o {name}\nusemtl {material_of(g)}\n")
+            f.writelines(f"v {x:.6f} {y:.6f} {z:.6f}\n" for x, y, z in m.mesh_vert[v0:v0 + nv])
+            f.writelines(f"f {i + base} {j + base} {k + base}\n" for i, j, k in m.mesh_face[f0:f0 + nf])
+            base += nv
+    mats = sorted({material_of(g) for g in geoms})
+    (out / "parts.mtl").write_text("".join(f"newmtl {n}\nKd 0.8 0.8 0.8\n" for n in mats))
+    return names
+
+
+def save_anim(out: Path, pos, quat, cams, fps: float, names: list[str], **meta) -> None:
+    import numpy as np
+
+    np.savez_compressed(out / "anim.npz", pos=np.asarray(pos, np.float32), quat=np.asarray(quat, np.float32),
+                        cam=np.asarray(cams, np.float32))
+    (out / "meta.json").write_text(json.dumps({"fps": fps, "frames": len(pos), "parts": names, **meta}, indent=1))
+    print(f"{out}: {len(names)} parts, {len(pos)} frames at {fps:g} fps")
+
+
+def turntable(src: Path, out: Path, seconds: float, fps: int, still: bool, zoom: float, elevation: float) -> None:
+    import mujoco
+    import numpy as np
+
+    sys.path.insert(0, str(HERE))
+    from hand_turntable import Hand, choreography
+
+    path = src / "model_cad.xml" if src.is_dir() else src
+    m = mujoco.MjModel.from_xml_path(str(path))
+    m.opt.gravity[:] = 0
+    hand = Hand(m)
+    geoms = [g for g in range(m.ngeom) if m.geom_group[g] == 1 and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH
+             and m.geom_dataid[g] >= 0]
+    if not geoms:  # not a CAD build: every visible mesh
+        geoms = [g for g in hand.visible if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
+    out.mkdir(parents=True, exist_ok=True)
+    material_of = lambda g: mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MATERIAL, m.geom_matid[g]) or "cad_ASA"
+    names = write_parts(out, m, geoms, material_of)
+
+    n = int(round(seconds * fps))
+    poses = []
+    for k in range(n):
+        curl, spread = choreography(k / n, hand.digits)
+        hand.pose({} if still else curl, 0.0 if still else spread)
+        poses.append((hand.d.geom_xpos[geoms].copy(), hand.d.geom_xmat[geoms].copy(), hand.points()))
+    pts = np.concatenate([p[2] for p in poses])
+    centre = 0.5 * (pts.min(0) + pts.max(0))
+    # The hand turns once about the vertical through the centre; the camera stays at azimuth 90.
+    radius = np.linalg.norm((pts - centre)[:, :2], axis=1).max()
+    height = pts[:, 2].max() - pts[:, 2].min()
+    fovy = 45.0
+    distance = 1.08 * math.hypot(radius, height / 2) / math.sin(math.radians(fovy / 2)) / zoom
+    pos, quat, cams = [], [], []
+    for k, (xpos, xmat, _) in enumerate(poses):
+        a = 2 * math.pi * k / n
+        rot = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+        p = (xpos - centre) @ rot.T + centre
+        q = np.zeros((len(geoms), 4))
+        for i, mat in enumerate(xmat):
+            mujoco.mju_mat2Quat(q[i], (rot @ mat.reshape(3, 3)).flatten())
+        pos.append(p)
+        quat.append(q)
+        el = elevation + 4.0 * math.sin(a)
+        cams.append([*centre, distance, 90.0, el, fovy])
+    save_anim(out, pos, quat, cams, fps, names, source=str(path), loop=True, still=still)
+
+
+# --- 2. Render (Blender) ---------------------------------------------------------------------------
+
+# Task scenes (policy rollouts): name -> (base colour (linear), roughness, metallic, coat)
+SCENE_MATERIALS = {
+    "scene_fixture": ((0.50, 0.50, 0.49), 0.5, 0.0, 0.0),   # white printed fixtures
+    "scene_object": ((0.70, 0.36, 0.08), 0.45, 0.0, 0.2),   # the manipulated object, the one accent
+    "scene_dark": ((0.035, 0.037, 0.042), 0.6, 0.0, 0.0),   # plates and dark parts
+    "scene_table": ((0.012, 0.012, 0.014), 0.8, 0.0, 0.0),  # table top, barely visible
+}
+
+
+def scene_material(bpy, name: str):
+    rgb, rough, metal, coat = SCENE_MATERIALS[name]
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (*rgb, 1.0)
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = metal
+    bsdf.inputs["Coat Weight"].default_value = coat
+    return mat
+
+
+def camera_pose(c):
+    """MuJoCo free camera (lookat, distance, azimuth, elevation) -> Blender location and rotation."""
+    from mathutils import Vector
+
+    lookat, dist, az, el = Vector(c[:3]), float(c[3]), math.radians(c[4]), math.radians(c[5])
+    forward = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
+    loc = lookat - dist * forward
+    return loc, forward.to_track_quat("-Z", "Y")
+
+
+def render(src: Path, out: Path, width: int, height: int, samples: int, frames: str | None) -> None:
+    import bpy
+    import numpy as np
+    from mathutils import Quaternion, Vector
+
+    sys.path.insert(0, str(HERE))
+    from lineage_cover import MATERIALS, styled_material
+
+    meta = json.loads((src / "meta.json").read_text())
+    anim = np.load(src / "anim.npz")
+    pos, quat, cams = anim["pos"], anim["quat"], anim["cam"]
+    n = len(pos)
+    lo, hi = (int(x) for x in frames.split(":")) if frames else (0, n)
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    bpy.ops.wm.obj_import(filepath=str(src / "parts.obj"), forward_axis="Y", up_axis="Z")
+    by_name = {o.name.split(".")[0]: o for o in bpy.data.objects if o.type == "MESH"}
+    objs = [by_name[p] for p in meta["parts"]]
+    cache = {}
+    for o in objs:
+        o.rotation_mode = "QUATERNION"
+        for slot in o.material_slots:
+            key = slot.material.name.split(".")[0] if slot.material else "cad_ASA"
+            if key not in cache:
+                cache[key] = (scene_material(bpy, key) if key in SCENE_MATERIALS
+                              else styled_material(bpy, key if key in MATERIALS else "cad_ASA", 1.0))
+            slot.material = cache[key]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
+
+    cam_data = bpy.data.cameras.new("cam")
+    cam_data.sensor_fit = "VERTICAL"
+    cam_data.angle_y = math.radians(float(cams[0][6]))
+    cam_data.clip_start = 0.005
+    cam = bpy.data.objects.new("cam", cam_data)
+    scene.collection.objects.link(cam)
+    scene.camera = cam
+
+    # The cover's four area lights, placed in the camera's frame so the lighting follows the view.
+    # Cover layout (camera at -y looking +y, size s): x right, y into the screen, z up.
+    s = float(cams[0][3]) * 0.9
+    def area(name, xyz, energy, size, colour=(1, 1, 1)):
+        light = bpy.data.lights.new(name, "AREA")
+        light.energy, light.size, light.color = energy, size, colour
+        obj = bpy.data.objects.new(name, light)
+        x, y, z = xyz
+        obj.location = Vector((x * s, z * s, -(y * s + float(cams[0][3]))))
+        target = Vector((0, 0, -float(cams[0][3])))
+        obj.rotation_euler = (target - obj.location).to_track_quat("-Z", "Y").to_euler()
+        obj.parent = cam
+        scene.collection.objects.link(obj)
+    area("key", (-0.5, -0.9, 1.0), 60 * s * s, 0.6 * s)
+    area("fill", (0.7, -0.8, 0.3), 15 * s * s, 0.8 * s, (0.9, 0.95, 1.0))
+    area("rim_l", (-0.6, 0.8, 0.6), 45 * s * s, 0.4 * s, (0.85, 0.9, 1.0))
+    area("rim_r", (0.6, 0.8, 0.6), 45 * s * s, 0.4 * s, (1.0, 0.95, 0.9))
+
+    world = bpy.data.worlds.new("world")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.02, 0.02, 0.025, 1)
+    scene.world = world
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = samples
+    scene.cycles.use_denoising = True
+    scene.cycles.denoiser = "OPENIMAGEDENOISE"
+    scene.render.use_persistent_data = True       # keep the scene on the GPU between frames
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for backend in ("OPTIX", "CUDA", "METAL"):     # NVIDIA (Brev) or Apple; else CPU, just slower
+        try:
+            prefs.compute_device_type = backend
+            prefs.get_devices()
+        except TypeError:
+            continue
+        gpus = [dev for dev in prefs.devices if dev.type == backend]
+        if gpus:
+            for dev in prefs.devices:
+                dev.use = dev.type == backend
+            scene.cycles.device = "GPU"
+            print("Cycles on", backend, [dev.name for dev in gpus])
+            break
+    scene.render.film_transparent = True
+    scene.render.resolution_x, scene.render.resolution_y = width, height
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+
+    tmp = out.with_suffix(".frames")
+    tmp.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    for k in range(lo, hi):
+        for o, p, q in zip(objs, pos[k], quat[k]):
+            o.location = Vector(p.tolist())
+            o.rotation_quaternion = Quaternion(q.tolist())
+        cam.location, rot = camera_pose(cams[k])
+        cam.rotation_mode = "QUATERNION"
+        cam.rotation_quaternion = rot
+        scene.render.filepath = str((tmp / f"f{k:05d}.png").resolve())
+        bpy.ops.render.render(write_still=True)
+        print(f"frame {k + 1}/{n} {time.time() - t0:.1f} s", flush=True)
+    if (lo, hi) == (0, n):
+        encode(tmp, out, meta["fps"])
+
+
+def encode(frames: Path, out: Path, fps: float) -> None:
+    """PNG frames (transparent) -> mp4 on black."""
+    ffmpeg = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", f"{fps:g}", "-pattern_type", "glob",
+                    "-i", str(frames / "f*.png"), "-filter_complex",
+                    "color=black:s=16x16[bg];[bg][0:v]scale2ref[bg][fg];[bg][fg]overlay=shortest=1,format=yuv420p",
+                    "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", str(out)],
+                   check=True)
+    print(out)
+
+
+def main() -> None:
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    tt = sub.add_parser("turntable", help="scripted loop of a CAD hand -> export dir (mujoco)")
+    tt.add_argument("src", type=Path)
+    tt.add_argument("out", type=Path)
+    tt.add_argument("--seconds", type=float, default=12.0)
+    tt.add_argument("--fps", type=int, default=30)
+    tt.add_argument("--still", action="store_true")
+    tt.add_argument("--zoom", type=float, default=1.3)
+    tt.add_argument("--elevation", type=float, default=-12.0)
+    rd = sub.add_parser("render", help="export dir -> mp4 (inside Blender)")
+    rd.add_argument("src", type=Path)
+    rd.add_argument("out", type=Path)
+    rd.add_argument("--width", type=int, default=1920)
+    rd.add_argument("--height", type=int, default=1080)
+    rd.add_argument("--samples", type=int, default=24)
+    rd.add_argument("--frames", help="a:b, render only these frames (no mp4)")
+    ec = sub.add_parser("encode", help="frames dir -> mp4 on black")
+    ec.add_argument("frames", type=Path)
+    ec.add_argument("out", type=Path)
+    ec.add_argument("--fps", type=float, default=30)
+    a = ap.parse_args(argv)
+    if a.cmd == "turntable":
+        turntable(a.src, a.out, a.seconds, a.fps, a.still, a.zoom, a.elevation)
+    elif a.cmd == "render":
+        render(a.src, a.out, a.width, a.height, a.samples, a.frames)
+    else:
+        encode(a.frames, a.out, a.fps)
+
+
+if __name__ == "__main__":
+    main()

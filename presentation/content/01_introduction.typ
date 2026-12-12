@@ -30,10 +30,14 @@
 )
 
 #slide[
-  = So what is our task?
+  = The task
 
   #only(1)[
-    #align(center, orca-video(height: 9cm, aspect-ratio: 16 / 9))
+    // Full height of the space under the title; presio needs a fixed 16:9 box.
+    #block(height: 1fr, width: 100%, layout(size => align(
+      center + horizon,
+      orca-video(width: size.height * 16 / 9, height: size.height),
+    )))
   ]
   #only(2)[
     #grid(
