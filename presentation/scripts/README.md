@@ -181,12 +181,12 @@ python -I $P/scripts/speedup_bars.py $D                      # add --save-raw ra
 **`figures/behavior_cloning/pinch_ppo_vs_astra.mp4`**: the two H5 Pinch clips of `figures/videos/` side by side in
 one file, so both start at the same moment (presio has no setting for that). The PPO clip is left, the clip of the
 controller written by GPT-6.3 Astra right; the shorter one holds its last frame; the black gap between them (68 px
-of 1988) equals the slide's column gutter. The poster is 0.4 s before the end, where the outcome is visible.
+of 1988) equals the slide's column gutter; the empty top 60 px of both clips are cropped, so the text can be larger. The poster is 0.4 s before the end, where the outcome is visible.
 
 ```sh
 V=taskx-presentation/presentation/figures/videos; B=taskx-presentation/presentation/figures/behavior_cloning
 ffmpeg -i $V/h5_pinch_rollout.mp4 -i $V/h5_pinch_teacher.mp4 -filter_complex \
-  "[0:v]scale=960:540,pad=1028:540:0:0:black[a];[1:v]scale=960:540,tpad=stop_mode=clone:stop_duration=1.52[b];[a][b]hstack=inputs=2,fps=25[v]" \
+  "[0:v]scale=960:540,crop=960:480:0:60,pad=1028:480:0:0:black[a];[1:v]scale=960:540,crop=960:480:0:60,tpad=stop_mode=clone:stop_duration=1.52[b];[a][b]hstack=inputs=2,fps=25[v]" \
   -map "[v]" -an -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -movflags +faststart $B/pinch_ppo_vs_astra.mp4
 ffmpeg -ss 19.6 -i $B/pinch_ppo_vs_astra.mp4 -frames:v 1 $B/pinch_ppo_vs_astra_poster.png
 ```

@@ -48,20 +48,21 @@
     #text(size: 2em, weight: "bold", font: heading-font, fill: blue)[Median] \
     #text(size: 1em)[of three scores]
   ])
-  // Captions: a name and one or two grey lines under each of the three parts.
+  // Captions: a name and up to three grey lines under each of the three parts; times stand out in white.
+  let time(body) = text(fill: white, weight: "bold", body)
   for (cx, title, details) in (
     (
       0.15,
       [Astra’s controller],
-      ([demonstrates the task], [no reward needs to be designed], [can finish in 5 minutes]),
+      ([demonstrates the task], [no reward design needed], [can finish in #time[5 minutes]]),
     ),
-    (0.50, [Three neural policies], ([imitate the controller], [trained in 2 to 14 minutes on CPU])),
+    (0.50, [Three neural policies], ([imitate the controller], [trained in #time[2–14 minutes] on CPU])),
     (0.85, [To make the task harder], ([fingers are perturbed \ or disabled mid-run],)),
   ) {
-    place(top + center, dx: cx*w - 0.5*w, dy: y + gap*1.72, block(width: 0.31*w, align(center, stack(
-      spacing: 0.6em,
-      text(weight: "semibold", title),
-      ..details.map(d => text(size: 0.85em, fill: muted, d)),
+    place(top + center, dx: cx*w - 0.5*w, dy: y + gap*1.72, block(width: 0.37*w, align(center, stack(
+      spacing: 0.65em,
+      text(size: 1.05em, weight: "semibold", title),
+      ..details.map(d => text(size: 0.95em, fill: luma(190), d)),
     ))))
   }
 }))

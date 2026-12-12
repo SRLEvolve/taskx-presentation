@@ -21,11 +21,17 @@
 // PPO against a controller written by the LLM, on the same hand and task. Both clips are one file
 // (figures/behavior_cloning/pinch_ppo_vs_astra.mp4: the POMDAR slide's h5_pinch_rollout.mp4 left,
 // h5_pinch_teacher.mp4 right, the shorter one held on its last frame), so they start together; the gap between
-// them in the file equals the column gutter below. Poster: 0.4 s before the end, so a plain PDF viewer shows
-// the outcome.
+// them in the file equals the column gutter below, and the empty top of both clips is cropped. Poster: 0.4 s
+// before the end, so a plain PDF viewer shows the outcome.
 #let gutter = 1.5em
-#let head(name, sub) = [*#name* #h(0.4em) #text(size: 0.7em, fill: muted, sub)]
-#let outcome(colour, body) = text(size: 0.8em, fill: colour, weight: "semibold", body)
+// Column heading: the method on the left, its time (the number to remember) large on the right.
+#let head(name, time, what) = grid(
+  columns: (auto, 1fr),
+  align: (left + bottom, right + bottom),
+  text(size: 1.15em, weight: "bold", name),
+  [#text(size: 1.3em, weight: "bold", time) #h(0.3em) #text(size: 0.8em, fill: muted, what)],
+)
+#let outcome(colour, body) = text(fill: colour, weight: "semibold", body)
 
 #slide[
   = Adapting the evolve pipeline for future use
@@ -33,7 +39,7 @@
   #speaker-notes("Same hand (stock ORCA), same task (H5 Pinch: pull the rod through between thumb and index). Left: PPO, best of 8 learners after 2.4 million steps each, peak progress 0.33; training such a job takes about 45 minutes on one GPU (median train phase of the pinch jobs, 41 to 52 minutes, figures/speedup/data.json). Right: a scripted controller that GPT-6.3 Astra wrote in under 5 minutes; the rod travels the full 0.2 m in about 17 s. So instead of training a policy for every hand we can ask the model to write one.")
 
   // This line also stands in for a limitations slide (04b_limitations.typ holds no slide).
-  #text(size: 0.9em)[
+  #text(size: 1em)[
     The bottlenecks are the training method and the variety of tasks. \
     One can be removed #text(fill: muted)[→] an LLM can also write the controller.
   ]
@@ -42,21 +48,21 @@
     columns: (1fr, 1fr),
     column-gutter: gutter,
     row-gutter: 0.5em,
-    head([PPO], [2.4 M training steps, about 45 minutes on a GPU]),
-    head([Astra], [wrote this controller in 5 minutes]),
+    head([PPO], [45 min], [of training on a GPU]),
+    head([Astra], [5 min], [to write the controller]),
     grid.cell(colspan: 2, media(
       path("../figures/behavior_cloning/pinch_ppo_vs_astra.mp4"),
       placeholder: image("../figures/behavior_cloning/pinch_ppo_vs_astra_poster.png"),
       controls: false,
       loop: false,
       width: 100%,
-      aspect-ratio: 1988 / 540,
+      aspect-ratio: 1988 / 480,
     )),
     outcome(red)[stalls], outcome(green)[finishes],
   )
 
   #v(1fr)
-  #align(center, text(size: 0.65em, fill: muted)[Same hand (ORCA), same task (H5 Pinch)])
+  #align(center, text(size: 0.8em, fill: muted)[Same hand (ORCA), same task (H5 Pinch)])
 ]
 
 // How a controller becomes a score: figures/behavior_cloning/pipeline.typ (drawn by GPT-6.3 Astra).
@@ -74,7 +80,7 @@
 #let line-steps = (
   (16, 1.017, [start]),
   (15, 1.039, [removed: \ ring curl motor]),
-  (14, 1.053, [removed: \ little-finger curl motor]),
+  (14, 1.053, [removed: \ little curl motor]),
   (13, 1.055, [removed: \ ring side motor]),
   (12, 1.065, [removed: \ middle knuckle motor]),
 )
@@ -110,7 +116,7 @@
       length: size.width,
       stroke: (paint: luma(90), dash: "dashed", thickness: 0.7pt),
     ))
-    place(top + left, dy: y(1.0) + 0.15cm, text(size: 0.5em, fill: muted)[ORCA = 1.0])
+    place(top + left, dy: y(1.0) + 0.15cm, text(size: 0.65em, fill: muted)[ORCA = 1.0])
     for i in range(n - 1) {
       place(top + left, line(
         start: (x(i), y(line-steps.at(i).at(1))),
@@ -120,8 +126,8 @@
     }
     for (i, (m, f, what)) in line-steps.enumerate() {
       place(top + left, dx: x(i) - 0.14cm, dy: y(f) - 0.14cm, circle(radius: 0.14cm, fill: blue))
-      place(top + left, dx: x(i) - 1.5cm, dy: y(f) - 0.85cm, box(width: 3cm, align(center, text(
-        size: 0.65em,
+      place(top + left, dx: x(i) - 1.5cm, dy: y(f) - 0.95cm, box(width: 3cm, align(center, text(
+        size: 0.85em,
         fill: blue,
         weight: "semibold",
         str(calc.round(f, digits: 2)),
@@ -131,20 +137,20 @@
       place(top + left, dx: x(i) - 1.31cm, dy: top-m, motors(m))
       place(top + left, dx: x(i) - 2.5cm, dy: top-m + 3.0cm, box(width: 5cm, align(center, stack(
         spacing: 0.55em,
-        text(size: 1.1em, weight: "bold")[#m #text(size: 0.55em, weight: "regular")[motors]],
-        text(size: 0.55em, fill: muted, what),
+        text(size: 1.2em, weight: "bold")[#m #text(size: 0.6em, weight: "regular")[motors]],
+        text(size: 0.75em, fill: luma(190), what),
       ))))
       if i > 0 {
         place(top + left, dx: x(i) - col / 2 - 0.3cm, dy: top-m + 1.0cm, text(fill: muted)[→])
       }
     }
-    place(top + left, dy: -0.1cm, text(size: 0.5em, fill: muted)[fitness])
+    place(top + left, dy: -0.25cm, text(size: 0.65em, fill: muted)[fitness])
   }))
 
   #align(center)[
     #text(fill: green, weight: "semibold")[Extra rule: When scores tie, keep the simpler hand.] \
     #v(-0.3em)
-    #text(size: 0.7em, fill: muted)[Four-finger hands scored about 10% lower on grasping tasks → dropped.]
+    #text(size: 0.85em, fill: luma(190))[Four-finger hands scored about 10% lower on grasping tasks → dropped.]
   ]
   #v(0.2em)
 ]
