@@ -90,6 +90,9 @@
     ),
     placeholder: image("../figures/task_intro/poster.png", width: 100%, height: 100%, fit: "contain"),
     controls: false,
+    autoplay: true, // starts with the slide
+    duration: 60, // ORCA turns once (12 s), moves left, arrow and "?" by ~14 s; then both keep turning
+    loop: false,
     poster-at: 14.5, // the end layout: ORCA on the left, arrow, blurred hand
     width: size.width,
     height: size.height,
