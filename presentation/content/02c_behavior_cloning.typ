@@ -1,4 +1,4 @@
-// LLM as teacher: behaviour cloning. Included from slides.typ.
+// LLM as teacher: behaviour cloning. Included from slides.typ, after the demo, as section 04 "What's next".
 // OWNER: Patrik. Can move to the backup slides if the talk runs long (decided in the call: keep it for now).
 // Three slides: (1) the pinch task with PPO and with a controller Astra wrote; its first line also states the
 // limitation, so 04b_limitations.typ holds no slide; (2) how such a controller becomes a score for the hand
@@ -10,6 +10,9 @@
 // figures/speedup/data.json (PPO training time). Figure sources: scripts/README.md, "Behaviour-cloning slides".
 #import "../template/template.typ": *
 #import "../figures/behavior_cloning/pipeline.typ": pipeline
+
+// Opens its own section after the results and the demo: what we tried beyond PPO.
+#section-slide[04][What's next]
 
 #let blue = rgb("#3d9bff")
 #let green = rgb("#2fd14a")
@@ -25,7 +28,7 @@
 #let outcome(colour, body) = text(size: 0.8em, fill: colour, weight: "semibold", body)
 
 #slide[
-  = Adapting the evolve pipeline
+  = Adapting the evolve pipeline for future use
 
   #speaker-notes("Same hand (stock ORCA), same task (H5 Pinch: pull the rod through between thumb and index). Left: PPO, best of 8 learners after 2.4 million steps each, peak progress 0.33; training such a job takes about 45 minutes on one GPU (median train phase of the pinch jobs, 41 to 52 minutes, figures/speedup/data.json). Right: a scripted controller that GPT-6.3 Astra wrote in under 5 minutes; the rod travels the full 0.2 m in about 17 s. So instead of training a policy for every hand we can ask the model to write one.")
 
