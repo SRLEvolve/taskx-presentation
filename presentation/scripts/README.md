@@ -219,3 +219,25 @@ blender -b -P $P/scripts/blender_hand_video.py -- render $D/obj/tt_<s> $PWD/$D/<
 
 The animation takes about 4.3 s and then holds the final frame with the videos looping; `?t=2` shows the grid
 (`?t` and `?static` show the stills, not the videos).
+
+## Behaviour-cloning slides (`content/02c_behavior_cloning.typ`, Patrik)
+
+**`figures/behavior_cloning/pinch_ppo_vs_astra.mp4`**: the two H5 Pinch clips of `figures/videos/` side by side in
+one file, so both start at the same moment (presio has no setting for that). The PPO clip is left, the clip of the
+controller written by GPT-6.3 Astra right; the shorter one holds its last frame; the black gap between them (68 px
+of 1988) equals the slide's column gutter; the empty top 60 px of both clips are cropped, so the text can be larger. The poster is 0.4 s before the end, where the outcome is visible.
+
+```sh
+V=taskx-presentation/presentation/figures/videos; B=taskx-presentation/presentation/figures/behavior_cloning
+ffmpeg -i $V/h5_pinch_rollout.mp4 -i $V/h5_pinch_teacher.mp4 -filter_complex \
+  "[0:v]scale=960:540,crop=960:480:0:60,pad=1028:480:0:0:black[a];[1:v]scale=960:540,crop=960:480:0:60,tpad=stop_mode=clone:stop_duration=1.52[b];[a][b]hstack=inputs=2,fps=25[v]" \
+  -map "[v]" -an -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -movflags +faststart $B/pinch_ppo_vs_astra.mp4
+ffmpeg -ss 19.6 -i $B/pinch_ppo_vs_astra.mp4 -frames:v 1 $B/pinch_ppo_vs_astra_poster.png
+```
+
+`figures/behavior_cloning/pipeline.typ` (the pipeline drawing) and the motor chart on the third slide are drawn in
+Typst, with no script. `sphere.png` is the frame at 2.55 s of `figures/videos/g2_sphere_teacher.mp4`.
+
+**`bc_lineage_render.py`** renders the assets of `figures/bc_lineage/`, an animation of the 16-to-12-motor path.
+**That animation is not in the deck** (Patrik would not include it; see `figures/bc_lineage/README.md` for why and
+for the commands).

@@ -55,11 +55,11 @@
 // One file per slide group and owner, so people can edit in parallel (owners in each file's header).
 #include "content/02_evolve.typ" // Ben
 #include "content/02b_engineering.typ" // Klaus, Ben
-#include "content/02c_behavior_cloning.typ" // Patrik
 #include "content/03_results.typ" // Ben
 #include "content/03b_model_comparison.typ" // Oliver
 #include "content/03c_best_lineage.typ" // Ben
 #include "content/03d_demo.typ" // Nelson, Andreas
+#include "content/02c_behavior_cloning.typ" // Patrik: section 04 "What's next" (behaviour cloning)
 #include "content/04_conclusion.typ" // Ben, Klaus; limitations (04b) Patrik
 
 #slide[
