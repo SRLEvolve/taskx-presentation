@@ -76,7 +76,6 @@
 #slide[
   = A better hand?
 
-  //TODO: animate the hand in the blur as well (can be the same animation just copied)
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/task_intro/index.html"),
     name: "task_intro.html", // the HTML figures are all index.html; presio needs distinct attachment names
@@ -85,7 +84,8 @@
       path("../figures/task_intro/Inter-SemiBold.ttf"),
       path("../figures/videos/orca_turntable.mp4"),
       path("../figures/videos/orca_turntable_poster.png"),
-      path("../figures/design/b1f7_render.png"), // the blurred hand behind the "?"
+      path("../figures/videos/b1f7_turntable.mp4"), // the blurred hand behind the "?", same turntable animation as ORCA
+      path("../figures/videos/b1f7_turntable_poster.png"),
     ),
     placeholder: image("../figures/task_intro/poster.png", width: 100%, height: 100%, fit: "contain"),
     controls: false,
@@ -102,7 +102,8 @@
 #let signal-area(gpu-h) = gpu-h * 420
 
 // used: none colours every task by family; an array colours only those tasks and greys the rest.
-#let task-signal(used: none) = {
+// circled: tasks to ring (the two shown in the videos).
+#let task-signal(used: none, circled: ()) = {
   import "@preview/lilaq:0.5.0" as lq
   let data = json("../figures/task_signal/data.json").tasks
   // The paper's family colours, lightened for the black slides.
@@ -117,7 +118,7 @@
   let below = ("H4",)
   let hidden = ("V1", "V2", "V3", "H3")
   let fitness = ("G2", "G4", "C4", "H5") // the tasks the evolution scores on
-  let grey = luma(85)
+  let grey = white.transparentize(82%) // faded, see-through, so the coloured tasks stand out
   let shown(t) = used == none or t.task in used
   show: lq.theme.moon
   set text(size: 0.55em)
@@ -179,6 +180,13 @@
         }
       }),
     lq.place(0.0, 0.0, align: bottom + left, pad(bottom: 1.3em, text(fill: muted)[V1–V3, H3])),
+    // A ring centred on the dot; dot and label stay where they are.
+    ..data
+      .filter(t => t.task in circled)
+      .map(t => {
+        let r = calc.sqrt(signal-area(t.gpu_h)) / 2 * 1pt + 0.18em
+        lq.place(t.score, t.icc, align: center + horizon, circle(radius: r, fill: none, stroke: 1.2pt + white))
+      }),
   )
 }
 
@@ -188,9 +196,8 @@
 
   #text(size: 0.6em, fill: muted)[A benchmark of dexterity for anthropomorphic hands, Liconti et al. @liconti2026pomdar]
 
-  #placeholder(
-    height: 1fr,
-  )[one of the POMDAR images]
+  // The paper's overview figure, recoloured for black slides by scripts/benchmark_overview_dark.py.
+  #align(center + horizon, block(height: 1fr, image("../figures/pomdar/benchmark_overview_dark.svg", height: 100%)))
 ]
 
 // POMDAR part 2 of 3.
@@ -207,7 +214,10 @@
     // Reveal 2: only the tasks the evolution campaigns used (fitness or filter; evolve results/design_tree/tree.json).
     block(height: 1fr, width: 100%, {
       only(1, task-signal())
-      only(2, task-signal(used: ("G2", "G4", "C4", "H5", "C1", "V2", "H1")))
+      let used = ("G2", "G4", "C4", "H5", "C1", "V2", "H1")
+      only(2, task-signal(used: used))
+      // Reveal 3: the two tasks of the videos on the next slide.
+      only(3, task-signal(used: used, circled: ("H5", "G2")))
     }),
     align(bottom, pad(bottom: 2.2em, text(size: 0.5em, fill: muted, stack(
       spacing: 0.8em,
@@ -236,11 +246,14 @@
 #slide[
   = POMDAR
 
+  #v(1fr)
+  // TODO: add a little color coding for the task families (V/H/C/G) in the labels, like in the previous slide.
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
     row-gutter: 0.6em,
-    [*H5 Pinch*], [*G2 Sphere*],
-    rollout("h5_pinch_rollout"), rollout("g2_sphere_rollout"),
+    [*H5 Pinch*], [#uncover("2-")[*G2 Sphere*]],
+    rollout("h5_pinch_rollout"), only("2-")[#rollout("g2_sphere_rollout")],
   )
+  #v(1fr)
 ]

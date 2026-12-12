@@ -21,6 +21,19 @@ Options: `--still` keeps the hand still (camera only), `--seconds 12` sets the l
 
 Poster frame for the slide preview: `ffmpeg -i <video>.mp4 -frames:v 1 <video>_poster.png`.
 
+The blurred hand on the "A better hand?" slide (`figures/videos/b1f7_turntable.mp4`) is the same animation on b1f7, from its CAD
+model (`figures/lineage/cad/b1f7/model_cad.xml`, made by `lineage_cover.py` step 1). That model has a light skybox, coloured
+fingertip sites and near-black graphite parts, so render a copy without the skybox and sites and with the graphite at ORCA's grey:
+
+```sh
+M=taskx-presentation/presentation/figures/lineage/cad/b1f7/model_cad.xml
+sed -e '/cad_sky/d' -e '/<site /s/rgba="[^"]*"/rgba="0 0 0 0"/' \
+    -e '/<material name="cad_Graphite_PETG"/s/rgba="[^"]*"/rgba="0.40 0.41 0.43 1"/' \
+    -e '/<material name="cad_TPU"/s/rgba="[^"]*"/rgba="0.40 0.41 0.43 1"/' $M > /tmp/b1f7_slide.xml
+python -I taskx-presentation/presentation/scripts/hand_turntable.py \
+  taskx-presentation/presentation/figures/videos/b1f7_turntable.mp4 /tmp/b1f7_slide.xml
+```
+
 ## `lineage_cover.py`: cover image, one lineage of evolved hands in Blender
 
 The cover shows four hands from one lineage of the fastiter campaign (`20261116-2028-fastiter_v1_train_fitnes`):
