@@ -46,7 +46,7 @@ set it per hand): rough, overshooting white Freestyle strokes with no surface, t
 see-through clay wash, then solid clay with ink outlines, then the CAD materials with no lines. Each hand is
 rendered on its own and the tiles are stitched into one PNG.
 
-Options: export `--curl 0.15 --azimuth -58 --elevation -8`; render `--gap 0.06` (metres between the widest hands, room for the arrows), `--height`
+Options: export `--curl 0.15 --azimuth -58 --elevation -8`; render `--gap 0.08` (metres between the widest hands, room for the arrows), `--height`
 (default fits the tallest hand), `--line-scale 2` (sketch line width; raise it if the image is shown smaller).
 Every hand sits in a slot of the same width, so the four equal caption columns on the slide line up with them.
 `cad/` and `obj/` are ignored by git (~400 MB). The render takes about 3.5 min on an
@@ -87,4 +87,31 @@ python -I taskx-presentation/presentation/scripts/design_tree_radial.py evolve/r
 # poster frame for the PDF (the finished tree, no animation)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=2200,1000 \
   --virtual-time-budget=8000 --screenshot=$PWD/$D/poster.png "file://$PWD/$D/index.html?static"
+```
+
+## `blender_hand_video.py`: the hand videos in the cover's style
+
+The ORCA turntable and the rollout videos on the slides are rendered in Blender (Cycles) with the cover's
+materials and lights (`lineage_cover.py`: pale ASA covers and palm, graphite PETG joints, aluminium flange, the
+manipulated object in the blue PETG, area key/fill and two rims). Two steps:
+
+1. **Export** (MuJoCo, no rendering): a folder with `parts.obj` (each visible part once, `usemtl` = material),
+   `anim.npz` (each part's pose and the camera, per frame) and `meta.json`.
+   - ORCA turntable, from the ORCA CAD build `cdf3` (built as in `lineage_cover.py` above). Same scripted loop as
+     `hand_turntable.py`; the hand turns and the camera and lights stay put, so it loops seamlessly:
+     `evolve/.venv/bin/python -I $S/blender_hand_video.py turntable $L/cad/cdf3 <dir> [--still]`
+   - Rollouts, on Brev's CPU worker (the environment lives there): `policy_rollout.py ... --seed N --export <dir>`.
+     ORCA meshes get the cover's materials by name (palm and finger shells pale, the rest graphite), moving task
+     bodies the blue PETG, fixtures pale, plates dark, the table near black.
+2. **Render** (Blender 5.3): `blender -b -P blender_hand_video.py -- render <dir> <out.mp4> [--device cpu]`, frames
+   on a transparent background, then ffmpeg puts them on black (`FFMPEG=<path>` if ffmpeg is not on PATH).
+   On Brev, Blender is in `~/lschen_pomdar/tools/blender-5.3.1-linux-x64/`; run it through gpuq on the CPU worker
+   with `--device cpu` and `CUDA_VISIBLE_DEVICES=` (otherwise Cycles grabs the GPUs outside gpuq). 48 cores take
+   about 2.3 s per 1080p frame; an M1 takes about 13 s.
+
+```sh
+L=~/lschen_pomdar; B=$L/presentation_renders/blender
+$L/gpuq/bin/gpuq submit --gpu 0 --cpus 48 --name pres_h5_pinch --log $B/h5_pinch.log -- \
+  env CUDA_VISIBLE_DEVICES= FFMPEG=<imageio-ffmpeg binary> $L/tools/blender-5.3.1-linux-x64/blender -b -t 48 \
+  -P $B/scripts/blender_hand_video.py -- render $B/h5_pinch $B/h5_pinch.mp4 --device cpu
 ```

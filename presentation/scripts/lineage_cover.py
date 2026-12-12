@@ -327,7 +327,7 @@ def main() -> None:
     rd.add_argument("--width", type=int, default=3840)
     rd.add_argument("--height", type=int, help="default: fit the tallest hand")
     rd.add_argument("--samples", type=int, default=128)
-    rd.add_argument("--gap", type=float, default=0.06, help="metres between the widest hands")
+    rd.add_argument("--gap", type=float, default=0.08, help="metres between the widest hands")
     rd.add_argument("--line-scale", type=float, default=2.0,
                     help="sketch line width; raise it when the image is shown small")
     rd.add_argument("--finish", type=float, nargs="+",

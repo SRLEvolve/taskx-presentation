@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Evolution loop</title>
+<!-- One generation of the trainlab evolution loop on Brev, looping over three scripted generations.
+     ?static shows one fixed frame (poster), ?t=<seconds> a chosen moment. -->
+<style>
+  @font-face { font-family: Inter; src: url("Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: Inter; src: url("Inter-SemiBold.ttf"); font-weight: 600; }
+  :root { --surface:#000; --ink:#fff; --ink2:#969696; --edge:#4a4a4a;
+          --kept:#2fd14a; --rejected:#8a8a8a; --failed:#ff5555; --running:#3d9bff; }
+  html,body { margin:0; height:100%; background:var(--surface); color:var(--ink); overflow:hidden;
+              font:14px/1.35 Inter, system-ui, sans-serif; }
+  svg { position:absolute; inset:0; width:100%; height:100%; }
+  .track { fill:none; stroke:var(--edge); stroke-width:2px; }
+  .track.on { stroke:var(--ink); }
+  .chev { fill:var(--edge); }
+  .node { fill:var(--surface); stroke:var(--edge); stroke-width:2px; }
+  .node.on { stroke:var(--ink); stroke-width:3px; }
+  .num { fill:var(--ink2); font-size:22px; font-weight:600; text-anchor:middle; dominant-baseline:central; }
+  .num.on { fill:var(--ink); }
+  .name { fill:var(--ink2); font-size:26px; font-weight:600; }
+  .name.on { fill:var(--ink); }
+  .det { fill:var(--ink2); font-size:17px; }
+  .det.on { fill:#cfcfcf; }
+  .base { fill:#111; stroke:var(--ink); stroke-width:2.5px; }
+  .clbl { fill:var(--ink); font-size:20px; font-weight:600; text-anchor:middle; }
+  .csub { fill:var(--ink2); font-size:16px; text-anchor:middle; }
+  .legend { position:absolute; right:2%; bottom:4%; display:grid; gap:0.5vw; color:var(--ink2); font-size:1.05vw; }
+  .legend .row { display:flex; align-items:center; gap:9px; }
+  .legend i { width:12px; height:12px; border-radius:50%; display:inline-block; }
+</style></head>
+<body>
+<svg viewBox="0 0 1600 900" id="s"></svg>
+<div class="legend">
+  <div class="row"><i style="background:var(--running)"></i>child in flight</div>
+  <div class="row"><i style="background:var(--kept)"></i>accepted, new base</div>
+  <div class="row"><i style="background:var(--rejected)"></i>rejected</div>
+  <div class="row"><i style="background:var(--failed)"></i>failed a check</div>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("s");
+const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const COL = { run: css("--running"), kept: css("--kept"), rej: css("--rejected"), fail: css("--failed") };
+
+const CX = 800, CY = 455, R = 300, RC = R - 82;   // ring, and the inner lane the children ride on
+const STEPS = [
+  { name: "Evolver",   det: ["LLM agent reads rollouts and notes,", "proposes 4 children: spec patch + pose"] },
+  { name: "Build",     det: ["schema, buildability and", "T0 static checks"] },
+  { name: "Train",     det: ["8 PPO learners per task", "on the GPU twin (Brev, gpuq)"] },
+  { name: "Score",     det: ["CPU benchmark of every learner,", "rollouts and failure metrics"] },
+  { name: "Judge",     det: ["stats gate: beat parent by δ (Welch),", "judge agent writes notes"] },
+];
+const ANG = STEPS.map((_, i) => -90 + i * 72);
+const rad = a => a * Math.PI / 180;
+const pt = (a, r) => [CX + r * Math.cos(rad(a)), CY + r * Math.sin(rad(a))];
+
+// ring segments between stations, with a chevron in the middle of each
+const segs = ANG.map((a, i) => {
+  const a0 = a + 11, a1 = a + 72 - 11, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+  const p = el("path", { d: `M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}`, class: "track" });
+  const am = a + 36, [mx, my] = pt(am, R);
+  el("path", { d: "M-7 -8 L6 0 L-7 8 Z", class: "chev", transform: `translate(${mx} ${my}) rotate(${am + 90})` });
+  return p;
+});
+// stations
+const nodes = STEPS.map((s, i) => {
+  const a = ANG[i], [x, y] = pt(a, R);
+  const c = el("circle", { cx: x, cy: y, r: 30, class: "node" });
+  const n = el("text", { x, y, class: "num" }); n.textContent = i + 1;
+  const [lx, ly] = pt(a, R + 52), cos = Math.cos(rad(a));
+  const anchor = Math.abs(cos) < 0.3 ? "middle" : cos > 0 ? "start" : "end";
+  const top = Math.sin(rad(a)) < -0.5, dy = top ? -58 : Math.sin(rad(a)) > 0.5 ? 6 : -14;
+  const g = el("g", { transform: `translate(${lx} ${ly + dy})`, "text-anchor": anchor });
+  const nm = el("text", { x: 0, y: 0, class: "name" }, g); nm.textContent = s.name;
+  const dets = s.det.map((d, k) => { const t = el("text", { x: 0, y: 26 + k * 21, class: "det" }, g); t.textContent = d; return t; });
+  return { c, n, nm, dets };
+});
+// centre: the current base design
+const baseC = el("circle", { cx: CX, cy: CY, r: 46, class: "base" });
+const baseT = el("text", { x: CX, y: CY + 7, class: "clbl" }); baseT.textContent = "base";
+const genT = el("text", { x: CX, y: CY + 80, class: "csub" });
+// children
+const kids = [0, 1, 2, 3].map(() => ({
+  dot: el("circle", { r: 9, fill: COL.run }),
+  prog: el("path", { fill: "none", stroke: COL.run, "stroke-width": 3, "stroke-linecap": "round" }),
+}));
+
+// Three scripted generations: per child, k = accepted, r = rejected, f = failed T0.
+const GENS = [["r", "k", "f", "r"], ["r", "r", "r", "k"], ["f", "r", "r", "r"]];
+// Timeline of one generation (seconds): [at station i from, to] and travel in between.
+const T = { appear: 0.7, hold: 0.9, move: 0.8, train: 1.8, judge: 1.0, home: 1.0 };
+const stations = [T.appear + T.hold, T.hold, T.train, T.hold, T.judge];   // dwell per station
+const plan = []; let tt = 0;
+stations.forEach((d, i) => { plan.push({ kind: "at", i, t0: tt, t1: tt + d }); tt += d;
+  if (i < 4) { plan.push({ kind: "move", i, t0: tt, t1: tt + T.move }); tt += T.move; } });
+plan.push({ kind: "home", t0: tt, t1: tt + T.home }); tt += T.home;
+const GEN_T = tt, LOOP_T = GEN_T * GENS.length;
+
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const clamp = x => Math.max(0, Math.min(1, x));
+const arcPath = (x, y, r, f) => { if (f <= 0) return ""; if (f >= 1) f = 0.9999;
+  const a = -Math.PI / 2 + f * 2 * Math.PI;
+  return `M${x} ${y - r} A${r} ${r} 0 ${f > 0.5 ? 1 : 0} 1 ${x + r * Math.cos(a)} ${y + r * Math.sin(a)}`; };
+
+function frame(t) {
+  t = ((t % LOOP_T) + LOOP_T) % LOOP_T;
+  const g = Math.floor(t / GEN_T), tg = t - g * GEN_T, out = GENS[g];
+  const step = plan.find(p => tg >= p.t0 && tg < p.t1) || plan[plan.length - 1];
+  const u = clamp((tg - step.t0) / (step.t1 - step.t0));
+  // which station / segment is lit
+  nodes.forEach((n, i) => { const on = step.kind === "at" && step.i === i;
+    n.c.classList.toggle("on", on); n.n.classList.toggle("on", on); n.nm.classList.toggle("on", on);
+    n.dets.forEach(d => d.classList.toggle("on", on)); });
+  segs.forEach((s, i) => s.classList.toggle("on", step.kind === "move" && step.i === i));
+  // generation counter; the new base lands during "home"
+  const kept = out.indexOf("k"), landed = step.kind === "home" && u > 0.85 && kept >= 0;
+  genT.textContent = `generation ${g + 1}` + (landed ? "  ·  new base" : "");
+  baseC.setAttribute("stroke", landed ? COL.kept : css("--ink"));
+
+  const ang = step.kind === "move" ? ANG[step.i] + 72 * ease(u) : step.kind === "at" ? ANG[step.i] : ANG[4];
+  const tIdx = plan.indexOf(step);
+  const past = k => plan.findIndex(p => p.kind === "at" && p.i === k) < tIdx;   // station k already left
+  const atNow = k => step.kind === "at" && step.i === k;
+  kids.forEach((kd, i) => {
+    const res = out[i];
+    // position: a short row on the inner lane, tangent to the ring
+    const [bx, by] = pt(ang, RC), tx = -Math.sin(rad(ang)), ty = Math.cos(rad(ang)), off = (i - 1.5) * 38;
+    let x = bx + tx * off, y = by + ty * off, op = 1, col = COL.run, r = 9;
+    if (step.kind === "at" && step.i === 0) { const a = clamp((tg - step.t0 - i * 0.12) / T.appear); op = a; r = 9 * a; }
+    // build: a failing child turns red, then drops out at the next move
+    const failed = res === "f" && (past(1) || (atNow(1) && u > 0.45));
+    if (failed) { col = COL.fail; if (past(1)) op = step.kind === "move" && step.i === 1 ? 1 - u : 0; }
+    // judge verdict
+    const judged = atNow(4) && u > 0.35 || step.kind === "home";
+    if (judged && res !== "f") col = res === "k" ? COL.kept : COL.rej;
+    if (step.kind === "home") {
+      if (res === "k") { const e = ease(u); x += (CX - x) * e; y += (CY - y) * e; r = 9 + 37 * e; op = 1 - 0.85 * e; }
+      else if (res === "r") op = 1 - u;
+    }
+    kd.dot.setAttribute("cx", x); kd.dot.setAttribute("cy", y); kd.dot.setAttribute("r", Math.max(r, 0));
+    kd.dot.setAttribute("fill", col); kd.dot.setAttribute("opacity", op);
+    // training progress ring, filled during Train, kept until the verdict
+    const f = atNow(2) ? ease(u) : past(2) ? 1 : 0;
+    const showRing = f > 0 && !failed && step.kind !== "home";
+    kd.prog.setAttribute("d", showRing ? arcPath(x, y, 15, f) : "");
+    kd.prog.setAttribute("stroke", judged ? col : COL.run); kd.prog.setAttribute("opacity", op);
+  });
+}
+
+const q = new URLSearchParams(location.search);
+if (q.has("static")) frame(GEN_T + plan.find(p => p.kind === "at" && p.i === 2).t1 - 0.4)   // generation 2, training nearly done;
+else if (q.has("t")) frame(parseFloat(q.get("t")));
+else { const t0 = performance.now(); const loop = now => { frame((now - t0) / 1000); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop); }
+</script>
+</body></html>

@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -41,6 +42,46 @@ HERE = Path(__file__).resolve().parent
 # --- 1. Export (mujoco) ----------------------------------------------------------------------------
 
 
+def geom_mesh(m, g):
+    """Vertices (in the geom's frame) and triangles of geom `g`: its mesh, or a tessellated primitive."""
+    import mujoco
+    import numpy as np
+
+    t, size = m.geom_type[g], m.geom_size[g]
+    if t == mujoco.mjtGeom.mjGEOM_MESH:
+        mesh = m.geom_dataid[g]
+        v0, nv = m.mesh_vertadr[mesh], m.mesh_vertnum[mesh]
+        f0, nf = m.mesh_faceadr[mesh], m.mesh_facenum[mesh]
+        return m.mesh_vert[v0:v0 + nv], m.mesh_face[f0:f0 + nf]
+    if t == mujoco.mjtGeom.mjGEOM_BOX:
+        v = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float) * size
+        f = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1),
+             (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]
+        return v, np.array(f)
+    # sphere, ellipsoid, capsule, cylinder: a UV sphere stretched along z (two hemispheres for capsules)
+    nu, nv = 48, 24
+    verts, faces = [], []
+    for i in range(nv + 1):
+        th = math.pi * i / nv
+        for j in range(nu):
+            ph = 2 * math.pi * j / nu
+            x, y, z = math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)
+            if t == mujoco.mjtGeom.mjGEOM_SPHERE:
+                verts.append((size[0] * x, size[0] * y, size[0] * z))
+            elif t == mujoco.mjtGeom.mjGEOM_ELLIPSOID:
+                verts.append((size[0] * x, size[1] * y, size[2] * z))
+            elif t == mujoco.mjtGeom.mjGEOM_CAPSULE:
+                verts.append((size[0] * x, size[0] * y, size[0] * z + (size[1] if i <= nv // 2 else -size[1])))
+            else:  # cylinder: flat caps
+                r = size[0] if 0 < i < nv else 0.0
+                verts.append((r * math.cos(ph), r * math.sin(ph), size[1] if i <= nv // 2 else -size[1]))
+    for i in range(nv):
+        for j in range(nu):
+            a, b = i * nu + j, i * nu + (j + 1) % nu
+            faces += [(a, a + nu, b + nu), (a, b + nu, b)]
+    return np.array(verts, float), np.array(faces)
+
+
 def write_parts(out: Path, m, geoms: list[int], material_of) -> list[str]:
     """One OBJ object per geom, vertices in the geom's own frame."""
     names = []
@@ -48,15 +89,13 @@ def write_parts(out: Path, m, geoms: list[int], material_of) -> list[str]:
         f.write("mtllib parts.mtl\n")
         base = 1
         for g in geoms:
-            mesh = m.geom_dataid[g]
-            v0, nv = m.mesh_vertadr[mesh], m.mesh_vertnum[mesh]
-            f0, nf = m.mesh_faceadr[mesh], m.mesh_facenum[mesh]
+            verts, faces = geom_mesh(m, g)
             name = f"p{len(names):04d}"
             names.append(name)
             f.write(f"o {name}\nusemtl {material_of(g)}\n")
-            f.writelines(f"v {x:.6f} {y:.6f} {z:.6f}\n" for x, y, z in m.mesh_vert[v0:v0 + nv])
-            f.writelines(f"f {i + base} {j + base} {k + base}\n" for i, j, k in m.mesh_face[f0:f0 + nf])
-            base += nv
+            f.writelines(f"v {x:.6f} {y:.6f} {z:.6f}\n" for x, y, z in verts)
+            f.writelines(f"f {i + base} {j + base} {k + base}\n" for i, j, k in faces)
+            base += len(verts)
     mats = sorted({material_of(g) for g in geoms})
     (out / "parts.mtl").write_text("".join(f"newmtl {n}\nKd 0.8 0.8 0.8\n" for n in mats))
     return names
@@ -125,7 +164,7 @@ SCENE_MATERIALS = {
     "scene_fixture": ((0.50, 0.50, 0.49), 0.5, 0.0, 0.0),   # white printed fixtures
     "scene_object": ((0.70, 0.36, 0.08), 0.45, 0.0, 0.2),   # the manipulated object, the one accent
     "scene_dark": ((0.035, 0.037, 0.042), 0.6, 0.0, 0.0),   # plates and dark parts
-    "scene_table": ((0.012, 0.012, 0.014), 0.8, 0.0, 0.0),  # table top, barely visible
+    "scene_table": ((0.003, 0.003, 0.0035), 0.9, 0.0, 0.0),  # table top, barely visible
 }
 
 
@@ -151,7 +190,7 @@ def camera_pose(c):
     return loc, forward.to_track_quat("-Z", "Y")
 
 
-def render(src: Path, out: Path, width: int, height: int, samples: int, frames: str | None) -> None:
+def render(src: Path, out: Path, width: int, height: int, samples: int, frames: str | None, device: str) -> None:
     import bpy
     import numpy as np
     from mathutils import Quaternion, Vector
@@ -221,7 +260,7 @@ def render(src: Path, out: Path, width: int, height: int, samples: int, frames: 
     scene.cycles.denoiser = "OPENIMAGEDENOISE"
     scene.render.use_persistent_data = True       # keep the scene on the GPU between frames
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    for backend in ("OPTIX", "CUDA", "METAL"):     # NVIDIA (Brev) or Apple; else CPU, just slower
+    for backend in () if device == "cpu" else ("OPTIX", "CUDA", "METAL"):  # NVIDIA or Apple; else CPU
         try:
             prefs.compute_device_type = backend
             prefs.get_devices()
@@ -260,7 +299,7 @@ def render(src: Path, out: Path, width: int, height: int, samples: int, frames: 
 
 def encode(frames: Path, out: Path, fps: float) -> None:
     """PNG frames (transparent) -> mp4 on black."""
-    ffmpeg = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
+    ffmpeg = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", f"{fps:g}", "-pattern_type", "glob",
                     "-i", str(frames / "f*.png"), "-filter_complex",
                     "color=black:s=16x16[bg];[bg][0:v]scale2ref[bg][fg];[bg][fg]overlay=shortest=1,format=yuv420p",
@@ -288,6 +327,8 @@ def main() -> None:
     rd.add_argument("--height", type=int, default=1080)
     rd.add_argument("--samples", type=int, default=24)
     rd.add_argument("--frames", help="a:b, render only these frames (no mp4)")
+    rd.add_argument("--device", choices=("gpu", "cpu"), default="gpu",
+                    help="cpu: never touch a GPU (e.g. Brev's CPU worker; also set CUDA_VISIBLE_DEVICES=)")
     ec = sub.add_parser("encode", help="frames dir -> mp4 on black")
     ec.add_argument("frames", type=Path)
     ec.add_argument("out", type=Path)
@@ -296,7 +337,7 @@ def main() -> None:
     if a.cmd == "turntable":
         turntable(a.src, a.out, a.seconds, a.fps, a.still, a.zoom, a.elevation)
     elif a.cmd == "render":
-        render(a.src, a.out, a.width, a.height, a.samples, a.frames)
+        render(a.src, a.out, a.width, a.height, a.samples, a.frames, a.device)
     else:
         encode(a.frames, a.out, a.fps)
 

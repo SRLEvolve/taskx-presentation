@@ -8,3 +8,9 @@
 
   - …
 ]
+
+#slide[
+  = Demo
+
+  Show demo
+]

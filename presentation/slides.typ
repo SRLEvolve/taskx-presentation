@@ -6,35 +6,47 @@
 
 // Cover: "Evolve" over one lineage of evolved hands (fastiter campaign 20261116), CAD rendered in
 // Blender with scripts/lineage_cover.py. Equal columns line up with the hands in the render.
-#title-slide[
-  #text(font: heading-font, size: 2.4em, weight: "bold")[Evolve]
-  #v(0.2em)
-  #align(center, block(width: 17cm, {
-    // An arrow on each slot boundary (the render is 3840 x 1004 px, four equal slots), at palm height.
-    let w = 17cm
-    box(width: w, {
-      image("figures/lineage/lineage_cover.png", width: w)
+#slide[
+  #text(font: heading-font, size: 2.4em, weight: "bold")[Evolve] \
+  #v(0.4em)
+  #text(size: 0.7em)[
+    Klaus Moeri
+    Nelson Wierzbinski
+    Benedict Armstrong
+    Lorenzo Schenk
+    Patrik Pesti
+    Oliver Baumgartner
+    Andreas Tauge
+  ]
+  #v(2em)
+  #let w = 25cm
+  #align(center, block(width: w, {
+    // An arrow on each boundary between the render's four equal slots, at palm height.
+    let img = image("figures/lineage/lineage_cover.png", width: w)
+    context box(width: w, {
+      img
       for i in range(1, 4) {
-        place(top + left, dx: i * w / 4, dy: 0.6 * w * 1004 / 3840, move(dx: -0.5em, dy: -0.5em, text(
+        place(top + left, dx: i * w / 4, dy: 0.6 * measure(img).height, move(dx: -0.5em, dy: -0.5em, text(
           size: 1.1em,
           fill: muted,
         )[→]))
       }
     })
-    v(-0.5em)
-    grid(
-      columns: (1fr,) * 4,
-      align: center,
-      ..(
-        ([Gen 0], [ORCA]),
-        ([Gen 2], [little finger in]),
-        ([Gen 3], [longer fingertip]),
-        ([Gen 6], [no middle finger]),
-      ).map(((gen, what)) => text(size: 0.55em)[#text(fill: muted)[#gen] #h(0.3em) #what]),
-    )
+    v(1em)
+    // grid(
+    //   columns: (1fr,) * 4,
+    //   align: center,
+    //   ..(
+    //     ([Gen 0], [ORCA]),
+    //     ([Gen 2], [little finger in]),
+    //     ([Gen 3], [longer fingertip]),
+    //     ([Gen 6], [no middle finger]),
+    //   ).map(((gen, what)) => text(size: 0.55em)[#text(fill: muted)[#gen] #h(0.3em) #what]),
+    // )
   }))
-  #v(1.2cm)
-  // Todo add ETH logo too
+  #v(1em)
+  #place(bottom + left, image("template/assets/srl_logo_white.svg", height: 1.6cm))
+  #place(bottom + right, dy: -0.25cm, image("template/assets/eth_logo_white.png", height: 0.75cm))
 ]
 
 #show: content-slides

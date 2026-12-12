@@ -34,6 +34,8 @@ def main() -> None:
     ap.add_argument("--elevation", type=float, default=-25.0)
     ap.add_argument("--distance", type=float, default=2.2, help="camera distance in hand sizes")
     ap.add_argument("--poses-file", type=Path, default=None)
+    ap.add_argument("--export", type=Path, default=None,
+                    help="instead of rendering: write a Blender export dir (blender_hand_video.py render)")
     a = ap.parse_args()
 
     ckpt_path, out = a.checkpoint.resolve(), a.out.resolve()
@@ -95,6 +97,11 @@ def main() -> None:
         seed = max(scores, key=lambda s: (s["success"], s["peak_task_progress"]))["seed"]
     else:
         seed = a.seed
+
+    if a.export:
+        export(a, m, d, base, episode, seed, scores, dt, ck, ckpt_path)
+        env.close()
+        return
 
     # 2. Look: hand mid grey (task fixtures are often white), table near black, floor and skybox off.
     hand = [int(g) for g in getattr(base, "_hand_geoms", ())]
@@ -159,6 +166,72 @@ def main() -> None:
     doc = {"checkpoint": str(ckpt_path), "env_id": ck["env_id"], "fps": fps, "dt": dt, "episode": shown,
            "scored_seeds": scores}
     out.with_suffix(".json").write_text(json.dumps(doc, indent=1))
+    print(json.dumps(shown))
+
+
+# ORCA meshes -> the cover's CAD materials: palm and finger shells pale, the rest graphite.
+PALE = ("Carpals", "FingerTip", "ThumbTip", "IndexFinger", "MiddleFinger", "RingFinger", "PinkyFinger")
+
+
+def export(a, m, d, base, episode, seed, scores, dt, ck, ckpt_path) -> None:
+    """Replay `seed` and write parts.obj / anim.npz / meta.json for blender_hand_video.py render."""
+    import mujoco
+    import numpy as np
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from blender_hand_video import save_anim, write_parts
+
+    hand = set(int(g) for g in getattr(base, "_hand_geoms", ()))
+    geoms = [g for g in range(m.ngeom) if m.geom_rgba[g, 3] > 0 and m.geom_group[g] < 3
+             and m.geom_type[g] not in (mujoco.mjtGeom.mjGEOM_PLANE, mujoco.mjtGeom.mjGEOM_HFIELD)
+             and m.geom_bodyid[g] > 0]
+    hand_bodies = {int(m.geom_bodyid[g]) for g in hand}
+
+    def material_of(g):
+        body = int(m.geom_bodyid[g])
+        if g in hand or body in hand_bodies:
+            mesh = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MESH, m.geom_dataid[g]) or "" \
+                if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH else ""
+            return "cad_ASA" if any(k in mesh for k in PALE) else "cad_Graphite_PETG"
+        name = (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, body) or "").lower()
+        if "table" in name:
+            return "scene_table"
+        root = body
+        moving = False
+        while root > 0:  # any joint between the world and this body: the manipulated object
+            moving |= m.body_jntnum[root] > 0
+            root = m.body_parentid[root]
+        if moving:
+            return "cad_PETG"
+        rgba = m.mat_rgba[m.geom_matid[g]] if m.geom_matid[g] >= 0 else m.geom_rgba[g]
+        return "scene_fixture" if rgba[:3].mean() > 0.5 else "scene_dark"
+
+    out = a.export.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    names = write_parts(out, m, geoms, material_of)
+    hand_list = sorted(hand)
+    pos, quat, cams = [], [], []
+    look = np.zeros(3)
+    state = {}
+    fovy = float(m.vis.global_.fovy)
+
+    def grab(step, done):
+        if step == 0:
+            pts = np.asarray(d.geom_xpos[hand_list] if hand_list else d.xpos[1:])
+            look[:] = pts.mean(0)
+            state["distance"] = max(0.3, a.distance * float(np.ptp(pts, 0).max()))
+        elif hand_list:
+            look[:] = 0.9 * look + 0.1 * d.geom_xpos[hand_list].mean(0)
+        q = np.zeros((len(geoms), 4))
+        for i, g in enumerate(geoms):
+            mujoco.mju_mat2Quat(q[i], d.geom_xmat[g])
+        pos.append(d.geom_xpos[geoms].copy())
+        quat.append(q)
+        cams.append([*look, state["distance"], a.azimuth, a.elevation, fovy])
+
+    shown = episode(seed, grab)
+    save_anim(out, pos, quat, cams, round(1.0 / dt, 3), names, env_id=ck["env_id"], checkpoint=str(ckpt_path),
+              episode=shown, scored_seeds=scores, loop=False)
     print(json.dumps(shown))
 
 

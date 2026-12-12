@@ -32,7 +32,13 @@
 
 // Page and text setup. Apply once, at the top of slides.typ.
 #let presentation(body) = {
-  set page(paper: "presentation-16-9", fill: background, footer: none, margin: (x: 2cm, top: 1.6cm, bottom: 2.4cm), footer-descent: 0.9cm)
+  set page(
+    paper: "presentation-16-9",
+    fill: background,
+    footer: none,
+    margin: (x: 2cm, top: 1.6cm, bottom: 2.4cm),
+    footer-descent: 0.9cm,
+  )
   set text(font: body-font, size: 1.5em, fill: foreground)
   show heading: set text(font: heading-font, weight: "bold")
   show heading.where(level: 1): set block(below: 1.2em)
@@ -43,13 +49,6 @@
   show bibliography: set text(size: 0.8em)
   body
 }
-
-// Cover: title, subtitle, authors. Placeholder layout until the design is done.
-#let title-slide(body) = slide[
-  #set align(left + horizon)
-  #body
-  #place(bottom + left, image("assets/srl_logo_white.svg", height: 1.6cm))
-]
 
 // Styling for everything after the cover: smaller text, slide numbers in the footer.
 #let content-slides(body) = {

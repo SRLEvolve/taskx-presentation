@@ -19,3 +19,14 @@
     height: size.height,
   )))
 ]
+
+#slide[
+  = Evolution loop
+
+  Explain evolution loop in a diagram (different steps). Maybe make it an animation
+
+]
+
+#slide[
+  =
+]
