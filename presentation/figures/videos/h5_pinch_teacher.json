@@ -1,0 +1,42 @@
+{
+ "env_id": "PoMDAR/H5Pinch-Orca-v0",
+ "hand": "stock ORCA (hand/orca_v1.xml, motors renamed for the taskkit)",
+ "controller": "taskkit teacher (scripted, closed loop)",
+ "teacher": "/home/patrik/rwr/presentation_work/teachers/H5Pinch_orca_astra/candidates/j1",
+ "teacher_source": "written for the stock ORCA by GPT-6.3 Astra on 12 Dec in under 5 minutes (limit 20), starting from the kit's pinch gait; the replica's saved teacher reaches only 0.80 rod travel on the stock hand",
+ "fps": 25.0,
+ "episode": {
+  "seed": 950000,
+  "steps": 432,
+  "seconds": 17.28,
+  "rod_travel": 1.0,
+  "ended": "rod reached the end of its 0.2 m slide at tick 432 (stock success)",
+  "opposed_pinch_progress": 0.979,
+  "note": "opposed_pinch_progress is the kit's score: the share of the travel made while thumb and index both pressed on the rod; the kit has no finish flag for this task"
+ },
+ "hold_frames": 30,
+ "simulator": "stock native MuJoCo benchmark pomdar_sim a15f9d3f (CPU), undisturbed start",
+ "render": "blender_hand_video.py render ... --width 1920 --height 1080 --samples 48 --azimuth 160 --orbit -48 --elevation 0 --zoom 0.95",
+ "checked_starts": {
+  "950000": [
+   432,
+   0.979
+  ],
+  "950003": [
+   442,
+   0.943
+  ],
+  "950004": [
+   428,
+   0.953
+  ],
+  "950005": [
+   427,
+   0.954
+  ],
+  "columns": [
+   "tick at which the rod reached the end",
+   "opposed pinch progress"
+  ]
+ }
+}
