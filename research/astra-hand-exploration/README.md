@@ -6,7 +6,9 @@ Download the folder and open [index.html](index.html). Everything works offline.
 
 | File | What it is |
 |---|---|
-| [index.html](index.html) | Landing page: 01 model comparison, 02 evolution replay, 03 edit validity, 04 3D challenge |
+| [index.html](index.html) | Landing page: 01 model comparison, 02 evolution replay, 03 edit validity, 04 3D challenge, 05 prompt comparison |
+| [figs/cross_standard_prompt.png](figs/cross_standard_prompt.png) · [.svg](figs/cross_standard_prompt.svg) | Standard prompt comparison across Astra 6.3, Astra 6, Sol 6.2 and Luna 5.6 (examples, edit size, physical validity, sibling cosine) |
+| [figs/cross_large_edit_prompt.png](figs/cross_large_edit_prompt.png) · [.svg](figs/cross_large_edit_prompt.svg) | Large-edit prompt comparison (examples, edit size, physical validity, sibling cosine) |
 | [figs/hand_edits.png](figs/hand_edits.png) · [.svg](figs/hand_edits.svg) · [.html](figs/hand_edits.html) | Headline figure: Astra, Sol and Luna edits from a common parent |
 | [figs/slide1_how_astra_searches.png](figs/slide1_how_astra_searches.png) | Original comparison slide with rendered hands |
 | [figs/astra_replay.mp4](figs/astra_replay.mp4) | 13.5-second replay video for slides |
@@ -29,5 +31,7 @@ Astra's search numbers use 20 edits at the two campaign parents 0f08 and 6f45 (p
 - [data/model_comparison.json](data/model_comparison.json): edit size, sibling cosine and palm share per model
 - [data/validity_sweep.json](data/validity_sweep.json): first-attempt validity counts
 - [data/palm_slices_meta.json](data/palm_slices_meta.json): palm cross-section measurements
+- [data/cross_proposals.csv](data/cross_proposals.csv): per-proposal validity and 84-D descriptor edit distances across standard and large-edit prompt sets
+- [data/cross_sibling_cos.json](data/cross_sibling_cos.json): within-parent sibling cosine similarity (distinct sibling calls, 95% bootstrap CI)
 
 This is a presentation snapshot. The training corpus and analysis environment are not included.

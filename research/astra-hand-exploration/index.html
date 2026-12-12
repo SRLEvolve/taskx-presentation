@@ -3,7 +3,7 @@
 <style>body{max-width:980px;margin:32px auto;padding:0 18px;font:17px/1.5 system-ui;color:#eaf4f8;background:#091520}h1,h2{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(30px,5vw,50px);margin:12px 0}small,a{color:#88e8ce}p{color:#bfd0dd;max-width:75ch}video,img{display:block;width:100%;border-radius:12px;margin:16px 0}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{border:1px solid #457471;padding:9px 15px;border-radius:8px;text-decoration:none}summary{cursor:pointer}h2{margin-top:36px}</style>
 <small>TASK X &nbsp; / &nbsp; ORCA &nbsp; / &nbsp; 08 DEC 2026 CAMPAIGN</small>
 <h1>How does Astra explore hand designs?</h1>
-<nav><a href="#models">01 · Model comparison</a><a href="#replay">02 · Evolution replay</a><a href="#validity">03 · Edit validity</a><a href="#challenge">04 · Spot Astra’s hand</a></nav>
+<nav><a href="#models">01 · Model comparison</a><a href="#replay">02 · Evolution replay</a><a href="#validity">03 · Edit validity</a><a href="#challenge">04 · Spot Astra’s hand</a><a href="#prompts">05 · Prompt comparison</a></nav>
 <section id="models" style="margin:36px 0"><div id="comparison">
 <style>
 #comparison{font:15px/1.45 system-ui;color:var(--foreground,inherit)}#comparison h2{margin:6px 0 14px;font-size:clamp(22px,4vw,32px);letter-spacing:-.035em}
@@ -36,4 +36,10 @@ modes.forEach(([label],i)=>{let b=document.createElement('button');b.textContent
 <h2 id="challenge">04 · Can you spot Astra’s hand?</h2>
 <p>Rotate three proposals together, separate the parts and reveal the designers. Five guesses lead into three examples where different models reached the same visible geometry.</p>
 <nav><a href="orbit.html">Open the 3D challenge ↗</a><a href="figs/orca_lineup.glb" download>Download the first lineup · GLB</a></nav>
-<h2>Supporting data</h2><nav><a href="data/model_comparison.json">Model comparison</a><a href="data/lineage.csv">Campaign scores</a><a href="data/validity_sweep.json">Validity counts</a><a href="data/palm_slices_meta.json">Palm measurements</a></nav></html>
+<h2 id="prompts">05 · Standard vs. large-edit prompts</h2>
+<p>Matched evolver prompts across Astra 6.3, Astra 6, Sol 6.2 and Luna 5.6. Edit size is the standardized 84-dimensional design descriptor distance (median and IQR of valid first tries); physical validity is the share of well-formed first tries passing build and static collision checks (95% Wilson CI); sibling cosine similarity is the mean pairwise cosine across distinct sibling calls sharing a parent (95% bootstrap CI).</p>
+<a href="figs/cross_standard_prompt.png"><img loading="lazy" src="figs/cross_standard_prompt.png" alt="Standard prompt cross-model comparison: representative proposals, edit size, physical validity and sibling cosine similarity"></a>
+<nav><a href="figs/cross_standard_prompt.png">Standard prompt · PNG</a><a href="figs/cross_standard_prompt.svg">Standard prompt · SVG</a></nav>
+<a href="figs/cross_large_edit_prompt.png"><img loading="lazy" src="figs/cross_large_edit_prompt.png" alt="Large-edit prompt cross-model comparison: representative proposals, edit size, physical validity and sibling cosine similarity"></a>
+<nav><a href="figs/cross_large_edit_prompt.png">Large-edit prompt · PNG</a><a href="figs/cross_large_edit_prompt.svg">Large-edit prompt · SVG</a></nav>
+<h2>Supporting data</h2><nav><a href="data/model_comparison.json">Model comparison</a><a href="data/lineage.csv">Campaign scores</a><a href="data/validity_sweep.json">Validity counts</a><a href="data/palm_slices_meta.json">Palm measurements</a><a href="data/cross_proposals.csv">Cross-prompt proposals</a><a href="data/cross_sibling_cos.json">Sibling cosine similarity</a></nav></html>
