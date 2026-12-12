@@ -4,10 +4,10 @@
 
 #show: presentation
 
+// Cover: "Evolve" over the teaser video.
 #title-slide[
-  #text(size: 1.3em, weight: "bold")[Task X: title]
-
-  #text(size: 0.8em, fill: muted)[Robot Learning, ETH Zurich · Team #team-name]
+  #placeholder([teaser video], height: 7cm)
+  #place(center + horizon, text(font: heading-font, size: 2.4em, weight: "bold")[Evolve])
 ]
 
 #show: content-slides
