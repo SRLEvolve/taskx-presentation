@@ -1,0 +1,50 @@
+name: Slides
+
+# Builds presentation/slides.pdf with Typst on every push and PR, and deploys it
+# to GitHub Pages from main: https://srlevolve.github.io/taskx-presentation/slides.pdf
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slides-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: 0.15.0
+      - name: Compile slides
+        working-directory: presentation
+        run: |
+          mkdir -p ../site
+          typst compile --font-path template/fonts slides.typ ../site/slides.pdf
+      - name: Add redirect page
+        run: |
+          printf '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=slides.pdf"><a href="slides.pdf">slides.pdf</a>\n' > site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}slides.pdf
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

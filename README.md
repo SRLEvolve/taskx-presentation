@@ -7,6 +7,6 @@
 
 ## Present
 
-[![Open in presio](https://img.shields.io/badge/Open%20in-presio-239DAD)](https://presio.ch/present?from=https%3A%2F%2Fraw.githubusercontent.com%2FSRLEvolve%2Ftaskx-presentation%2Fmain%2Fpresentation%2Fslides.pdf)
+[![Open in presio](https://img.shields.io/badge/Open%20in-presio-239DAD)](https://presio.ch/present?from=https%3A%2F%2Fsrlevolve.github.io%2Ftaskx-presentation%2Fslides.pdf)
 
-The button opens the `slides.pdf` committed on `main` in [presio](https://presio.ch) as presenter, with the videos playing.
+The button opens the latest slides in [presio](https://presio.ch) as presenter, with the videos playing. The PDF is not committed: [the Slides workflow](.github/workflows/slides.yml) builds it on every push and deploys `main` to <https://srlevolve.github.io/taskx-presentation/slides.pdf> (about a minute after the push). Pull requests build it too; the PDF is in the run's `github-pages` artifact.

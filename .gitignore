@@ -1,0 +1,6 @@
+# Built by .github/workflows/slides.yml and served from GitHub Pages
+presentation/slides.pdf
+site/
+
+.DS_Store
+__pycache__/

@@ -31,6 +31,6 @@ Each slide group is its own file in `content/`, with its owner in the header and
 
 Goal: a rough full draft to Dennis by the end of 2026-12-12.
 
-Build with Typst 0.15 and the bundled Inter fonts: `typst compile --font-path template/fonts slides.typ`, or live with `typst watch --font-path template/fonts slides.typ`. In VS Code, Tinymist picks up the fonts from `.vscode/settings.json`.
+Build with Typst 0.15 and the bundled Inter fonts: `typst compile --font-path template/fonts slides.typ`, or live with `typst watch --font-path template/fonts slides.typ`. In VS Code, Tinymist picks up the fonts from `.vscode/settings.json`. `slides.pdf` is gitignored: CI builds and deploys it (see the top-level README).
 
 Videos are embedded with presio `media(...)`: they play in the [presio.xyz](https://presio.xyz) viewer, and other PDF viewers show the poster frame.
