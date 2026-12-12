@@ -21,6 +21,7 @@ Two steps, like lineage_cover.py. Run them from the folder that holds the `taskx
 
        blender -b -P taskx-presentation/presentation/scripts/blender_hand_video.py -- render \
          <export dir> <out.mp4> [--width 1920] [--height 1080] [--samples 48] [--frames 0:360]
+         [--orbit 60] [--azimuth 0] [--elevation 0] [--zoom 1]
 
 Materials come from lineage_cover.py (MATERIALS, styled_material at finish 1), so the videos and the
 cover share colours. Part materials that are not CAD materials (task scenes) use SCENE_MATERIALS below.
@@ -190,7 +191,8 @@ def camera_pose(c):
     return loc, forward.to_track_quat("-Z", "Y")
 
 
-def render(src: Path, out: Path, width: int, height: int, samples: int, frames: str | None, device: str) -> None:
+def render(src: Path, out: Path, width: int, height: int, samples: int, frames: str | None, device: str,
+           orbit: float = 0.0, azimuth: float = 0.0, elevation: float = 0.0, zoom: float = 1.0) -> None:
     import bpy
     import numpy as np
     from mathutils import Quaternion, Vector
@@ -200,8 +202,15 @@ def render(src: Path, out: Path, width: int, height: int, samples: int, frames: 
 
     meta = json.loads((src / "meta.json").read_text())
     anim = np.load(src / "anim.npz")
-    pos, quat, cams = anim["pos"], anim["quat"], anim["cam"]
+    pos, quat, cams = anim["pos"], anim["quat"], anim["cam"].copy()
     n = len(pos)
+    # Camera changes on top of the exported camera: fixed offsets, and a pan of `orbit` degrees of azimuth
+    # spread evenly over the whole clip (eased in and out), so the camera moves around the hand while it plays.
+    t = np.linspace(0.0, 1.0, n)
+    ease = 0.5 - 0.5 * np.cos(np.pi * t)
+    cams[:, 4] += azimuth + orbit * ease
+    cams[:, 5] += elevation
+    cams[:, 3] /= zoom
     lo, hi = (int(x) for x in frames.split(":")) if frames else (0, n)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -329,6 +338,11 @@ def main() -> None:
     rd.add_argument("--frames", help="a:b, render only these frames (no mp4)")
     rd.add_argument("--device", choices=("gpu", "cpu"), default="gpu",
                     help="cpu: never touch a GPU (e.g. Brev's CPU worker; also set CUDA_VISIBLE_DEVICES=)")
+    rd.add_argument("--orbit", type=float, default=0.0,
+                    help="pan the camera this many degrees around the hand over the clip (e.g. 60)")
+    rd.add_argument("--azimuth", type=float, default=0.0, help="add to the exported camera azimuth (deg)")
+    rd.add_argument("--elevation", type=float, default=0.0, help="add to the exported camera elevation (deg)")
+    rd.add_argument("--zoom", type=float, default=1.0, help=">1 moves the camera closer")
     ec = sub.add_parser("encode", help="frames dir -> mp4 on black")
     ec.add_argument("frames", type=Path)
     ec.add_argument("out", type=Path)
@@ -337,7 +351,7 @@ def main() -> None:
     if a.cmd == "turntable":
         turntable(a.src, a.out, a.seconds, a.fps, a.still, a.zoom, a.elevation)
     elif a.cmd == "render":
-        render(a.src, a.out, a.width, a.height, a.samples, a.frames, a.device)
+        render(a.src, a.out, a.width, a.height, a.samples, a.frames, a.device, a.orbit, a.azimuth, a.elevation, a.zoom)
     else:
         encode(a.frames, a.out, a.fps)
 

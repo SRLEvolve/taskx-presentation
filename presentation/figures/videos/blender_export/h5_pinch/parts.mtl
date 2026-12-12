@@ -1,0 +1,10 @@
+newmtl cad_ASA
+Kd 0.8 0.8 0.8
+newmtl cad_Graphite_PETG
+Kd 0.8 0.8 0.8
+newmtl cad_PETG
+Kd 0.8 0.8 0.8
+newmtl scene_fixture
+Kd 0.8 0.8 0.8
+newmtl scene_table
+Kd 0.8 0.8 0.8

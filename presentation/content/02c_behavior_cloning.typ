@@ -1,5 +1,17 @@
 // LLM as teacher: behaviour cloning. Included from slides.typ.
 // OWNER: Patrik. Can move to the backup slides if the talk runs long (decided in the call: keep it for now).
+//
+// HINT (Patrik), to get going:
+// - Build: `typst watch --font-path template/fonts slides.typ` in presentation/ (Typst 0.15), or let your
+//   Claude do it. Only edit this file and 04b_limitations.typ, then the merge stays trivial.
+// - Figures: put images in figures/behavior_cloning/; an animation as figures/behavior_cloning/index.html,
+//   embedded with media(...) like the Evolution loop slide in 02_evolve.typ (give it a unique `name:`).
+// - Your BC trees: the radial-tree generator scripts/design_tree_radial.py takes evolve's tree.json, so it
+//   can draw your BC campaigns in the same style as the Evolution slide.
+// - The task videos on the POMDAR slide (G2 sphere, H5 pinch) need a camera that pans around the hand.
+//   You offered to render them on your GPU: the exports are in figures/videos/blender_export/, and
+//   `blender_hand_video.py render ... --orbit 60` does the pan (see scripts/README.md, "Re-render the
+//   task videos"). Overwrite figures/videos/{g2_sphere,h5_pinch}_rollout.mp4 and their _poster.png.
 #import "../template/template.typ": *
 
 #slide[

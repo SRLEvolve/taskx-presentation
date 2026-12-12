@@ -17,10 +17,10 @@ Each slide group is its own file in `content/`, with its owner in the header and
 
 | File | Slides | Owner |
 |---|---|---|
-| `01_introduction.typ` | Hook (LLMs and 3D), the task, POMDAR (credit Dennis) | Ben |
+| `01_introduction.typ` | Hook (LLMs and 3D), the task, POMDAR (credit Dennis); task videos with a panning camera rendered by Patrik | Ben |
 | `02_evolve.typ` | Design spec, evolution loop, tree of all designs, UI and bot | Ben |
 | `02b_engineering.typ` | What we changed (GPU sim, start poses, training); time per generation | Klaus; speedup chart Ben |
-| `02c_behavior_cloning.typ` | LLM as teacher, behaviour cloning results | Patrik |
+| `02c_behavior_cloning.typ` | LLM as teacher, behaviour cloning results (see the hint in the file) | Patrik |
 | `03_results.typ` | Best hands grid and zooms, best fitness vs ORCA | Ben |
 | `03b_model_comparison.typ` | Score per model (open → Sol → 6.2 → 6.3 Astra), how Astra searches | Oliver |
 | `03c_best_lineage.typ` | Replay of the best lineage, changes highlighted | Ben |

@@ -1,0 +1,40 @@
+{
+ "fps": 25.0,
+ "frames": 501,
+ "parts": [
+  "p0000",
+  "p0001",
+  "p0002",
+  "p0003",
+  "p0004",
+  "p0005",
+  "p0006",
+  "p0007",
+  "p0008",
+  "p0009",
+  "p0010",
+  "p0011",
+  "p0012",
+  "p0013",
+  "p0014",
+  "p0015",
+  "p0016",
+  "p0017",
+  "p0018"
+ ],
+ "env_id": "PoMDAR/G2Sphere-Orca-v0",
+ "checkpoint": "/data/lorenzo/root-archive-20261124/references/jobs/ref_Orca__G2Sphere__s21__b716dd7e/runs/train/l7/step_2406400.cleanrl_model",
+ "episode": {
+  "seed": 200004,
+  "steps": 500,
+  "seconds": 20.0,
+  "return": 7795.335,
+  "peak_task_progress": 0.8569,
+  "final_task_progress": 0.7659,
+  "success": false,
+  "time_to_success_s": null,
+  "terminated": false
+ },
+ "scored_seeds": [],
+ "loop": false
+}

@@ -115,3 +115,22 @@ $L/gpuq/bin/gpuq submit --gpu 0 --cpus 48 --name pres_h5_pinch --log $B/h5_pinch
   env CUDA_VISIBLE_DEVICES= FFMPEG=<imageio-ffmpeg binary> $L/tools/blender-5.3.1-linux-x64/blender -b -t 48 \
   -P $B/scripts/blender_hand_video.py -- render $B/h5_pinch $B/h5_pinch.mp4 --device cpu
 ```
+
+### Re-render the task videos on your own machine (e.g. with a different camera)
+
+The Blender exports of the two rollouts on the POMDAR slide are in the repo, so no Brev access is needed:
+`figures/videos/blender_export/{g2_sphere,h5_pinch}` (`parts.obj`, `anim.npz`, `meta.json`; ORCA, G2 seed 200004,
+H5 seed 200006). Render options for the camera, on top of the exported one: `--orbit 60` pans 60° around the hand
+over the clip (eased in and out), `--azimuth`, `--elevation` add fixed offsets in degrees, `--zoom 1.2` moves closer.
+Check a single frame first with `--frames 400:401 --samples 8 --width 640 --height 360` (writes `<out>.frames/`, no mp4).
+
+```sh
+# from the folder that holds the taskx-presentation checkout; Blender 5.x, ffmpeg on PATH (or FFMPEG=...)
+P=taskx-presentation/presentation
+blender -b -P $P/scripts/blender_hand_video.py -- render $P/figures/videos/blender_export/g2_sphere \
+  $P/figures/videos/g2_sphere_rollout.mp4 --orbit 60 --samples 48
+```
+
+A GPU (CUDA/OptiX, or Metal on a Mac) is used automatically; on a CPU it is a few seconds per 1080p frame and
+the clips have about 500 frames. Make a new poster frame after re-rendering
+(`ffmpeg -ss 10 -i <video>.mp4 -frames:v 1 <video>_poster.png`).
