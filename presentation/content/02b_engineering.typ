@@ -5,17 +5,6 @@
 #import "../template/template.typ": *
 
 #slide[
-  = It's not just "add an LLM"
-
-  // TODO(Klaus): what we changed in the pipeline and what each change bought us.
-  // - CPU MuJoCo -> GPU twin (MJWarp), rewritten training setup
-  // - start poses per task (needed for the hands to learn at all)
-  // - faster training (behaviour cloning initial pose, shorter budgets, ...)
-  // A graph or a one-line number per item is better than text.
-  #placeholder(height: 1fr)[What we changed in the pipeline (GPU sim, start poses, training) and the gain of each]
-]
-
-#slide[
   = Iteration speed
 
   #speaker-notes(
