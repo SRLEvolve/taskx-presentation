@@ -1,0 +1,107 @@
+{
+ "checkpoint": "/data/lorenzo/root-archive-20261124/twin_ports/jobs/Orca__H5Pinch__s1__port/runs/train/l2/step_2406400.cleanrl_model",
+ "env_id": "PoMDAR/H5Pinch-Orca-v0",
+ "fps": 25,
+ "dt": 0.04,
+ "episode": {
+  "seed": 200006,
+  "steps": 500,
+  "seconds": 20.0,
+  "return": 42.547,
+  "peak_task_progress": 0.3327,
+  "final_task_progress": 0.3243,
+  "success": false,
+  "time_to_success_s": null,
+  "terminated": false
+ },
+ "scored_seeds": [
+  {
+   "seed": 200000,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": 5.612,
+   "peak_task_progress": 0.3148,
+   "final_task_progress": 0.3148,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200001,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": 42.078,
+   "peak_task_progress": 0.3307,
+   "final_task_progress": 0.3192,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200002,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": 44.693,
+   "peak_task_progress": 0.3177,
+   "final_task_progress": 0.311,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200003,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": 43.04,
+   "peak_task_progress": 0.3102,
+   "final_task_progress": 0.3057,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200004,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": 58.302,
+   "peak_task_progress": 0.3323,
+   "final_task_progress": 0.3201,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200005,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": 37.749,
+   "peak_task_progress": 0.3164,
+   "final_task_progress": 0.3052,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200006,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": 42.547,
+   "peak_task_progress": 0.3327,
+   "final_task_progress": 0.3243,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200007,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": 44.417,
+   "peak_task_progress": 0.321,
+   "final_task_progress": 0.3143,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  }
+ ]
+}

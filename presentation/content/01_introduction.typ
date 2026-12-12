@@ -21,33 +21,49 @@
   })
 ]
 
-// ORCA rotating, then it moves to the side and we ask what it turns into.
+// ORCA rotating (scripts/hand_turntable.py), then it moves to the side and we ask what it turns into.
+#let orca-video(..args) = media(
+  path("../figures/videos/orca_turntable.mp4"),
+  placeholder: image("../figures/videos/orca_turntable_poster.png"),
+  controls: false,
+  ..args,
+)
+
 #slide[
   = So what is our task?
 
   #only(1)[
-    #placeholder([ORCA 3D model, rotating], height: 1fr)
+    #align(center, orca-video(height: 9cm, aspect-ratio: 16 / 9))
   ]
   #only(2)[
     #grid(
       columns: (1fr, auto, 1fr),
       column-gutter: 1.5em,
       align: center + horizon,
-      placeholder([ORCA 3D model], height: 7cm),
+      orca-video(width: 100%, aspect-ratio: 16 / 9),
       text(size: 2em, fill: muted)[→],
       placeholder(text(size: 3em)[?], height: 7cm),
     )
   ]
 ]
 
-// Some of the example scenes.
+// Some of the example scenes: the ORCA baseline policies (scripts/policy_rollout.py).
+#let rollout(name) = media(
+  path("../figures/videos/" + name + ".mp4"),
+  placeholder: image("../figures/videos/" + name + "_poster.png"),
+  controls: false,
+  width: 100%,
+  aspect-ratio: 16 / 9,
+)
+
 #slide[
   = POMDAR
 
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
-    [*H5 Pinch* #placeholder([scene], height: 7cm)],
-    [*second scene* #placeholder([scene], height: 7cm)],
+    row-gutter: 0.6em,
+    [*H5 Pinch*], [*G2 Sphere*],
+    rollout("h5_pinch_rollout"), rollout("g2_sphere_rollout"),
   )
 ]

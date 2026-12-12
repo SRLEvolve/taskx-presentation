@@ -1,0 +1,67 @@
+# Scripts
+
+## `hand_turntable.py`: looping turntable video of a hand
+
+The camera turns once around the hand while the hand plays a fixed, scripted movement: a finger wave from the little finger to the thumb, then a fist, then a spread, then back to rest. Every motion is periodic over one loop, so the last frame runs straight into the first. The background is black (not transparent), and dark parts are drawn light grey so the hand is visible on the slides.
+
+The movement is defined only from joint names and ranges, so the same script makes the matching video for any evolved design. Run it from the folder that holds the `taskx-presentation`, `pomdar_sim` and `evolve` checkouts, with any Python that has `mujoco` and `numpy` (for example `evolve/.venv`), plus `ffmpeg`:
+
+```sh
+# ORCA (pomdar_sim's mesh model, an <include> fragment, so it needs --meshdir)
+python -I taskx-presentation/presentation/scripts/hand_turntable.py \
+  taskx-presentation/presentation/figures/videos/orca_turntable.mp4 \
+  pomdar_sim/hand/orca_v1.xml --meshdir pomdar_sim/assets
+
+# an evolved design: its folder (uses <dir>/2_design/model.xml) or any model.xml
+python -I taskx-presentation/presentation/scripts/hand_turntable.py \
+  taskx-presentation/presentation/figures/videos/<name>_turntable.mp4 evolve/designs/<design>
+```
+
+Options: `--still` keeps the hand still (camera only), `--seconds 12` sets the loop length, `--fps 30`, `--width 1920 --height 1080`, `--zoom 1.3`, `--elevation -12`. The script prints which joints it treats as lateral (spread) joints. Check them on a new hand.
+
+Poster frame for the slide preview: `ffmpeg -i <video>.mp4 -frames:v 1 <video>_poster.png`.
+
+## `lineage_cover.py`: cover image, one lineage of evolved hands in Blender
+
+The cover shows four hands from one lineage of the fastiter campaign (`20261116-2028-fastiter_v1_train_fitnes`):
+the ORCA seed `cdf3` (gen 0, fitness 1.11), `101e` little finger turned 25° inward (gen 2, 1.25), `4cf3` little
+distal link 40% longer (gen 3, 1.32) and `b1f7` middle finger removed (gen 6, 1.53). Each spec goes through evolve's CAD
+build (JSON spec to SolidCraft parts), is posed in MuJoCo, then rendered in Blender (Cycles, transparent
+background). Run from the folder that holds the checkouts. The specs come from `evolve/tools/design_tree.py`.
+
+```sh
+L=taskx-presentation/presentation/figures/lineage
+S=taskx-presentation/presentation/scripts/lineage_cover.py
+# 1. CAD for each design (evolve's JSON -> CAD pipeline; needs bun, see evolve/cad/README.md)
+for id in 20261116-orca_replica-seed-cdf3 20261117-0523-g2s1c1-101e 20261118-0106-g3s1c2-4cf3 20261119-0902-g6s2c0-b1f7; do
+  (cd evolve && uv run python -m evolve.design.build.cad results/design_tree/specs/$id.json -o ../$L/cad/${id: -4})
+done
+# 2. pose and export (light curl, palm view), 3. render
+evolve/.venv/bin/python -I $S export $L/obj $L/cad/{cdf3,101e,4cf3,b1f7}
+blender -b -P $S -- render $L/lineage_cover.png $L/obj/{cdf3,101e,4cf3,b1f7}.obj --width 3840 --samples 128
+```
+
+Options: export `--curl 0.15 --azimuth -58 --elevation -8`; render `--gap 0.03` (metres between slots), `--height`
+(default fits the tallest hand). Every hand sits in a slot of the same width, so the four equal caption columns
+on the slide line up with them. `cad/` and `obj/` are ignored by git (~400 MB). The render takes about 1.5 min on an
+M-series GPU.
+
+## `policy_rollout.py`: video of a trained policy
+
+Renders a PoMDAR policy in the slide style: black background, no floor, the hand mid grey and the table near black, 1920×1080 at 30 fps in real time. It scores `--seeds 8` held-out seeds (200000 onwards) with the deterministic policy and renders the best one; `--seed N` renders one seed directly. Next to the video it writes `<out>.json` with the episode and the seed scores.
+
+It needs the PoMDAR environment, so run it on Brev through gpuq (EGL needs a GPU), with the sim checkout the policy was trained on:
+
+```sh
+L=~/lschen_pomdar; R=$L/presentation_renders
+$L/gpuq/bin/gpuq submit --gpu 0.25 --cpus 2 --name pres_g2 --log $R/g2.log -- bash -c \
+  "MUJOCO_GL=egl $L/venv313/bin/python -I $R/policy_rollout.py $L/deploy/pomdar_gpu/b716dd7ee02f \
+   $L/references/jobs/ref_Orca__G2Sphere__s21__b716dd7e/runs/train/l7/step_2406400.cleanrl_model $R/g2_sphere_rollout.mp4"
+```
+
+Videos on the slides (ORCA baselines, best of 8 learners, best of 8 seeds; neither task succeeds):
+
+| Video | Checkpoint | Sim | Seed | Peak progress |
+|---|---|---|---|---|
+| `h5_pinch_rollout.mp4` | `twin_ports/jobs/Orca__H5Pinch__s1__port`, learner l2, 2.4M steps | `pomdar_gpu` | 200006 | 0.33 |
+| `g2_sphere_rollout.mp4` | `references/jobs/ref_Orca__G2Sphere__s21__b716dd7e`, learner l7, 2.4M steps | `deploy/pomdar_gpu/b716dd7ee02f` | 200004 | 0.86 |
