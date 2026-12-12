@@ -213,7 +213,9 @@ python -I $P/scripts/best_hands.py $M $D --max-from "GPT-6.3 Astra=1"
   --virtual-time-budget=3000 --screenshot=$PWD/$D/poster.png "file://$PWD/$D/index.html?static"
 ```
 
-The moves end by about 7.6 s; the slide's media duration is 60 s so the hands keep turning. `?t=2` shows the grid;
+The turntables in the repo are still the earlier 8 s turns (`--seconds 8`, 30 fps, 720 px, 24 samples; same
+camera, so their first frame matches the stills); the page plays them at half speed (`RATE`). With the 24 s renders
+above, set `RATE = 1`. The moves end by about 7.6 s; the slide's media duration is 60 s so the hands keep turning. `?t=2` shows the grid;
 `?t` and `?static` show the stills, not the videos.
 
 ## Behaviour-cloning slides (`content/02c_behavior_cloning.typ`, Patrik)
