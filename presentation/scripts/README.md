@@ -312,21 +312,21 @@ above, set `RATE = 1`. The moves end by about 7.6 s; the slide's media duration 
 ## `case_opening.py`: the "Our best hand" slide
 
 `figures/case_opening/case_opening.mp4` (16 s, 1920×1080, 30 fps, with sound): a case-opening reel. Cards of the
-evolved hands (`figures/best_hands/renders/`) slow under a thin yellow marker in a circular window over a procedural equipment case. Each card's bar is coloured by its
+evolved hands (`figures/best_hands/renders/`) slide past a gold centre line and slow down; each card's bar is coloured by its
 fitness × ORCA (< 1.2 blue, < 1.5 purple, < 1.75 pink, else red), and the two cards beside the winner are the runners-up
 ce76 and 8662. The strip stops on a gold card (a 3D laurel and coin with a "?"), which glows, comes forward spinning, and
-opens in a flash on the best hand, 3af4, turning above a gold-trimmed nameplate in the cover's materials (its export `figures/best_hands/obj/tt_3af4`,
+opens in a flash on the best hand, 3af4, turning slowly in the cover's materials (its export `figures/best_hands/obj/tt_3af4`,
 see `best_hands.py`). Everything is built and rendered in Blender (Cycles). The sound is synthesised in the script, with no
-sampled audio: one click per card edge crossing the line, a filtered rush, then a bass impact and a metallic chord. ffmpeg muxes it in.
+sampled audio: one click per card edge crossing the line, a riser, then a boom and a bell arpeggio. ffmpeg muxes it in.
 
 ```sh
 P=taskx-presentation/presentation
 blender -b -P $P/scripts/case_opening.py -- $P/figures/case_opening/case_opening.mp4 --samples 24
-# preview frames: --frames 195:196 --samples 8 --width 960 --height 540 (writes case_opening.frames/, no mp4)
+# preview frames: --frames 228:229 --samples 12 --width 960 --height 540 (writes case_opening.frames/, no mp4)
 ffmpeg -ss 14 -i $P/figures/case_opening/case_opening.mp4 -frames:v 1 $P/figures/case_opening/poster.png
 ```
 
-The timeline is the constants `SPIN0` .. `END` at the top of the script (spin 0.3-6.6 s, glow to 7.15 s, open and flash at 7.55 s, end 16 s).
+The timeline is the constants `SPIN0` .. `END` at the top of the script (spin 0.3-6.6 s, glow to 7.6 s, open and flash at 8.8 s, end 16 s).
 The full render takes about 80 min on an M1 (about 10 s per frame). `*.frames/` and the `.wav` are not committed.
 
 ## Behaviour-cloning slides (`content/02c_behavior_cloning.typ`, Patrik)
