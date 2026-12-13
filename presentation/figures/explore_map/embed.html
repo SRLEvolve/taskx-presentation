@@ -18,6 +18,7 @@ var PAGE = {
   scene(t) {
     setTilt(0);
     drawCorpus(seg(t, 5.0, 6.8));
+    corpusNote(seg(t, 6.0, 6.8));
     // intro: the ORCA hand, an arrow (the encoder), its embedding as a column vector; hold to explain; then the hand
     // goes and the vector shrinks into ORCA's dot
     const p = P(0, 0), orca = HANDS[0], hp = [p[0] - 210, p[1]], vp = [p[0] + 120, p[1]];

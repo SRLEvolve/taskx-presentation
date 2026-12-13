@@ -65,10 +65,14 @@ function img(im, c, h, a) {   // image centred at c, h px tall
 
 // ---------------------------------------------------------------- map layers
 // corpus: random valid hands (generators A, B, D), faint; u = 0..1 fades them in from ORCA outward
+// more dots -> fainter and smaller, so the cloud keeps the same overall brightness (2,700 dots: alpha .24, radius 1.6)
+const NC = DATA.corpus.length, C_ALPHA = .24 * Math.min(1, Math.pow(2700 / NC, .45)), C_R = NC > 2700 ? 1.25 : 1.6;
 function drawCorpus(u, a = 1) {
   DATA.corpus.forEach(([x, y]) => {
-    const r = Math.hypot(x, y) / 16, f = seg(u, r * .75, r * .75 + .25) * .24 * a;
-    if (f > 0) dot(P(x, y), 1.6, `rgba(255,255,255,${f})`);
+    const r = Math.hypot(x, y) / 16, f = seg(u, r * .75, r * .75 + .25) * C_ALPHA * a;
+    if (f <= 0) return;
+    if (NC > 2700) { const p = P(x, y); cx.fillStyle = `rgba(255,255,255,${f})`; cx.fillRect(p[0] - C_R, p[1] - C_R, 2 * C_R, 2 * C_R); }   // cheap for 40k
+    else dot(P(x, y), C_R, `rgba(255,255,255,${f})`);
   });
 }
 function drawOrca(a, label = 1) {
@@ -77,10 +81,12 @@ function drawOrca(a, label = 1) {
 }
 
 // slide A's hands: a picture, its embedding as a column vector on the outer side, a leader line to its dot
-const HANDS = [{ src: "hand_orca.png", x: 0, y: 0, d: 0, z: DATA.orca_z, at: [1300, 190], vec: 180 }].concat(
-  DATA.hands.map(h => ({ src: `hand_${h.idx}.png`, x: h.x, y: h.y, d: h.d, z: h.z,
-                         ...{ 252893: { at: [1300, 590], vec: 180 }, 37147: { at: [300, 620], vec: -180 },
-                              299394: { at: [300, 330], vec: -180 } }[h.idx] })));
+// picture slots (logical px) and vector side (+ right, - left); DATA.pics (written by explore_map.py --pics) overrides
+// them when another encoder puts the dots elsewhere, so no leader line crosses the map
+const PICS = DATA.pics || { orca: [1300, 190], 252893: [1300, 590], 37147: [300, 620], 299394: [300, 330] };
+const slot = k => ({ at: PICS[k], vec: PICS[k][0] > 800 ? 180 : -180 });
+const HANDS = [{ src: "hand_orca.png", x: 0, y: 0, d: 0, z: DATA.orca_z, ...slot("orca") }].concat(
+  DATA.hands.map(h => ({ src: `hand_${h.idx}.png`, x: h.x, y: h.y, d: h.d, z: h.z, ...slot(h.idx) })));
 HANDS.forEach(h => { h.img = new Image(); h.img.src = h.src; });
 function drawHand(h, u, a = 1) {   // u: 0..1 build-up (dot, line, picture, vector)
   if (u <= 0 || a <= 0) return;
@@ -104,6 +110,15 @@ function drawColVec(z, c, k, a, rev = 1) {
   cx.strokeStyle = `rgba(255,255,255,${.8 * a})`; cx.lineWidth = Math.max(1, 2.5 * k);
   [-1, 1].forEach(sd => { const x = c[0] + sd * hw; cx.beginPath();
     cx.moveTo(x - sd * 10 * k, top - 6 * k); cx.lineTo(x, top - 6 * k); cx.lineTo(x, top + h + 6 * k); cx.lineTo(x - sd * 10 * k, top + h + 6 * k); cx.stroke(); });
+}
+// what the grey dots are (only when data.js carries the training counts, i.e. dots drawn from the training split):
+// bottom right, faint. Like the citation, for the PDF only (the ?static poster); the talk says it instead
+function corpusNote(a) {
+  if (!DATA.train_shown_parts || !q.has("static")) return;
+  const k = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : Math.round(n / 1e3) + "k";
+  text(`Grey dots: ${DATA.corpus.length.toLocaleString("en-US")} of the ${k(DATA.train_shown_parts)} ORCA variants the encoder was trained on` +
+       (DATA.corpus_even_cell ? (DATA.corpus_flatten >= 1 ? ", spread evenly over the map" : ", dense regions thinned") : ""),
+       1560, 800, { size: 18, col: "#777", align: "right", a });
 }
 // the citation is for the PDF only: drawn in the ?static poster (the placeholder), not in the video
 const footnote = a => q.has("static") && text("Encoder of a tree VAE, adapted from GLSO (Hu et al., CoRL 2022)", 40, 800, { size: 17, col: "#5c5c5c", a });

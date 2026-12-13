@@ -70,7 +70,7 @@
 #slide[
   = Hands as embeddings
 
-  #speaker-notes("Better models make better hands. But where do they look? To see that, we represent every hand as an embedding. An encoder turns the hand into a vector of 64 numbers. It is the encoder half of an autoencoder over the hand's joint tree, adapted from GLSO. Similar hands get similar vectors, so they land close together. Each grey dot is a hand we made by changing ORCA at random. Little finger splayed: right next to ORCA, and its numbers barely change. No thumb: further out. Three fingers: far away, very different numbers. If asked: distance to ORCA is exact, the direction is a projection.")
+  #speaker-notes("Better models make better hands. But where do they look? To see that, we represent every hand as an embedding. An encoder turns the hand into a vector of 64 numbers. It is the encoder half of an autoencoder over the hand's joint tree, adapted from GLSO. Similar hands get similar vectors, so they land close together. Each grey dot is a hand the encoder was trained on: ORCA changed at random, 20 thousand of the 2 million, with the dense middle thinned so the outskirts show. The three hands we show were held out. Little finger splayed: right next to ORCA, and its numbers barely change. No thumb: further out. Three fingers: far away, very different numbers. If asked: distance to ORCA is exact, the direction is a projection.")
 
   #cite(<hu2022glso>, form: none) // the figure's footnote names GLSO; this puts it in the references
   #explore-map("embed.html", "explore_map_embed.html", "poster_embed.png", 13) // hands in by 12.8 s, then hold
@@ -79,7 +79,7 @@
 #slide[
   = Better models explore further
 
-  #speaker-notes("Now the models, on the same map. Each line is a model's best lineage, one step per edit. Sol stays at ORCA. Astra 6 stays inside the cloud. Astra 6.3 jumps to the edge in its first edit and keeps going. Tilt: height is performance. The further out, the better the hand. Caveat: the 6.3 run also asked for bold changes. If asked: distance vs performance, Spearman 0.65 over 51 designs.")
+  #speaker-notes("Now the models, on the same map. Each line is a model's best lineage, one step per edit. Sol stays at ORCA. Astra 6 stays inside the cloud. Astra 6.3 jumps to the edge in its first edit and keeps going. Tilt: height is performance. The further out, the better the hand. Caveat: the 6.3 run also asked for bold changes. If asked: distance vs performance, Spearman 0.66 over 51 designs.")
 
   #explore-map("index.html", "explore_map.html", "poster.png", 14) // walks until 7 s, tilt, pins until about 13.6 s
 ]

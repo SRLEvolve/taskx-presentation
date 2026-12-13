@@ -24,6 +24,12 @@ Writes <out>/data.js (const DATA = ..., loaded by both pages), <out>/data.json (
 
     # on Brev, any Python with numpy
     python -I explore_map.py /data/oliver/rwr/outputs/taskx-astra-analysis/idea2 <out dir>
+
+Training-split dots (idea2/vae_v2/encode_map.py): --latents <npz> holds corpus_idx (a sample of the split the VAE was
+trained on), the slide-A hands' own latents (hand_mu, found by part and seed) and per-part training counts. With
+--data and --parts for the v2 corpus (data_abde_v2; parts 0,1,4 keep the cloud to ORCA walks A, B, D):
+    python -I explore_map.py $I out_v2 --latents $I/campaign_map_v2/train_dots/map_latents_train.npz \
+        --table $I/campaign_map_v2/camps_table.json --data $I/vae_data/data_abde_v2
 """
 import argparse, gzip, json
 from pathlib import Path
@@ -62,10 +68,23 @@ def clean_spec(spec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("idea2", type=Path); ap.add_argument("out", type=Path)
+    ap.add_argument("--latents", type=Path, help="npz from encode_map.py (default: campaign_map/map_latents.npz)")
+    ap.add_argument("--table", type=Path, help="camps_table.json matching --latents (default: campaign_map/)")
+    ap.add_argument("--data", type=Path, help="corpus data dir of the latents' model (default: vae_data/data_abcd)")
+    ap.add_argument("--n-corpus", type=int, default=N_CORPUS, help="dots drawn (all sampled rows if larger)")
+    ap.add_argument("--pics", help='JSON {"orca": [x, y], "<idx>": [x, y], ...}: slide-A picture slots (px, 1600x820) '
+                    'when the hands\' dots move (default: map.js\'s v1 slots)')
+    ap.add_argument("--even", type=float, default=0.0, help="flatten the cloud over the map: grid of this cell size (map "
+                    "units); each hand is drawn with weight (hands in its cell)^-flatten (default 0: uniform over hands)")
+    ap.add_argument("--flatten", type=float, default=1.0, help="with --even: 1 = about the same dots per cell, 0.5 = "
+                    "density -> its square root, 0 = uniform over hands")
+    ap.add_argument("--parts", default=",".join(map(str, CORPUS_PARTS)), help="corpus parts drawn as dots")
     a = ap.parse_args()
-    cm_dir, data = a.idea2 / "campaign_map", a.idea2 / "vae_data" / "data_abcd"
-    L = np.load(cm_dir / "map_latents.npz")
-    T = sorted((t for t in json.load(open(cm_dir / "camps_table.json")) if t["enc_i"] is not None), key=lambda t: t["enc_i"])
+    cm_dir, data = a.idea2 / "campaign_map", a.data or a.idea2 / "vae_data" / "data_abcd"
+    spec_data = a.idea2 / "vae_data" / "data_abcd"   # the slide-A hands' specs (HANDS are data_abcd test indices)
+    parts = tuple(int(p) for p in a.parts.split(","))
+    L = np.load(a.latents or cm_dir / "map_latents.npz")
+    T = sorted((t for t in json.load(open(a.table or cm_dir / "camps_table.json")) if t["enc_i"] is not None), key=lambda t: t["enc_i"])
     assert [t["id"] for t in T] == list(L["camp_ids"])
     cmu = L["corpus_mu"].astype(float); mean, std = cmu.mean(0), cmu.std(0)
     ZC, Z = (cmu - mean) / std, (L["camp_mu"].astype(float) - mean) / std
@@ -75,7 +94,11 @@ def main():
     camp = {m: [i for i, t in enumerate(T) if t["camp"].startswith(p)] for m, p in CAMPS.items()}
     seed = {m: next(i for i in camp[m] if T[i]["gen"] == 0) for m in CAMPS}
     disp = np.array([Z[i] - Z[seed[m]] for m in G1_CAMPS for i in camp[m]])
-    B = np.linalg.svd(disp, full_matrices=False)[2][:2] * np.array([[-1.0], [1.0]])
+    B = np.linalg.svd(disp, full_matrices=False)[2][:2]
+    # SVD signs are arbitrary: orient so Astra 6.3's edits head +x and Astra 6's +y (the v1 slide's [-1, 1] flip)
+    for k, m in ((0, "Astra 6.3"), (1, "Astra 6")):
+        if (np.array([Z[i] - Z[seed[m]] for i in camp[m]]) @ B[k]).mean() < 0:
+            B[k] = -B[k]
 
     def radial(v):   # exact length, G1 direction
         g = v @ B.T; r = np.linalg.norm(v, axis=-1); th = np.arctan2(g[..., 1], g[..., 0])
@@ -115,29 +138,53 @@ def main():
 
     # corpus sample and slide-A hands (same rows and order as encode_all.py)
     o = Z[row[ORCA_ID]]
-    idx = split_rows(data)
+    own_hands = "hand_mu" in L.files
+    idx = L["corpus_idx"] if "corpus_idx" in L.files else split_rows(data)
     assert len(idx) == len(cmu) and (np.load(data / "part.npy")[idx] == L["corpus_part"]).all()
-    abd = np.nonzero(np.isin(L["corpus_part"], CORPUS_PARTS))[0]
-    pick = np.sort(np.random.default_rng(0).choice(abd, N_CORPUS, replace=False))
+    abd = np.nonzero(np.isin(L["corpus_part"], parts))[0]
+    rng = np.random.default_rng(0)
+    if a.even > 0:   # flatten over the map: bin every sampled hand's map position, weight hands by their cell's count
+        cell = np.floor(radial(ZC[abd] - o) / a.even).astype(np.int64)
+        _, inv_c, cnt = np.unique(cell, axis=0, return_inverse=True, return_counts=True)
+        w = cnt[inv_c.ravel()].astype(float) ** -a.flatten
+        n = min(a.n_corpus, len(abd))
+        pick = np.sort(rng.choice(abd, n, replace=False, p=w / w.sum()))
+        print(f"even: cell {a.even}, flatten {a.flatten}, {len(cnt)} cells -> {len(pick)} dots from {len(abd)}")
+    else:
+        pick = abd if a.n_corpus >= len(abd) else np.sort(rng.choice(abd, a.n_corpus, replace=False))
     corpus = [[round(float(x), 2), round(float(y), 2)] for x, y in radial(ZC[pick] - o)]
     specs = {}
-    with gzip.open(data / "test_specs.jsonl.gz", "rt") as f:
+    with gzip.open(spec_data / "test_specs.jsonl.gz", "rt") as f:
         for line in f:
             r = json.loads(line)
             if r["idx"] in HANDS:
                 specs[r["idx"]] = r["spec"]
     hands = []
     (a.out / "specs").mkdir(parents=True, exist_ok=True)
-    for h, label in HANDS.items():
-        k = int(np.nonzero(idx == h)[0][0]); p = radial(ZC[k] - o)
+    for j, (h, label) in enumerate(HANDS.items()):
+        if own_hands:
+            assert int(L["hand_v1_idx"][j]) == h
+            zh = (L["hand_mu"][j].astype(float) - mean) / std
+        else:
+            zh = ZC[int(np.nonzero(idx == h)[0][0])]
+        p = radial(zh - o)
         hands.append({"idx": h, "label": label, "x": round(float(p[0]), 3), "y": round(float(p[1]), 3),
-                      "d": round(float(np.linalg.norm(ZC[k] - o)), 2), "digits": len(specs[h]["digits"]),
-                      "z": [round(float(v), 2) for v in ZC[k]]})
+                      "d": round(float(np.linalg.norm(zh - o)), 2), "digits": len(specs[h]["digits"]),
+                      "z": [round(float(v), 2) for v in zh]})
         (a.out / "specs" / f"{h}.json").write_text(json.dumps(clean_spec(specs[h]), indent=1) + "\n")
     dc = np.linalg.norm(ZC[abd] - o, axis=1)
     out = {"designs": designs, "corpus": corpus, "hands": hands, "orca_z": [round(float(v), 2) for v in o],
            "corpus_dist_pct": {str(q): round(float(np.percentile(dc, q)), 2) for q in (5, 50, 95, 99)},
            "source": "taskx-astra-analysis/idea2/campaign_map (map_latents.npz, camps_table.json); scripts/explore_map.py"}
+    if a.even > 0:
+        out["corpus_even_cell"] = a.even; out["corpus_flatten"] = a.flatten
+    if a.pics:
+        out["pics"] = json.loads(a.pics)
+    if "train_counts" in L.files:   # for the caption: how many training hands the dots are drawn from
+        out["corpus_split"] = str(L["corpus_split"])
+        inv = {0: "A", 1: "B", 2: "C", 3: "S", 4: "D", 5: "E"}
+        tc = json.loads(str(L["train_counts"]))
+        out["train_total"] = sum(tc.values()); out["train_shown_parts"] = sum(tc.get(inv[p], 0) for p in parts)
     (a.out / "data.json").write_text(json.dumps(out, indent=1) + "\n")
     (a.out / "data.js").write_text("// written by scripts/explore_map.py\nconst DATA = " + json.dumps(out, separators=(",", ":")) + ";\n")
     print(f"{len(corpus)} corpus dots, hands {[(h['idx'], h['d']) for h in hands]} -> {a.out}")

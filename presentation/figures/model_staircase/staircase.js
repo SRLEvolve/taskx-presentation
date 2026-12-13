@@ -49,7 +49,7 @@ const M = DATA.models.map((m, i) => {
     const c = { r: el("rect", { x: cx, y: cy, width: SQ, height: SQ, rx: 6, fill: "#fff", opacity: 0 }), bad: bad.has(k), cy, d: rnd() };
     // a broken proposal: its square gives way to a red X, drawn stroke by stroke
     if (c.bad) c.x = [[cx + XI, cy + XI, cx + SQ - XI, cy + SQ - XI], [cx + SQ - XI, cy + XI, cx + XI, cy + SQ - XI]].map(([x1, y1, x2, y2]) =>
-      el("line", { x1, y1, x2, y2, stroke: "#e5484d", "stroke-width": 6, "stroke-linecap": "round", "stroke-dasharray": XL, "stroke-dashoffset": XL }));
+      el("line", { x1, y1, x2, y2, stroke: "#e5484d", "stroke-width": 6, "stroke-linecap": "round", "stroke-dasharray": XL, "stroke-dashoffset": XL, opacity: 0 }));
     return c;
   });
   o.pct = txt(Math.round(m.valid * 100) + "%", { x, y: 580, class: "pct", opacity: 0 });
@@ -70,7 +70,8 @@ function frame(t) {
     m.cells.forEach((c, k) => {
       const ap = seg(t, B2 + 1.4 + k * .02, B2 + 1.8 + k * .02), br = io(seg(t, B2 + 2.2 + c.d * .7, B2 + 2.8 + c.d * .7));
       set(c.r, { opacity: c.bad ? ap * (1 - br) : ap });
-      if (c.x) c.x.forEach((l, j) => set(l, { "stroke-dashoffset": XL * (1 - seg(br, j * .45, .55 + j * .45)) }));
+      // hidden outright until it draws: some viewers show a dash-hidden stroke (or its round caps) anyway
+      if (c.x) c.x.forEach((l, j) => { const u = seg(br, j * .45, .55 + j * .45); set(l, { "stroke-dashoffset": XL * (1 - u), opacity: u > 0 ? 1 : 0 }); });
     });
     set(m.pct, { opacity: seg(t, B2 + 3.4, B2 + 4.0) });
   });
