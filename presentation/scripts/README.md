@@ -75,6 +75,16 @@ Every hand sits in a slot of the same width, so the four equal caption columns o
 `cad/` and `obj/` are ignored by git (~400 MB). The render takes about 3.5 min on an
 M-series GPU.
 
+## `fog_cover.py`: the cover's last hand in fog
+
+Cuts the fourth slot (the full render) out of `lineage_cover.png` and shrouds it, as a looping GIF on black,
+`figures/lineage/lineage_cover_fog.gif` (plus `_poster.png`, its first frame, for PDF viewers): fog spread over the slot that churns
+in place (no wind), the hand blurred more where the fog is thick, and small sparkles that twinkle around it. The
+slide lays it over that slot. The fog is noise that is periodic in time and each sparkle twinkles a whole number of
+times per loop, so the loop has no seam. Run `uv run scripts/fog_cover.py figures/lineage/lineage_cover_fog.gif` from
+`presentation/` (about 30 s); the options are `--density`, `--blur`, `--sparkles`, `--sparkle`, `--frames`, `--fps`,
+`--width` and `--seed`.
+
 ## `policy_rollout.py`: video of a trained policy
 
 Renders a PoMDAR policy in the slide style: black background, no floor, the hand mid grey and the table near black, 1920×1080 at 30 fps in real time. It scores `--seeds 8` held-out seeds (200000 onwards) with the deterministic policy and renders the best one; `--seed N` renders one seed directly. Next to the video it writes `<out>.json` with the episode and the seed scores.

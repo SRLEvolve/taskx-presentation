@@ -48,13 +48,15 @@
   (
     name: [Google],
     color: rgb("#5aa9e6"),
-    points: ((
-      [Gemini 3.1 Pro],
-      datetime(year: 2026, month: 2, day: 19),
-      27.9,
-      top + left,
-      false,
-    ),),
+    points: (
+      (
+        [Gemini 3.1 Pro],
+        datetime(year: 2026, month: 2, day: 19),
+        27.9,
+        top + left,
+        false,
+      ),
+    ),
   ),
 )
 
@@ -110,7 +112,9 @@
 // the trend (CAD scores rise with every release), then our question in one line under the chart. Posts captured from x.com on 2026-12-13.
 // The SAGE Hand paper (Task2Hand) moved to "A better hand?" as related work.
 #slide[
-  #speaker-notes("Over the last months, LLMs got very good at 3D. People build steam trains, turbofans, a pianist, all from a prompt. And it is not just hype: on BenchCAD, rebuild a part from pictures as CAD code, the scores went from about 20% to 96% this year. Open circles are the benchmark authors' own runs without tools, filled ones are vendor-reported with a Python tool. And two days ago GPT-6.3 Astra came out. But a CAD score only checks that a part looks right, not that it works.")
+  #speaker-notes(
+    "Over the last months, LLMs got very good at 3D. People build steam trains, turbofans, a pianist, all from a prompt. And it is not just hype: on BenchCAD, rebuild a part from pictures as CAD code, the scores went from about 20% to 96% this year. Open circles are the benchmark authors' own runs without tools, filled ones are vendor-reported with a Python tool. And two days ago GPT-6.3 Astra came out. But a CAD score only checks that a part looks right, not that it works.",
+  )
 
   #block(height: 1fr, width: 100%, {
     // A feed of posts popping in one per click, oldest/least relevant at the back; each one's header and text
@@ -120,15 +124,15 @@
     place(top + left, dy: 4.2cm, uncover("3-", card("tweet_adam.png", 8.4cm)))
 
     // The trend: CAD scores by release date.
-    place(top + right, dx: 0cm, dy: 0cm, block(width: 13.6cm, height: 9.4cm, {
+    place(right + horizon, dx: 0cm, dy: 0cm, block(width: 13.6cm, height: 9.4cm, {
       uncover("4-", cad-scaling())
     }))
 
-    // The question, on the last click, under the chart.
-    place(top + right, dx: 0cm, dy: 10.6cm, uncover("5-", block(width: 13.6cm, align(left, text(
-      size: 0.82em,
-      weight: "bold",
-    )[Can LLMs design better hands for dexterous control?]))))
+    // // The question, on the last click, under the chart.
+    // place(top + right, dx: 0cm, dy: 10.6cm, uncover("5-", block(width: 13.6cm, align(left, text(
+    //   size: 0.82em,
+    //   weight: "bold",
+    // )[Can LLMs design better hands for dexterous control?]))))
   })
 ]
 
@@ -158,9 +162,12 @@
     height: size.height,
   )))
 
-  // Related work, moved here from the intro (2026-12-13): an LLM has designed a hand before.
-  #align(right, text(size: 0.45em, fill: muted)[An LLM agent has designed a hand before: its SAGE Hand beats LEAP Hand on
-    a hexagonal prism, 45.6% vs 37.3% success @task2hand])
+  // // Related work, moved here from the intro (2026-12-13): an LLM has designed a hand before.
+  // #align(right, text(
+  //   size: 0.45em,
+  //   fill: muted,
+  // )[An LLM agent has designed a hand before: its SAGE Hand beats LEAP Hand on
+  //   a hexagonal prism, 45.6% vs 37.3% success @task2hand])
 ]
 
 #slide[
@@ -320,7 +327,11 @@
 )
 
 // A task label with a dot in its family's colour (the colours of task-signal above).
-#let family-label(name, col) = [#box(baseline: -0.15em, circle(radius: 0.28em, fill: col)) #h(0.25em) #text(fill: col, weight: "bold", name)]
+#let family-label(name, col) = [#box(baseline: -0.15em, circle(radius: 0.28em, fill: col)) #h(0.25em) #text(
+    fill: col,
+    weight: "bold",
+    name,
+  )]
 
 #slide[
   = POMDAR
