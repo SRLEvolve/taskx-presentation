@@ -272,7 +272,7 @@ while read s spec; do   # CAD build (needs bun, see evolve/cad/README.md), turnt
   blender -b -P $S -- render $D/obj/tt_$s $PWD/$D/obj/still_$s.mp4 $R --frames 0:1
   magick $D/obj/still_$s.frames/f00000.png -resize 600x600 $D/renders/$s.png
 done < /tmp/hands.txt
-for s in 3af4 ce76 8662; do   # the top three: the whole turn (576 frames, ~15-20 min each on an M-series GPU)
+for s in 3af4 ce76 ea05; do   # the three shown large: the whole turn (576 frames, ~15-20 min each on an M-series GPU)
   blender -b -P $S -- render $D/obj/tt_$s $PWD/$D/${s}_turntable.mp4 $R
   magick $D/${s}_turntable.frames/f00000.png -resize 600x600 $D/renders/$s.png
 done

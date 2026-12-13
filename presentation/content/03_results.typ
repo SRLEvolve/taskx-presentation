@@ -21,7 +21,7 @@
     name: "best_hands.html", // the HTML figures are all index.html; presio needs distinct attachment names
     // the top three's turntables (blender_hand_video.py) play once they are large; the poster has the stills
     assets: (path("../figures/best_hands/Inter-Regular.ttf"), path("../figures/best_hands/Inter-SemiBold.ttf"))
-      + ("3af4", "ce76", "8662").map(s => path("../figures/best_hands/" + s + "_turntable.mp4")),
+      + ("3af4", "ce76", "ea05").map(s => path("../figures/best_hands/" + s + "_turntable.mp4")),
     placeholder: image("../figures/best_hands/poster.png", width: 100%, height: 100%, fit: "contain"),
     controls: false,
     duration: 60, // grid, pull-back by ~4 s, the three featured hands move out at 7.5 s, details by ~9.6 s; then they keep turning
