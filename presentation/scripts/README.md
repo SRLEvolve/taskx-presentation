@@ -102,6 +102,22 @@ python -I taskx-presentation/presentation/scripts/design_tree_radial.py evolve/r
   --virtual-time-budget=8000 --screenshot=$PWD/$D/poster.png "file://$PWD/$D/index.html?static"
 ```
 
+## The hand we built (`figures/built_hand/`)
+
+ORCA (the replica seed `cdf3`) and the built hand `ea05` for the "The hand we built" slide: the same still as the best
+hands, larger, then trimmed:
+
+```sh
+P=taskx-presentation/presentation; D=$P/figures/built_hand; S=$P/scripts/blender_hand_video.py
+(cd evolve && uv run python -m evolve.design.build.cad results/design_tree/specs/20261116-orca_replica-seed-cdf3.json -o ../$D/cad/orca)
+# ea05: results/design_tree/specs/20261210-1957-g1s1c0-ea05.json -> $D/cad/ea05, same way
+for h in orca ea05; do
+  evolve/.venv/bin/python -I $S turntable $D/cad/$h $D/obj/tt_$h --still --seconds 24 --fps 24
+  blender -b -P $S -- render $D/obj/tt_$h $PWD/$D/obj/still_$h.mp4 --width 1200 --height 1200 --samples 64 --frames 0:1
+  magick $D/obj/still_$h.frames/f00000.png -trim +repage -bordercolor none -border 20 $D/${h}_trim.png
+done
+```
+
 ## `blender_hand_video.py`: the hand videos in the cover's style
 
 The ORCA turntable and the rollout videos on the slides are rendered in Blender (Cycles) with the cover's
@@ -264,6 +280,10 @@ python -I $P/scripts/best_hands.py $M $D --max-from "GPT-6.3 Astra=1"
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=2400,1080 \
   --virtual-time-budget=3000 --screenshot=$PWD/$D/poster.png "file://$PWD/$D/index.html?static"
 ```
+
+Hands 4 and on are embedded from `renders_small/` (256 px copies the script makes with `magick`), so the page stays a
+few MB with ~90 hands. Hands without a render are left out (the script names them). `CHANGES` and `BUILT` at the top of
+`best_hands.py` hold the change lines under the top three and the hand the grid marks as built.
 
 The turntables in the repo are still the earlier 8 s turns (`--seconds 8`, 30 fps, 720 px, 24 samples; same
 camera, so their first frame matches the stills); the page plays them at half speed (`RATE`). With the 24 s renders

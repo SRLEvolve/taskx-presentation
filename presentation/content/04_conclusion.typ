@@ -16,14 +16,16 @@
 
   - With GPT-6.3 Astra the loop finds hands ~2× better than ORCA on our tasks
 
-  - TODO(Ben): one line on the physical hand
+  - We printed and built one of them (ea05, 1.58× ORCA) that we can still teleoperate
 ]
 
 #slide[
   = Outlook
 
+  // Keep it short (2026-12-13 dry run): the pipeline is the product; any model, any robot, any task. Then wrap up.
   #speaker-notes(
-    "We proved the pipeline works end-to-end and it is still running right now on Brev. Because the Evolver is model-agnostic—you can plug in OpenAI, Claude, or Gemini—and the loop only needs a text-specified design and a simulator score, the same pipeline transfers directly from ORCA to other robots like SURF-eDNA or ORBIT, and unlocks harder tasks as models improve.",
+    "Keep this short. Joke if it fits: this works for any embodiment, even the famous SRL fish (maybe it is already perfect). "
+      + "We proved the pipeline works end-to-end and it is still running right now on Brev. Because the Evolver is model-agnostic—you can plug in OpenAI, Claude, or Gemini—and the loop only needs a text-specified design and a simulator score, the same pipeline transfers directly from ORCA to other robots like SURF-eDNA or ORBIT, and unlocks harder tasks as models improve.",
   )
 
   #block(height: 1fr, width: 100%, layout(size => media(

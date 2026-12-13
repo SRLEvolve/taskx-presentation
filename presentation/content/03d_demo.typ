@@ -1,10 +1,13 @@
 // Live demo of the physical hand. Included from slides.typ.
-// OWNER: Nelson (+ Andreas). The live hand is the demo; the slides below are only the fallback.
+// OWNER: Nelson (+ Andreas). The live demo runs after all the presentations (decided in the 2026-12-13 dry run), so
+// in the talk this slide only shows the video and we move on: "you will see it live after the talks".
 #import "../template/template.typ": *
 
 #slide[
   = Demo
 
-  // Shown while the live demo runs: the design we built and the task it runs.
-  #placeholder(height: 1fr)[Which design we built · photo of the physical hand]
+  #speaker-notes("Skip quickly: the live demo comes after all the presentations.")
+
+  // TODO(Nelson): the video of the built hand (ea05, previous slide) doing the task, via media(...).
+  #placeholder(height: 1fr)[Video: the built hand (ea05) on the task · live demo after the talks]
 ]

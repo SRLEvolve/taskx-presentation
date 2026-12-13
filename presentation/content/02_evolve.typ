@@ -56,9 +56,13 @@
 #slide[
   = Evolution loop
 
-  // One generation of the trainlab loop on Brev, as an HTML animation (figures/evolve_loop/index.html).
+  // One generation of the trainlab loop on Brev, as an HTML animation (figures/evolve_loop/index.html). Bigger step
+  // names and one short line each (2026-12-13 dry run: less text, but say where training happens and what the score is);
+  // the details are in the speaker notes.
   // TODO: maybe replace the dots with small renders of the hands, to make it more visually interesting.
-  // TODO: in the animation dont show the subtext under each step just make the lables bigger. Show them for the placeholder though.
+  #speaker-notes(
+    "One generation. Evolver: an LLM agent reads the last rollouts and its notes and proposes 4 children, each a patch to the JSON spec plus start poses. Build: schema, buildability and static checks; broken hands stop here (red). Train: this is where the time goes, for every task we train 8 PPO policies on the GPU twin. Score: each learner is scored on the CPU benchmark; the score is task progress from 0 to 1, averaged over learners and tasks, and divided by ORCA's, so 2x means twice ORCA's progress. Judge: a child is kept only if it beats its parent by a margin (Welch test), and the judge agent writes notes for the next round. The kept child is the new base.",
+  )
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/evolve_loop/index.html"),
     name: "evolve_loop.html", // both HTML figures are index.html; presio needs distinct attachment names

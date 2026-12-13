@@ -17,9 +17,9 @@
   .node.on { stroke:var(--ink); stroke-width:3px; }
   .num { fill:var(--ink2); font-size:22px; font-weight:600; text-anchor:middle; dominant-baseline:central; }
   .num.on { fill:var(--ink); }
-  .name { fill:var(--ink2); font-size:26px; font-weight:600; }
+  .name { fill:var(--ink2); font-size:38px; font-weight:600; }
   .name.on { fill:var(--ink); }
-  .det { fill:var(--ink2); font-size:17px; }
+  .det { fill:var(--ink2); font-size:22px; }
   .det.on { fill:#cfcfcf; }
   .base { fill:#111; stroke:var(--ink); stroke-width:2.5px; }
   .clbl { fill:var(--ink); font-size:20px; font-weight:600; text-anchor:middle; }
@@ -44,12 +44,12 @@ const css = name => getComputedStyle(document.documentElement).getPropertyValue(
 const COL = { run: css("--running"), kept: css("--kept"), rej: css("--rejected"), fail: css("--failed") };
 
 const CX = 800, CY = 455, R = 300, RC = R - 82;   // ring, and the inner lane the children ride on
-const STEPS = [
-  { name: "Evolver",   det: ["LLM agent reads rollouts and notes,", "proposes 4 children: spec patch + pose"] },
-  { name: "Build",     det: ["schema, buildability and", "T0 static checks"] },
-  { name: "Train",     det: ["8 PPO learners per task", "on the GPU twin (Brev, gpuq)"] },
-  { name: "Score",     det: ["CPU benchmark of every learner,", "rollouts and failure metrics"] },
-  { name: "Judge",     det: ["stats gate: beat parent by δ (Welch),", "judge agent writes notes"] },
+const STEPS = [   // one short line per step (the meeting asked for less text); the long version is in the speaker notes
+  { name: "Evolver",   det: ["LLM proposes 4 new hands"] },
+  { name: "Build",     det: ["is the hand valid?"] },
+  { name: "Train",     det: ["PPO: 8 policies per task"] },
+  { name: "Score",     det: ["task progress ÷ ORCA's"] },
+  { name: "Judge",     det: ["keep it if it beats its parent"] },
 ];
 const ANG = STEPS.map((_, i) => -90 + i * 72);
 const rad = a => a * Math.PI / 180;
@@ -71,10 +71,10 @@ const nodes = STEPS.map((s, i) => {
   const n = el("text", { x, y, class: "num" }, grp); n.textContent = i + 1;
   const [lx, ly] = pt(a, R + 52), cos = Math.cos(rad(a));
   const anchor = Math.abs(cos) < 0.3 ? "middle" : cos > 0 ? "start" : "end";
-  const top = Math.sin(rad(a)) < -0.5, dy = top ? -58 : Math.sin(rad(a)) > 0.5 ? 6 : -14;
+  const top = Math.sin(rad(a)) < -0.5, dy = top ? -50 : Math.sin(rad(a)) > 0.5 ? 14 : -10;
   const g = el("g", { transform: `translate(${lx} ${ly + dy})`, "text-anchor": anchor }, grp);
   const nm = el("text", { x: 0, y: 0, class: "name" }, g); nm.textContent = s.name;
-  const dets = s.det.map((d, k) => { const t = el("text", { x: 0, y: 26 + k * 21, class: "det" }, g); t.textContent = d; return t; });
+  const dets = s.det.map((d, k) => { const t = el("text", { x: 0, y: 32 + k * 26, class: "det" }, g); t.textContent = d; return t; });
   return { grp, c, n, nm, dets };
 });
 // centre: the current base design
