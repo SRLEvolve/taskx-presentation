@@ -91,17 +91,24 @@ const CALLS = [
 const SMALL = "scale(0.85)";
 const big = div("layer", `
   <div class="bgw">
-  <video id="vid" src="pinch.mp4" muted playsinline preload="auto"></video>
+  <video id="vid" muted playsinline preload="auto"></video>
   <div class="cap"><span><b>PPO</b> 45 min training · <em style="color:${C.red}">stalls</em></span>
                    <span><b>Astra</b> 5 min writing code · <em style="color:${C.green}">finishes</em></span></div>
   <p class="catch"><s style="background:${C.amber}"></s>Score depends on which controller Astra writes</p></div>
   <div class="hand" style="left:${HX}px; top:${HY}px; width:${735 * HK}px; height:560px">
-    ${MOTORS.map(n => `<img src="hand${n}.webp">`).join("")}</div>
+    ${MOTORS.map(() => "<img>").join("")}</div>
   <div class="cnt">${MOTORS.slice(1).map(n => `<span><b>${n}</b> motors${n === 12 ?
     ` · <em style="color:${C.green}">same score</em>` : ""}</span>`).join("")}</div>`);
 big.classList.add("big");
 const bgw = big.querySelector(".bgw"), hand = big.querySelector(".hand");
-const handImgs = [...hand.querySelectorAll("img")], handCnts = [...big.querySelectorAll(".cnt span")];
+// src set from script, not in the HTML above: presio maps a page's file names to its own URLs in the page's HTML
+// and in .src / setAttribute, but not in markup added later with innerHTML (the video and hands stayed blank there).
+// Only the files this step shows, the ones 03e_other_approaches.typ attaches: the video on click 5 (STEP 4), hands
+// 16 .. MOTORS[STEP - 4] from click 6 on; an <img> without src draws nothing, a missing file a broken-image icon.
+if (STEP === 4) big.querySelector("#vid").src = "pinch.mp4";
+const handImgs = [...hand.querySelectorAll("img")];
+handImgs.forEach((im, j) => { if (STEP >= 5 && j <= STEP - 4) im.src = `hand${MOTORS[j]}.webp`; });
+const handCnts = [...big.querySelectorAll(".cnt span")];
 const calls = CALLS.map(c => {
   const g = div("layer", "", big), sv = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, g);
   const pts = [[LX + 22, c.y - 12], [c.ex, c.y - 12], c.at];
