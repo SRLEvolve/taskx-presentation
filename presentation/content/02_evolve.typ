@@ -8,8 +8,8 @@
   = What is a "Hand Design"?
 
   // Left: a trimmed piece of the JSON spec of b1f7 (gen 6, middle finger removed; evolve's
-  // results/design_tree/specs/20261119-0902-g6s2c0-b1f7.json). Right: its CAD, rendered alone at full
-  // finish with scripts/lineage_cover.py (the same hand as the last one on the cover).
+  // results/design_tree/specs/20261119-0902-g6s2c0-b1f7.json). Right: its CAD turning, rendered in Blender (the same
+  // hand as the last one on the cover).
   #v(1fr)
   #grid(
     columns: (1.3fr, 1fr),
@@ -40,7 +40,16 @@
     ],
     align(center)[
       #only("2-")[
-        #image("../figures/design/b1f7_render.png", height: 8.5cm)
+        // b1f7 turning (blender_hand_video.py turntable of figures/lineage/cad/b1f7, 8 s, 720 px, as the best hands)
+        #media(
+          path("../figures/design/b1f7_turntable.mp4"),
+          placeholder: image("../figures/design/b1f7_turntable_poster.png", height: 8.5cm),
+          controls: false,
+          autoplay: true, // turns as soon as it appears
+          loop: true,
+          width: 8.5cm,
+          height: 8.5cm,
+        )
         #text(size: 0.55em, fill: muted)[b1f7 · gen 6 · middle finger removed]
       ]
     ],
