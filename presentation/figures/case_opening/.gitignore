@@ -1,0 +1,7 @@
+*.frames/
+*.wav
+test.*
+sheet.png
+ref_clip.wav
+preview-sheet.jpg
+render.log

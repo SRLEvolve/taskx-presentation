@@ -211,6 +211,7 @@ def export(a, m, d, base, episode, seed, scores, dt, ck, ckpt_path) -> None:
     names = write_parts(out, m, geoms, material_of)
     hand_list = sorted(hand)
     pos, quat, cams = [], [], []
+    bpos, bquat = [], []   # every body's pose, so blender_hand_video.py cadswap can put CAD parts on the hand
     look = np.zeros(3)
     state = {}
     fovy = float(m.vis.global_.fovy)
@@ -227,11 +228,18 @@ def export(a, m, d, base, episode, seed, scores, dt, ck, ckpt_path) -> None:
             mujoco.mju_mat2Quat(q[i], d.geom_xmat[g])
         pos.append(d.geom_xpos[geoms].copy())
         quat.append(q)
+        bpos.append(d.xpos.copy())
+        bquat.append(d.xquat.copy())
         cams.append([*look, state["distance"], a.azimuth, a.elevation, fovy])
 
     shown = episode(seed, grab)
     save_anim(out, pos, quat, cams, round(1.0 / dt, 3), names, env_id=ck["env_id"], checkpoint=str(ckpt_path),
               episode=shown, scored_seeds=scores, loop=False)
+    hand_parts = [n for n, g in zip(names, geoms) if g in hand or int(m.geom_bodyid[g]) in hand_bodies]
+    np.savez_compressed(out / "bodies.npz", pos=np.asarray(bpos, np.float32), quat=np.asarray(bquat, np.float32),
+                        names=np.array([mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, b) or "" for b in range(m.nbody)]),
+                        hand_parts=np.array(hand_parts), part_body=np.array(
+                            [mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, int(m.geom_bodyid[g])) or "" for g in geoms]))
     print(json.dumps(shown))
 
 

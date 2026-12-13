@@ -47,3 +47,28 @@
   )
   #v(1fr)
 ]
+
+// The hand we built on the POMDAR slide's two tasks: ea05's best learner per task, best of 8 seeds, ORCA clips' cameras,
+// the hand from its CAD build (scripts/README.md). It pulls the rod through in 6.2 s; G2 Sphere peaks at 0.81.
+#let rollout(name) = media(
+  path("../figures/videos/" + name + ".mp4"),
+  placeholder: image("../figures/videos/" + name + "_poster.png"),
+  controls: false,
+  width: 100%,
+  aspect-ratio: 16 / 9,
+)
+#let family-label(name, col) = [#box(baseline: -0.15em, circle(radius: 0.28em, fill: col)) #h(0.25em) #text(fill: col, weight: "bold", name)]
+
+#slide[
+  = The hand we built on the tasks
+
+  #v(1fr)
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.5em,
+    row-gutter: 0.6em,
+    family-label("H5 Pinch", rgb("#5aa9e6")), family-label("G2 Sphere", rgb("#f5b700")),
+    rollout("ea05_h5_pinch_rollout"), rollout("ea05_g2_sphere_rollout"),
+  )
+  #v(1fr)
+]

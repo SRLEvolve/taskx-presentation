@@ -30,3 +30,47 @@
     height: size.height,
   )))
 ]
+
+#slide[
+  = Our best hand
+
+  // Case-opening reel (scripts/case_opening.py, Blender): the evolved hands slide past the line with a click per card,
+  // tier bar coloured by × ORCA, stop on the gold "?" card, which opens on the best hand so far (3af4, GPT-6.3 Astra,
+  // 2.22× ORCA), then turning for 20 s (27 s in all). Sound: a case-opening clip from its first click; the strip passes
+  // a card at each click burst and the flash lands on the clip's reveal hit. Holds the last frame.
+  #block(height: 1fr, width: 100%, layout(size => media(
+    path("../figures/case_opening/case_opening.mp4"),
+    placeholder: image("../figures/case_opening/poster.png", width: 100%, height: 100%, fit: "contain"),
+    controls: false,
+    autoplay: true,
+    loop: false,
+    width: size.width,
+    height: size.height,
+  )))
+]
+
+// The same two tasks as the POMDAR slide (ORCA's PPO fails H5 Pinch), now with the best hand: its best learner per task,
+// best of 8 seeds, rendered with the ORCA clips' cameras, the hand from its CAD build (scripts/README.md, policy_rollout.py).
+// 3af4 pulls the rod through in 4.6 s (ORCA: 0.33 of the way); on G2 Sphere it peaks at 0.85 (ORCA 0.86).
+#let rollout(name) = media(
+  path("../figures/videos/" + name + ".mp4"),
+  placeholder: image("../figures/videos/" + name + "_poster.png"),
+  controls: false,
+  width: 100%,
+  aspect-ratio: 16 / 9,
+)
+#let family-label(name, col) = [#box(baseline: -0.15em, circle(radius: 0.28em, fill: col)) #h(0.25em) #text(fill: col, weight: "bold", name)]
+
+#slide[
+  = Our best hand on the tasks
+
+  #v(1fr)
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.5em,
+    row-gutter: 0.6em,
+    family-label("H5 Pinch", rgb("#5aa9e6")), family-label("G2 Sphere", rgb("#f5b700")),
+    rollout("3af4_h5_pinch_rollout"), rollout("3af4_g2_sphere_rollout"),
+  )
+  #v(1fr)
+]

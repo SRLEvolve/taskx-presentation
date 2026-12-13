@@ -168,6 +168,105 @@ def turntable(src: Path, out: Path, seconds: float, fps: int, still: bool, zoom:
     save_anim(out, pos, quat, cams, fps, names, source=str(path), loop=True, still=still)
 
 
+def cadswap(src: Path, cad: Path, out: Path) -> None:
+    """A rollout export of an evolved hand (whose sim model is capsules and boxes) -> the same export with the hand
+    drawn from its CAD build: each CAD part rides on the sim body of the same name (the CAD build and the sim model
+    come from the same spec, so their bodies match). Parts on bodies without CAD parts are kept as they are.
+    Needs the export's bodies.npz (policy_rollout.py --export writes it)."""
+    import mujoco
+    import numpy as np
+
+    path = cad / "model_cad.xml" if cad.is_dir() else cad
+    m = mujoco.MjModel.from_xml_path(str(path))
+    d = mujoco.MjData(m)
+    mujoco.mj_forward(m, d)
+    geoms = [g for g in range(m.ngeom) if m.geom_group[g] == 1 and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH
+             and m.geom_dataid[g] >= 0]
+    body_of = [mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, int(m.geom_bodyid[g])) for g in geoms]
+    rel = []  # each CAD part's pose in its body's frame
+    for g in geoms:
+        b = int(m.geom_bodyid[g])
+        rb = d.xmat[b].reshape(3, 3)
+        qb_inv = np.zeros(4)
+        mujoco.mju_negQuat(qb_inv, d.xquat[b])
+        qg = np.zeros(4)
+        mujoco.mju_mat2Quat(qg, d.geom_xmat[g])
+        qr = np.zeros(4)
+        mujoco.mju_mulQuat(qr, qb_inv, qg)
+        rel.append((rb.T @ (d.geom_xpos[g] - d.xpos[b]), qr))
+
+    meta = json.loads((src / "meta.json").read_text())
+    anim = np.load(src / "anim.npz")
+    bodies = np.load(src / "bodies.npz")
+    bnames = list(bodies["names"])
+    missing = sorted({b for b in body_of if b not in bnames})
+    if missing:
+        raise SystemExit(f"CAD bodies not in the sim model: {missing}")
+    cad_bodies = set(body_of)
+    part_body = list(bodies["part_body"])
+    hand_parts = set(bodies["hand_parts"])
+    keep = [i for i, n in enumerate(meta["parts"]) if not (n in hand_parts and part_body[i] in cad_bodies)]
+    print(f"{src}: {len(meta['parts']) - len(keep)} sim hand parts replaced by {len(geoms)} CAD parts")
+
+    # OBJ: the kept parts copied over, then the CAD parts
+    objs, cur, verts = {}, None, []
+    for line in (src / "parts.obj").read_text().splitlines():
+        if line.startswith("o "):
+            cur = line[2:].strip()
+            objs[cur] = {"mtl": None, "v": [], "f": []}
+        elif line.startswith("usemtl ") and cur:
+            objs[cur]["mtl"] = line[7:].strip()
+        elif line.startswith("v "):
+            verts.append(line)
+            objs[cur]["v"].append(len(verts))
+        elif line.startswith("f ") and cur:
+            objs[cur]["f"].append([int(x.split("/")[0]) for x in line.split()[1:]])
+    out.mkdir(parents=True, exist_ok=True)
+    names, mats = [], set()
+    material_of = lambda g: mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MATERIAL, m.geom_matid[g]) or "cad_ASA"
+    with (out / "parts.obj").open("w") as f:
+        f.write("mtllib parts.mtl\n")
+        base = 1
+        for i in keep:
+            o = objs[meta["parts"][i]]
+            name = f"p{len(names):04d}"
+            names.append(name)
+            mats.add(o["mtl"])
+            f.write(f"o {name}\nusemtl {o['mtl']}\n")
+            f.writelines(verts[k - 1] + "\n" for k in o["v"])
+            off = o["v"][0] - base
+            f.writelines("f " + " ".join(str(k - off) for k in tri) + "\n" for tri in o["f"])
+            base += len(o["v"])
+        for g in geoms:
+            v, fc = geom_mesh(m, g)
+            name = f"p{len(names):04d}"
+            names.append(name)
+            mats.add(material_of(g))
+            f.write(f"o {name}\nusemtl {material_of(g)}\n")
+            f.writelines(f"v {x:.6f} {y:.6f} {z:.6f}\n" for x, y, z in v)
+            f.writelines(f"f {i + base} {j + base} {k + base}\n" for i, j, k in fc)
+            base += len(v)
+    (out / "parts.mtl").write_text("".join(f"newmtl {n}\nKd 0.8 0.8 0.8\n" for n in sorted(mats)))
+
+    bidx = [bnames.index(b) for b in body_of]
+    pos, quat = [], []
+    for k in range(len(anim["pos"])):
+        p = [anim["pos"][k][i] for i in keep]
+        q = [anim["quat"][k][i] for i in keep]
+        for (rp, rq), b in zip(rel, bidx):
+            bp, bq = bodies["pos"][k][b].astype(float), bodies["quat"][k][b].astype(float)
+            rb = np.zeros(9)
+            mujoco.mju_quat2Mat(rb, bq)
+            p.append(bp + rb.reshape(3, 3) @ rp)
+            qq = np.zeros(4)
+            mujoco.mju_mulQuat(qq, bq, rq)
+            q.append(qq)
+        pos.append(p)
+        quat.append(q)
+    extra = {k: v for k, v in meta.items() if k not in ("fps", "frames", "parts")}
+    save_anim(out, pos, quat, anim["cam"], meta["fps"], names, **extra, cad=str(path))
+
+
 # --- 2. Render (Blender) ---------------------------------------------------------------------------
 
 # Task scenes (policy rollouts): name -> (base colour (linear), roughness, metallic, coat)
@@ -354,6 +453,10 @@ def main() -> None:
     rd.add_argument("--azimuth", type=float, default=0.0, help="add to the exported camera azimuth (deg)")
     rd.add_argument("--elevation", type=float, default=0.0, help="add to the exported camera elevation (deg)")
     rd.add_argument("--zoom", type=float, default=1.0, help=">1 moves the camera closer")
+    cs = sub.add_parser("cadswap", help="rollout export of an evolved hand -> same with its CAD parts (mujoco)")
+    cs.add_argument("src", type=Path)
+    cs.add_argument("cad", type=Path, help="CAD build dir (model_cad.xml) of the same design")
+    cs.add_argument("out", type=Path)
     ec = sub.add_parser("encode", help="frames dir -> mp4 on black")
     ec.add_argument("frames", type=Path)
     ec.add_argument("out", type=Path)
@@ -361,6 +464,8 @@ def main() -> None:
     a = ap.parse_args(argv)
     if a.cmd == "turntable":
         turntable(a.src, a.out, a.seconds, a.fps, a.still, a.zoom, a.elevation, a.meshdir)
+    elif a.cmd == "cadswap":
+        cadswap(a.src, a.cad, a.out)
     elif a.cmd == "render":
         render(a.src, a.out, a.width, a.height, a.samples, a.frames, a.device, a.orbit, a.azimuth, a.elevation, a.zoom)
     else:

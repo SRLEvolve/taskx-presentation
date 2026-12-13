@@ -86,6 +86,28 @@ Videos on the slides (ORCA baselines, best of 8 learners, best of 8 seeds; neith
 | `h5_pinch_rollout.mp4` | `twin_ports/jobs/Orca__H5Pinch__s1__port`, learner l2, 2.4M steps | `pomdar_gpu` | 200006 | 0.33 |
 | `g2_sphere_rollout.mp4` | `references/jobs/ref_Orca__G2Sphere__s21__b716dd7e`, learner l7, 2.4M steps | `deploy/pomdar_gpu/b716dd7ee02f` | 200004 | 0.86 |
 
+The same two tasks for the best hand (3af4, campaign `20261211-2228-orca_replica_astra_6_3_n`) and the hand we built (ea05,
+`20261210-1954-orca_minus_middle_little`): each hand's best learner on the task by its evolution CPU score, final
+checkpoint, best of 8 seeds. Runs are under `~/lschen_pomdar/trainlab/runs/`, sim = the run's `simDir` (its evo workspace),
+`--poses-file` = the run's `poses.json`. The pinch episodes end on success.
+
+| Video | Run, learner | Seed | Peak progress |
+|---|---|---|---|
+| `3af4_g2_sphere_rollout.mp4` | `20261212-0904-G2Sphere-EvoKeelshoe-84d2`, l5 | 200003 | 0.85 |
+| `3af4_h5_pinch_rollout.mp4` | `20261212-0905-H5Pinch-EvoKeelshoe-b145`, l0 | 200000 | 1.0, success in 4.6 s |
+| `ea05_g2_sphere_rollout.mp4` | `20261210-2005-G2Sphere-EvoOrcaNomidLongproxUlnarBrace-442a`, l5 | 200000 | 0.81 |
+| `ea05_h5_pinch_rollout.mp4` | `20261210-2007-H5Pinch-EvoOrcaNomidLongproxUlnarBrace-c036`, l0 | 200000 | 1.0, success in 6.2 s |
+
+An evolved hand's sim model is capsules and boxes, so after the export, `blender_hand_video.py cadswap` puts the hand's
+CAD parts (its CAD build, e.g. `figures/best_hands/cad/3af4`) on the sim bodies of the same name. The export's
+`bodies.npz` has every body's pose per frame. Then render with the camera of the ORCA clip of that task (from its
+`.json`): G2 `--azimuth -45 --orbit -45 --elevation 15 --zoom 1.1`, H5 `--azimuth 160 --orbit -48 --elevation 0 --zoom 0.95`,
+1920×1080, 48 samples.
+
+```sh
+evolve/.venv/bin/python -I $P/scripts/blender_hand_video.py cadswap <export dir> $P/figures/best_hands/cad/3af4 <export dir>_cad
+```
+
 ## `design_tree_radial.py`: the Evolution slide's radial tree of every design
 
 Every hand design we tried (all campaigns, including failed and unfinished ones) as a radial tree: ORCA in the
@@ -332,23 +354,47 @@ above, set `RATE = 1`. The moves end by about 7.6 s; the slide's media duration 
 
 ## `case_opening.py`: the "Our best hand" slide
 
-`figures/case_opening/case_opening.mp4` (16 s, 1920×1080, 30 fps, with sound): a case-opening reel. Cards of the
-evolved hands (`figures/best_hands/renders/`) slide past a gold centre line and slow down; each card's bar is coloured by its
-fitness × ORCA (< 1.2 blue, < 1.5 purple, < 1.75 pink, else red), and the two cards beside the winner are the runners-up
-ce76 and 8662. The strip stops on a gold card (a 3D laurel and coin with a "?"), which glows, comes forward spinning, and
-opens in a flash on the best hand, 3af4, turning slowly in the cover's materials (its export `figures/best_hands/obj/tt_3af4`,
-see `best_hands.py`). Everything is built and rendered in Blender (Cycles). The sound is synthesised in the script, with no
-sampled audio: one click per card edge crossing the line, a riser, then a boom and a bell arpeggio. ffmpeg muxes it in.
+`figures/case_opening/case_opening.mp4` (26.6 s, 1920×1080, 30 fps, with sound): a case-opening reel. Cards of the
+evolved hands (`figures/best_hands/renders/`) slow under a thin yellow marker in a circular window over a procedural
+equipment case. Each card's bar is coloured by its fitness × ORCA (< 1.2 blue, < 1.5 purple, < 1.75 pink, else red), and
+the two cards beside the winner are the runners-up ce76 and 8662. The strip stops on a gold card (a 3D laurel and coin
+with a "?"), which comes forward spinning and opens in a flash on the best hand, 3af4. It then turns for 20 s above a
+gold-trimmed nameplate, in the cover's materials (its export `figures/best_hands/obj/tt_3af4`, see `best_hands.py`).
+Everything is built and rendered in Blender (Cycles).
+
+Sound: a case-opening clip off YouTube (`https://www.youtube.com/watch?v=0YQPHTrHbvA`, 12.8 s), cut to start at its
+first click (`REF_START`). The script needs it at `figures/case_opening/ref_clip.wav` (not in git; without it the
+script falls back to its own synthesised clicks):
 
 ```sh
-P=taskx-presentation/presentation
-blender -b -P $P/scripts/case_opening.py -- $P/figures/case_opening/case_opening.mp4 --samples 24
-# preview frames: --frames 228:229 --samples 12 --width 960 --height 540 (writes case_opening.frames/, no mp4)
-ffmpeg -ss 14 -i $P/figures/case_opening/case_opening.mp4 -frames:v 1 $P/figures/case_opening/poster.png
+uvx yt-dlp -x --audio-format wav -o "$P/figures/case_opening/ref_clip.%(ext)s" "https://www.youtube.com/watch?v=0YQPHTrHbvA"
 ```
 
-The timeline is the constants `SPIN0` .. `END` at the top of the script (spin 0.3-6.6 s, glow to 7.6 s, open and flash at 8.8 s, end 16 s).
-The full render takes about 80 min on an M1 (about 10 s per frame). `*.frames/` and the `.wav` are not committed.
+The video follows the clip: it plays one burst of clicks per card, and the strip passes a card edge at the start of
+each of the last six bursts (`REF_CROSS`, measured from the clip; a cubic through those times, then a crawl to a stop).
+The gold card comes forward on the clip's swell and the flash peaks on its reveal hit (`OPEN1`). The other timeline
+constants are at the top of the script.
+
+Rendered on Brev's CPU worker in two chunks, then muxed (`--encode-only`). Inputs: `scripts/{case_opening,lineage_cover}.py`,
+`template/fonts/`, `figures/best_hands/{data.json,renders/,obj/tt_3af4/}` and the clip, copied into the same layout
+under `~/lschen_pomdar/presentation_renders/case_opening/presentation/`:
+
+```sh
+L=~/lschen_pomdar; C=$L/presentation_renders/case_opening; B=$L/tools/blender-5.3.1-linux-x64/blender
+F=$L/venv313/lib/python3.13/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+for r in 0:400 400:799; do
+  $L/gpuq/bin/gpuq submit --gpu 0 --cpus 48 --name pres_case --log $C/render_${r/:/_}.log -- env CUDA_VISIBLE_DEVICES= \
+    $B -b -t 48 -P $C/presentation/scripts/case_opening.py -- $C/presentation/figures/case_opening/case_opening.mp4 \
+    --samples 48 --device cpu --frames $r
+done
+# when both are done
+FFMPEG=$F $B -b -P $C/presentation/scripts/case_opening.py -- $C/presentation/figures/case_opening/case_opening.mp4 --encode-only
+```
+
+Local preview frames: `blender -b -P $P/scripts/case_opening.py -- $P/figures/case_opening/test.mp4 --frames 195:196
+--samples 8 --width 960 --height 540` (writes `test.frames/`, no mp4); a whole low-quality preview with `--samples 4
+--width 640 --height 360` takes about 10 min on an M1. Poster: `ffmpeg -ss 12 -i case_opening.mp4 -frames:v 1 poster.png`.
+`*.frames/`, the `.wav` files and the clip are not committed.
 
 ## Behaviour-cloning slides (`content/02c_behavior_cloning.typ`, Patrik)
 
