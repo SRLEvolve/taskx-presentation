@@ -35,16 +35,13 @@
 #slide[
   = Adapting the evolve pipeline for future use
 
-  #text(fill: red, size: 0.6em)[WIP: remove some text in these sections still]
-
   #speaker-notes(
     "Same hand (stock ORCA), same task (H5 Pinch: pull the rod through between thumb and index). Left: PPO, best of 8 learners after 2.4 million steps each, peak progress 0.33; training such a job takes about 45 minutes on one GPU (median train phase of the pinch jobs, 41 to 52 minutes, figures/speedup/data.json). Right: a scripted controller that GPT-6.3 Astra wrote in under 5 minutes; the rod travels the full 0.2 m in about 17 s. So instead of training a policy for every hand we can ask the model to write one.",
   )
 
   // This line also stands in for a limitations slide (04b_limitations.typ holds no slide).
   #text(size: 1em)[
-    The bottlenecks are the training method and the variety of tasks. \
-    One can be removed #text(fill: muted)[→] an LLM can also write the controller.
+    Bottlenecks: training method and task variety #text(fill: muted)[→] an LLM can write the controller.
   ]
   #v(0.5em)
   #grid(
@@ -65,7 +62,6 @@
   )
 
   #v(1fr)
-  #align(center, text(size: 0.8em, fill: muted)[Same hand (ORCA), same task (H5 Pinch)])
 ]
 
 // How a controller becomes a score: figures/behavior_cloning/pipeline.typ (drawn by GPT-6.3 Astra).

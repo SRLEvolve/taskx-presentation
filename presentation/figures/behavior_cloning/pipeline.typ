@@ -54,10 +54,10 @@
     (
       0.15,
       [Astra’s controller],
-      ([demonstrates the task], [no reward design needed], [can finish in #time[5 minutes]]),
+      ([no reward design, #time[5 minutes]],),
     ),
-    (0.50, [Three neural policies], ([imitate the controller], [trained in #time[2–14 minutes] on CPU])),
-    (0.85, [To make the task harder], ([fingers are perturbed \ or disabled mid-run],)),
+    (0.50, [Three neural policies], ([imitate it, #time[2–14 minutes] on CPU],)),
+    (0.85, [To make the task harder], ([fingers perturbed or disabled],)),
   ) {
     place(top + center, dx: cx*w - 0.5*w, dy: y + gap*1.72, block(width: 0.37*w, align(center, stack(
       spacing: 0.65em,
