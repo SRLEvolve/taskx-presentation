@@ -105,7 +105,8 @@ function drawColVec(z, c, k, a, rev = 1) {
   [-1, 1].forEach(sd => { const x = c[0] + sd * hw; cx.beginPath();
     cx.moveTo(x - sd * 10 * k, top - 6 * k); cx.lineTo(x, top - 6 * k); cx.lineTo(x, top + h + 6 * k); cx.lineTo(x - sd * 10 * k, top + h + 6 * k); cx.stroke(); });
 }
-const footnote = a => text("Encoder of a tree VAE, adapted from GLSO (Hu et al., CoRL 2022)", 40, 800, { size: 17, col: "#5c5c5c", a });
+// the citation is for the PDF only: drawn in the ?static poster (the placeholder), not in the video
+const footnote = a => q.has("static") && text("Encoder of a tree VAE, adapted from GLSO (Hu et al., CoRL 2022)", 40, 800, { size: 17, col: "#5c5c5c", a });
 
 // ---------------------------------------------------------------- run
 function frame(t) {
