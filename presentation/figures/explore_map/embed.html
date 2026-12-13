@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hands as embeddings</title>
+<!-- Slide A of the hand map (map.js): ORCA goes through the encoder into its 64-D embedding (a column vector), which becomes a dot; the generated corpus fades in from
+     ORCA outward; then ORCA and three corpus hands appear in the margins, each with its embedding beside it and a line to its dot. The last frame holds (talk over it); index.html starts on it. -->
+<style>
+  @font-face { font-family: Inter; src: url("Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: Inter; src: url("Inter-SemiBold.ttf"); font-weight: 600; }
+  html,body { margin:0; height:100%; background:#000; overflow:hidden; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; }
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<script src="data.js"></script>
+<script>
+const T_HANDS = [7.4, 8.8, 10.2, 11.6], DUR = 1.2;   // ORCA, then the three corpus hands, near to far
+var PAGE = {
+  end: 12.8,
+  scene(t) {
+    setTilt(0);
+    drawCorpus(seg(t, 5.0, 6.8));
+    // intro: the ORCA hand, an arrow (the encoder), its embedding as a column vector; hold to explain; then the hand
+    // goes and the vector shrinks into ORCA's dot
+    const p = P(0, 0), orca = HANDS[0], hp = [p[0] - 210, p[1]], vp = [p[0] + 120, p[1]];
+    const sq = io(seg(t, 4.0, 4.6)), gone = 1 - seg(t, 4.0, 4.4);
+    img(orca.img, hp, 250, out3(seg(t, 0, .5)) * gone);
+    const ar = seg(t, .9, 1.3) * gone;
+    if (ar > 0) { const x0 = hp[0] + 105, x1 = vp[0] - 90; line([x0, p[1]], [x1, p[1]], `rgba(255,255,255,${.7 * ar})`, 2.5);
+      cx.beginPath(); cx.moveTo(x1 + 2, p[1]); cx.lineTo(x1 - 12, p[1] - 8); cx.lineTo(x1 - 12, p[1] + 8); cx.closePath();
+      cx.fillStyle = `rgba(255,255,255,${.7 * ar})`; cx.fill();
+      text("encoder", (x0 + x1) / 2, p[1] - 22, { size: 22, col: "#aaa", align: "center", a: ar }); }
+    drawColVec(DATA.orca_z, [lerp(vp[0], p[0], sq), p[1]], 1 - sq, 1 - seg(t, 4.4, 4.6), seg(t, 1.3, 2.1));
+    drawOrca(t > 4.55 ? 1 : 0, seg(t, 4.5, 4.9));
+    HANDS.forEach((h, i) => drawHand(h, seg(t, T_HANDS[i], T_HANDS[i] + DUR)));
+    footnote(1);
+  },
+};
+</script>
+<script src="map.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+  @font-face { font-family: Inter; src: url("Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: Inter; src: url("Inter-SemiBold.ttf"); font-weight: 600; }
+  :root { --surface:#000; --ink:#fff; --ink2:#969696; --ink3:#5c5c5c; --edge:#4a4a4a; --bad:#e5484d; }
+  html,body { margin:0; height:100%; background:var(--surface); color:var(--ink); overflow:hidden;
+              font:14px/1.35 Inter, system-ui, sans-serif; }
+  svg { position:absolute; inset:0; width:100%; height:100%; }
+  .name { fill:var(--ink2); font-size:30px; text-anchor:middle; }
+  .name.hi { fill:var(--ink); font-weight:600; }
+  .val { font-size:38px; font-weight:600; text-anchor:middle; }
+  .pct { fill:var(--ink); font-size:76px; font-weight:600; text-anchor:middle; }
+  .lbl { fill:var(--ink2); font-size:28px; text-anchor:middle; }
+  .ref { fill:var(--ink3); font-size:24px; }
+  .note { fill:var(--ink3); font-size:17px; }

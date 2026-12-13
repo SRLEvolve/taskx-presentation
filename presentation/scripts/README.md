@@ -176,6 +176,58 @@ python -I $P/scripts/speedup_bars.py $D                      # add --save-raw ra
 
 `?t=3` shows the animation at 3 s. The animation takes about 6.9 s and then holds the final frame.
 
+## `explore_map.py`: the hand map ("Similar hands, close dots" and "Better models explore further")
+
+Two slides on one map of the hand VAE's 64-D latent space (`figures/explore_map/`). `embed.html` (about 12.8 s, then holds):
+ORCA turns into its 64 numbers and a dot, the generated corpus fades in, and ORCA and three corpus hands appear in the
+margins, each with a line to its dot. The intro shows ORCA's embedding as a column vector (first values, ⋮, last). `index.html` (about 13.8 s) starts on exactly that frame: the pictures fade, Sol,
+Astra 6 and Astra 6.3 draw their best line of descent, the camera tilts and every scored design rises to its fitness.
+Both pages draw with `map.js` and read `data.js`. `?static` shows the last frame (the posters `poster_embed.png`
+and `poster.png` are that frame at 1600×820), `?t=<s>` a chosen moment, and `?failed` marks failed proposals.
+
+What the map shows: latents are z-scored against the corpus. Every campaign design keeps its exact distance to ORCA and to
+its parent, so each edit is drawn at its true size. Corpus hands keep their exact distance to ORCA. Directions come from
+G1, the top two directions in which Astra 6 and 6.3 moved. The first version plotted G1 itself, which shrank Astra 6.3's
+later edits to 8-27% of their size and kept distance from ORCA for the corpus only at Spearman 0.60. The script's docstring
+has the details. It runs on Brev with any Python that has numpy, then the outputs are copied here:
+
+```sh
+I=/data/oliver/rwr/outputs/taskx-astra-analysis/idea2
+python -I explore_map.py $I out    # out/data.js, out/data.json, out/specs/<idx>.json
+scp 'srl-nvidia:<dir>/out/{data.js,data.json}' taskx-presentation/presentation/figures/explore_map/
+```
+
+The slide-A hands are `HANDS` in the script (indices into `vae_data/data_abcd`), picked from a contact sheet of near,
+middle and far candidates. `hand_orca.png` is a CAD render. `hand_252893.png`, `hand_37147.png` and `hand_299394.png`
+are CAD renders in the cover's style (rendered on Brev on 2026-12-13, cropped to their outline with a 20 px margin).
+The specs in `figures/explore_map/specs/` have the stale `adapter` block removed.
+
+The CAD build (evolve `main`, `cad/`) installs SolidCraft from the private `PotentialHedge/pe-solidcraft-ts`. Team
+accounts can read the copy `SRLEvolve/pe-solidcraft-ts` (same pinned commit). On Brev, where checkouts must stay
+unedited, point git at the copy for the process only, then run the build from the folder that holds the checkouts.
+Run it through `gpuq submit --gpu 0` there (Blender falls back to the CPU on Linux):
+
+```sh
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.git@github.com:SRLEvolve/pe-solidcraft-ts.git.insteadOf" \
+       GIT_CONFIG_VALUE_0="git@github.com:PotentialHedge/pe-solidcraft-ts.git"
+(cd evolve/cad && bun install)      # bun: curl -fsSL https://bun.sh/install | bash
+```
+
+```sh
+F=taskx-presentation/presentation/figures/explore_map
+S=taskx-presentation/presentation/scripts/lineage_cover.py
+for id in 252893 37147 299394; do
+  (cd evolve && uv run python -m evolve.design.build.cad ../$F/specs/$id.json -o ../$F/cad/$id)
+done
+evolve/.venv/bin/python -I $S export $F/obj $F/cad/{252893,37147,299394}
+for id in 252893 37147 299394; do
+  blender -b -P $S -- render $F/hand_$id.png $F/obj/$id.obj --finish 1 --width 1200 --samples 128
+done
+```
+
+The pages scale each picture to 170 px tall, so any size and aspect ratio works. Leave out `cad/` and `obj/`
+when committing.
+
 ## `best_hands.py`: the "The best hands" slide
 
 `figures/best_hands/index.html` shows the 16 best evolved hands as a 4×4 grid (rank and fitness × ORCA on each
