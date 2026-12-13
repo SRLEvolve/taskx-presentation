@@ -91,8 +91,7 @@
 #slide[
   = Evolution
 
-  // TODO: update with the newest tree.
-  // TOD: Also remove the dates
+  // Tree of 13 Dec 2026, 22:55: 230 designs in 25 campaigns. Campaign names and hover details carry no dates.
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/design_tree/index.html"),
     assets: (path("../figures/design_tree/Inter-Regular.ttf"), path("../figures/design_tree/Inter-SemiBold.ttf")),

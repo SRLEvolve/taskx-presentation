@@ -107,12 +107,19 @@ for (const [k, s] of [["root",{label:"ORCA (seed)"}], ["campaign",{label:"campai
 }
 
 // tooltip
+// campaign names without dates (the slide shows no dates): the big campaigns by id prefix, the rest by title
+const NAMES = [["20261129", "ORCA replica 1"], ["20261208", "ORCA replica 2"], ["20261210-0144", "keep all fingers"],
+               ["20261210-1954", "minus middle finger"], ["20261113", "task set v1"], ["20261116", "fastiter"],
+               ["20261211-2228", "GPT-6.3 Astra"], ["20261212-1649", "simplify 3af4"], ["20261212-1650", "simplify 84b1"]];
+const TITLES = new Map(DATA.tree.children.map(c => [c.id, c.title]));
+const campName = id => (NAMES.find(([k]) => id.startsWith(k)) || [, TITLES.get(id) || id])[1];
+const shortId = id => id.slice(-4);
 const tip = document.getElementById("tip");
 const fmt = x => x == null ? "–" : (+x).toFixed(3);
 function tipHtml(d) {
   if (d.kind === "root") return `<b>ORCA replica</b><div class="m">seed of every campaign</div>`;
-  if (d.kind === "campaign") return `<b>${d.title}</b><div class="m">${d.id}</div><div>fitness tasks: ${(d.tasks||[]).join(", ")}</div>`;
-  return `<b>${d.id}</b><div class="m">${d.name||""} · gen ${d.gen} · ${d.campaign}</div>
+  if (d.kind === "campaign") return `<b>${campName(d.id)}</b><div class="m">${d.title}</div><div>fitness tasks: ${(d.tasks||[]).join(", ")}</div>`;
+  return `<b>${shortId(d.id)}</b><div class="m">${d.name||""} · gen ${d.gen} · ${campName(d.campaign||"")}</div>
     <div>${STATUS[stateOf(d)].label}${d.reason && d.reason!=="accepted" ? " – "+d.reason : ""}</div>
     <div>fitness ${fmt(d.fit)} ± ${fmt(d.sem)}${d.vs!=null ? ` (×ORCA ${(+d.vs).toFixed(2)})` : ""}</div>
     ${d.mutation ? `<div class="m">${d.angle ? d.angle+": " : ""}${d.mutation}</div>` : ""}`;
@@ -137,12 +144,12 @@ n.on("pointerenter", (e,d) => { tip.innerHTML = tipHtml(d.data); tip.style.displ
  .on("pointerleave", () => tip.style.display = "none");
 
 // labels: ORCA, and the big campaigns (5+ designs) just outside the ring of design trees
-const NAMES = [["20261129", "evolution, Nov 29"], ["20261208", "evolution, Dec 8"], ["20261210-0144", "keep all fingers"],
-               ["20261210-1954", "minus middle finger"], ["20261113", "task set v1"], ["20261116", "fastiter"]];
-const SHORT = d => (NAMES.find(([k]) => d.id.startsWith(k)) || [, d.title])[1];
+const SHORT = d => campName(d.id);
 const big = root.children.filter(c => c.descendants().length > 5);
 g.append("text").attr("class","lbl root d").style("--k",0).attr("y",-16).attr("text-anchor","middle").text("ORCA");
-const outer = d => d3.max(d.descendants(), e => e.y) + 16;
+// just outside the campaign's own subtree, and past any other branch near the label's angle (no overlaps)
+const outer = d => { const a = d3.mean(d.leaves(), l => l.x);
+  return d3.max(root.descendants().filter(e => e === d || e.ancestors().includes(d) || Math.abs(e.x - a) < 0.16), e => e.y) + 16; };
 g.append("g").selectAll("text").data(big).join("text").attr("class","lbl d").style("--k", maxDepth)
   .attr("transform", d => { const a = d3.mean(d.leaves(), l => l.x); d.a = a; return `translate(${[Math.sin(a)*outer(d), -Math.cos(a)*outer(d)]})`; })
   .attr("text-anchor", d => Math.abs(Math.sin(d.a)) < 0.25 ? "middle" : Math.sin(d.a) > 0 ? "start" : "end")
