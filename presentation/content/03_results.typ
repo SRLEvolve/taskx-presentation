@@ -10,7 +10,7 @@
 
   // The evolved hands by fitness vs ORCA (all campaigns, only the best GPT-6.3 Astra hand: its top ones are near
   // copies): the best 16 as a 4x4 grid, then the view pulls back and the other ~70 appear around them, fading out at
-  // the edges, so the grid seems to go on ("we tried a lot of hands"); the hand we built (ea05) gets a green frame.
+  // the edges, so the grid seems to go on ("we tried a lot of hands"); the hand we built (ea05) sits next to the block (no mark).
   // Then the best two and the built hand (ea05) large, with their score, the evolver model, what changed from ORCA
   // (two lines) and per-learner
   // progress on each fitness task (blue) against ORCA (red), as on the dashboard. CAD models rendered in Blender (cover style).
@@ -25,7 +25,7 @@
       + ("3af4", "ce76", "8662").map(s => path("../figures/best_hands/" + s + "_turntable.mp4")),
     placeholder: image("../figures/best_hands/poster.png", width: 100%, height: 100%, fit: "contain"),
     controls: false,
-    duration: 60, // grid, pull-back by ~4 s, built hand marked, the three featured hands move out at 7.5 s, details by ~9.6 s; then they keep turning
+    duration: 60, // grid, pull-back by ~4 s, the three featured hands move out at 7.5 s, details by ~9.6 s; then they keep turning
     loop: false, // hold the final frame
     width: size.width,
     height: size.height,

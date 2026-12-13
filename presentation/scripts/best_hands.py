@@ -34,7 +34,7 @@ CHANGES = {"3af4": ["ring and little finger rebuilt", "as legs and feet under th
            "ce76": ["thumb 16 mm out, turned 25° in;", "index sweeps wider"],
            "8662": ["thumb 16 mm out, turned 25° in;", "knuckles 20 mm forward"],
            "ea05": ["no middle finger; little finger", "turned 35°, first link 40% longer"]}
-# The hand we printed and built for the demo; the grid marks it and it is the third hand shown large.
+# The hand we printed and built for the demo: the third hand shown large (no mark on the grid).
 BUILT = "ea05"
 SHORT = {"G2Sphere": "G2", "G4CylinderSmall": "G4", "C4Fidget": "C4", "H5Pinch": "H5", "V2Stick": "V2",
          "C1Thread": "C1", "H1Scissors": "H1", "G1Wheel": "G1"}

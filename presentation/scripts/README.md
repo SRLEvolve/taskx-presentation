@@ -283,7 +283,7 @@ python -I $P/scripts/best_hands.py $M $D --max-from "GPT-6.3 Astra=1"
 
 Hands 4 and on are embedded from `renders_small/` (256 px copies the script makes with `magick`), so the page stays a
 few MB with ~90 hands. Hands without a render are left out (the script names them). `CHANGES` and `BUILT` at the top of
-`best_hands.py` hold the change lines under the top three and the hand the grid marks as built.
+`best_hands.py` hold the change lines under the hands shown large and the built hand (shown large as the third).
 
 The turntables in the repo are still the earlier 8 s turns (`--seconds 8`, 30 fps, 720 px, 24 samples; same
 camera, so their first frame matches the stills); the page plays them at half speed (`RATE`). With the 24 s renders

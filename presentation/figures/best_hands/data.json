@@ -6880,6 +6880,1037 @@
      ]
     }
    ]
+  },
+  {
+   "id": "20261209-1836-g11s2c0-1ba4",
+   "short": "1ba4",
+   "campaign": "20261208-0926-orca_replica_evolution",
+   "generation": 11,
+   "accepted": false,
+   "model": "GPT-6 Astra",
+   "model_id": "openai-codex/gpt-6-astra",
+   "vs_orca": 1.54,
+   "fitness": 1.2314,
+   "fitness_sem": 0.1,
+   "summary": {
+    "n_digits": 6,
+    "n_actuators": 18,
+    "n_joints": 21,
+    "total_mass_kg": 0.1338
+   },
+   "tasks": [
+    {
+     "task": "G2Sphere",
+     "short": "G2",
+     "role": "fitness",
+     "mean": 0.7469,
+     "values": [
+      0.7611,
+      0.8022,
+      0.7436,
+      0.7058,
+      0.6324,
+      0.7688,
+      0.7555,
+      0.8057
+     ],
+     "orca_mean": 0.7609,
+     "orca_values": [
+      0.7556,
+      0.7745,
+      0.7405,
+      0.7501,
+      0.7592,
+      0.7653,
+      0.7676,
+      0.7744
+     ]
+    },
+    {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "fitness",
+     "mean": 0.9988,
+     "values": [
+      1,
+      1,
+      1,
+      1,
+      0.9902,
+      1,
+      1,
+      1
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ]
+    },
+    {
+     "task": "H5Pinch",
+     "short": "H5",
+     "role": "fitness",
+     "mean": 0.386,
+     "values": [
+      0.3058,
+      0.3738,
+      0.3564,
+      0.2797,
+      0.2096,
+      0.2875,
+      0.9428,
+      0.3321
+     ],
+     "orca_mean": 0.3282,
+     "orca_values": [
+      0.3185,
+      0.2773,
+      0.356,
+      0.3256,
+      0.3795,
+      0.3788,
+      0.2662,
+      0.3236
+     ]
+    },
+    {
+     "task": "V2Stick",
+     "short": "V2",
+     "role": "fitness",
+     "mean": 0.1992,
+     "values": [
+      0.0238,
+      0.383,
+      0,
+      0.3685,
+      0.3758,
+      0.1139,
+      0.0056,
+      0.3234
+     ],
+     "orca_mean": 0.0761,
+     "orca_values": [
+      0.0831,
+      0.1273,
+      0.0811,
+      0.0104,
+      0.1179,
+      0.0784,
+      0.1081,
+      0.0026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20261211-0145-g7s1c0-5318",
+   "short": "5318",
+   "campaign": "20261210-0144-orca_replica_keep_all_fi",
+   "generation": 7,
+   "accepted": false,
+   "model": "GPT-6 Astra",
+   "model_id": "openai-codex/gpt-6-astra",
+   "vs_orca": 1.539,
+   "fitness": 1.231,
+   "fitness_sem": 0.0777,
+   "summary": {
+    "n_digits": 5,
+    "n_actuators": 16,
+    "n_joints": 16,
+    "total_mass_kg": 0.1155
+   },
+   "tasks": [
+    {
+     "task": "G2Sphere",
+     "short": "G2",
+     "role": "fitness",
+     "mean": 0.7664,
+     "values": [
+      0.7065,
+      0.7912,
+      0.6757,
+      0.7058,
+      0.749,
+      0.7879,
+      0.765,
+      0.7762,
+      0.7607,
+      0.7916,
+      0.7904,
+      0.8063,
+      0.7838,
+      0.7529,
+      0.7933,
+      0.8263
+     ],
+     "orca_mean": 0.7609,
+     "orca_values": [
+      0.7556,
+      0.7745,
+      0.7405,
+      0.7501,
+      0.7592,
+      0.7653,
+      0.7676,
+      0.7744
+     ]
+    },
+    {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "fitness",
+     "mean": 0.9966,
+     "values": [
+      1,
+      1,
+      0.9608,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9849,
+      1,
+      1,
+      1
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ]
+    },
+    {
+     "task": "H5Pinch",
+     "short": "H5",
+     "role": "fitness",
+     "mean": 0.5903,
+     "values": [
+      1,
+      0.923,
+      1,
+      0.946,
+      0.2272,
+      0.4578,
+      0.2616,
+      0.3295,
+      0.962,
+      0.2883,
+      0.1933,
+      0.3373,
+      0.7172,
+      0.3323,
+      1,
+      0.4697
+     ],
+     "orca_mean": 0.3282,
+     "orca_values": [
+      0.3185,
+      0.2773,
+      0.356,
+      0.3256,
+      0.3795,
+      0.3788,
+      0.2662,
+      0.3236
+     ]
+    },
+    {
+     "task": "V2Stick",
+     "short": "V2",
+     "role": "fitness",
+     "mean": 0.0,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.0002,
+      0,
+      0,
+      0
+     ],
+     "orca_mean": 0.0761,
+     "orca_values": [
+      0.0831,
+      0.1273,
+      0.0811,
+      0.0104,
+      0.1179,
+      0.0784,
+      0.1081,
+      0.0026
+     ]
+    },
+    {
+     "task": "H1Scissors",
+     "short": "H1",
+     "role": "filter",
+     "mean": 1,
+     "values": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "orca_mean": 0.983,
+     "orca_values": [
+      1,
+      0.9322,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20261208-1828-g4s2c0-3600",
+   "short": "3600",
+   "campaign": "20261208-0926-orca_replica_evolution",
+   "generation": 4,
+   "accepted": false,
+   "model": "GPT-6 Astra",
+   "model_id": "openai-codex/gpt-6-astra",
+   "vs_orca": 1.538,
+   "fitness": 1.2303,
+   "fitness_sem": 0.0772,
+   "summary": {
+    "n_digits": 5,
+    "n_actuators": 17,
+    "n_joints": 17,
+    "total_mass_kg": 0.118
+   },
+   "tasks": [
+    {
+     "task": "G2Sphere",
+     "short": "G2",
+     "role": "fitness",
+     "mean": 0.5676,
+     "values": [
+      0.7474,
+      0.0161,
+      0,
+      0.8155,
+      0.7659,
+      0.6801,
+      0.7314,
+      0.7846
+     ],
+     "orca_mean": 0.7609,
+     "orca_values": [
+      0.7556,
+      0.7745,
+      0.7405,
+      0.7501,
+      0.7592,
+      0.7653,
+      0.7676,
+      0.7744
+     ]
+    },
+    {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "fitness",
+     "mean": 0.9987,
+     "values": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9893,
+      1,
+      1
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ]
+    },
+    {
+     "task": "H5Pinch",
+     "short": "H5",
+     "role": "fitness",
+     "mean": 0.4095,
+     "values": [
+      0.3004,
+      0.3708,
+      0.5066,
+      0.6454,
+      0.3029,
+      0.4031,
+      0.451,
+      0.2957
+     ],
+     "orca_mean": 0.3282,
+     "orca_values": [
+      0.3185,
+      0.2773,
+      0.356,
+      0.3256,
+      0.3795,
+      0.3788,
+      0.2662,
+      0.3236
+     ]
+    },
+    {
+     "task": "V2Stick",
+     "short": "V2",
+     "role": "fitness",
+     "mean": 0.2346,
+     "values": [
+      0.0992,
+      0.3239,
+      0.3757,
+      0.0993,
+      0.0989,
+      0.0993,
+      0.3903,
+      0.3903
+     ],
+     "orca_mean": 0.0761,
+     "orca_values": [
+      0.0831,
+      0.1273,
+      0.0811,
+      0.0104,
+      0.1179,
+      0.0784,
+      0.1081,
+      0.0026
+     ]
+    },
+    {
+     "task": "H1Scissors",
+     "short": "H1",
+     "role": "filter",
+     "mean": 1,
+     "values": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "orca_mean": 0.983,
+     "orca_values": [
+      1,
+      0.9322,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20261208-2138-g5s2c0-5c4e",
+   "short": "5c4e",
+   "campaign": "20261208-0926-orca_replica_evolution",
+   "generation": 5,
+   "accepted": false,
+   "model": "GPT-6 Astra",
+   "model_id": "openai-codex/gpt-6-astra",
+   "vs_orca": 1.535,
+   "fitness": 1.2274,
+   "fitness_sem": 0.058,
+   "summary": {
+    "n_digits": 5,
+    "n_actuators": 17,
+    "n_joints": 17,
+    "total_mass_kg": 0.118
+   },
+   "tasks": [
+    {
+     "task": "G2Sphere",
+     "short": "G2",
+     "role": "fitness",
+     "mean": 0.7635,
+     "values": [
+      0.7695,
+      0.7509,
+      0.7108,
+      0.8072,
+      0.7551,
+      0.8046,
+      0.8112,
+      0.7058,
+      0.7788,
+      0.7218,
+      0.7657,
+      0.7847,
+      0.7441,
+      0.7632,
+      0.7949,
+      0.7472
+     ],
+     "orca_mean": 0.7609,
+     "orca_values": [
+      0.7556,
+      0.7745,
+      0.7405,
+      0.7501,
+      0.7592,
+      0.7653,
+      0.7676,
+      0.7744
+     ]
+    },
+    {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "fitness",
+     "mean": 0.9993,
+     "values": [
+      1,
+      1,
+      0.9959,
+      1,
+      1,
+      1,
+      1,
+      0.9985
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ]
+    },
+    {
+     "task": "H5Pinch",
+     "short": "H5",
+     "role": "fitness",
+     "mean": 0.3424,
+     "values": [
+      0.2569,
+      0.3552,
+      0.3315,
+      0.3308,
+      0.3105,
+      0.4511,
+      0.3759,
+      0.327
+     ],
+     "orca_mean": 0.3282,
+     "orca_values": [
+      0.3185,
+      0.2773,
+      0.356,
+      0.3256,
+      0.3795,
+      0.3788,
+      0.2662,
+      0.3236
+     ]
+    },
+    {
+     "task": "V2Stick",
+     "short": "V2",
+     "role": "fitness",
+     "mean": 0.2309,
+     "values": [
+      0.2449,
+      0.3321,
+      0.3904,
+      0.3903,
+      0,
+      0.2447,
+      0.2447,
+      0
+     ],
+     "orca_mean": 0.0761,
+     "orca_values": [
+      0.0831,
+      0.1273,
+      0.0811,
+      0.0104,
+      0.1179,
+      0.0784,
+      0.1081,
+      0.0026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20261210-0905-g3s1c2-fb74",
+   "short": "fb74",
+   "campaign": "20261210-0144-orca_replica_keep_all_fi",
+   "generation": 3,
+   "accepted": false,
+   "model": "GPT-6 Astra",
+   "model_id": "openai-codex/gpt-6-astra",
+   "vs_orca": 1.534,
+   "fitness": 1.2268,
+   "fitness_sem": 0.0978,
+   "summary": {
+    "n_digits": 5,
+    "n_actuators": 14,
+    "n_joints": 16,
+    "total_mass_kg": 0.1155
+   },
+   "tasks": [
+    {
+     "task": "G2Sphere",
+     "short": "G2",
+     "role": "fitness",
+     "mean": 0.7065,
+     "values": [
+      0.7796,
+      0.7652,
+      0.7509,
+      0.6938,
+      0.391,
+      0.7509,
+      0.7609,
+      0.7599
+     ],
+     "orca_mean": 0.7609,
+     "orca_values": [
+      0.7556,
+      0.7745,
+      0.7405,
+      0.7501,
+      0.7592,
+      0.7653,
+      0.7676,
+      0.7744
+     ]
+    },
+    {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "fitness",
+     "mean": 0.9898,
+     "values": [
+      1,
+      1,
+      0.9742,
+      1,
+      0.9444,
+      1,
+      1,
+      1
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ]
+    },
+    {
+     "task": "H5Pinch",
+     "short": "H5",
+     "role": "fitness",
+     "mean": 0.6096,
+     "values": [
+      0.5782,
+      0.4212,
+      1,
+      0.3842,
+      0.2403,
+      0.462,
+      0.7911,
+      1
+     ],
+     "orca_mean": 0.3282,
+     "orca_values": [
+      0.3185,
+      0.2773,
+      0.356,
+      0.3256,
+      0.3795,
+      0.3788,
+      0.2662,
+      0.3236
+     ]
+    },
+    {
+     "task": "V2Stick",
+     "short": "V2",
+     "role": "fitness",
+     "mean": 0,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "orca_mean": 0.0761,
+     "orca_values": [
+      0.0831,
+      0.1273,
+      0.0811,
+      0.0104,
+      0.1179,
+      0.0784,
+      0.1081,
+      0.0026
+     ]
+    },
+    {
+     "task": "H1Scissors",
+     "short": "H1",
+     "role": "filter",
+     "mean": 0.0674,
+     "values": [
+      0.0888,
+      0.0896,
+      0.006,
+      0.085
+     ],
+     "orca_mean": 0.983,
+     "orca_values": [
+      1,
+      0.9322,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20261210-1959-g5s1c1-8e7e",
+   "short": "8e7e",
+   "campaign": "20261210-0144-orca_replica_keep_all_fi",
+   "generation": 5,
+   "accepted": true,
+   "model": "GPT-6 Astra",
+   "model_id": "openai-codex/gpt-6-astra",
+   "vs_orca": 1.527,
+   "fitness": 1.2209,
+   "fitness_sem": 0.0773,
+   "summary": {
+    "n_digits": 5,
+    "n_actuators": 16,
+    "n_joints": 16,
+    "total_mass_kg": 0.1145
+   },
+   "tasks": [
+    {
+     "task": "G2Sphere",
+     "short": "G2",
+     "role": "fitness",
+     "mean": 0.7551,
+     "values": [
+      0.7587,
+      0.714,
+      0.7902,
+      0.7715,
+      0.7835,
+      0.7271,
+      0.6906,
+      0.8048
+     ],
+     "orca_mean": 0.7609,
+     "orca_values": [
+      0.7556,
+      0.7745,
+      0.7405,
+      0.7501,
+      0.7592,
+      0.7653,
+      0.7676,
+      0.7744
+     ]
+    },
+    {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "fitness",
+     "mean": 0.9807,
+     "values": [
+      1,
+      0.9251,
+      1,
+      0.9324,
+      1,
+      1,
+      0.9879,
+      1
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ]
+    },
+    {
+     "task": "H5Pinch",
+     "short": "H5",
+     "role": "fitness",
+     "mean": 0.4371,
+     "values": [
+      0.6344,
+      0.9071,
+      0.3271,
+      0.4098,
+      0.2963,
+      0.2871,
+      0.2712,
+      0.364
+     ],
+     "orca_mean": 0.3282,
+     "orca_values": [
+      0.3185,
+      0.2773,
+      0.356,
+      0.3256,
+      0.3795,
+      0.3788,
+      0.2662,
+      0.3236
+     ]
+    },
+    {
+     "task": "V2Stick",
+     "short": "V2",
+     "role": "fitness",
+     "mean": 0.1453,
+     "values": [
+      0.0826,
+      0.1944,
+      0.204,
+      0.0804,
+      0.1175,
+      0.2155,
+      0.128,
+      0.14
+     ],
+     "orca_mean": 0.0761,
+     "orca_values": [
+      0.0831,
+      0.1273,
+      0.0811,
+      0.0104,
+      0.1179,
+      0.0784,
+      0.1081,
+      0.0026
+     ]
+    },
+    {
+     "task": "H1Scissors",
+     "short": "H1",
+     "role": "filter",
+     "mean": 0.983,
+     "values": [
+      1,
+      1,
+      1,
+      0.9321
+     ],
+     "orca_mean": 0.983,
+     "orca_values": [
+      1,
+      0.9322,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20261210-1422-g4s1c1-0a04",
+   "short": "0a04",
+   "campaign": "20261210-0144-orca_replica_keep_all_fi",
+   "generation": 4,
+   "accepted": true,
+   "model": "GPT-6 Astra",
+   "model_id": "openai-codex/gpt-6-astra",
+   "vs_orca": 1.517,
+   "fitness": 1.2133,
+   "fitness_sem": 0.0848,
+   "summary": {
+    "n_digits": 5,
+    "n_actuators": 16,
+    "n_joints": 16,
+    "total_mass_kg": 0.1155
+   },
+   "tasks": [
+    {
+     "task": "G2Sphere",
+     "short": "G2",
+     "role": "fitness",
+     "mean": 0.6652,
+     "values": [
+      0.8073,
+      0.7495,
+      0.7416,
+      0.7534,
+      0.7739,
+      0.7007,
+      0,
+      0.7951
+     ],
+     "orca_mean": 0.7609,
+     "orca_values": [
+      0.7556,
+      0.7745,
+      0.7405,
+      0.7501,
+      0.7592,
+      0.7653,
+      0.7676,
+      0.7744
+     ]
+    },
+    {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "fitness",
+     "mean": 0.9944,
+     "values": [
+      1,
+      1,
+      1,
+      0.9921,
+      0.9787,
+      1,
+      0.9842,
+      1
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ]
+    },
+    {
+     "task": "H5Pinch",
+     "short": "H5",
+     "role": "fitness",
+     "mean": 0.4486,
+     "values": [
+      0.3068,
+      0.9887,
+      0.416,
+      0.3283,
+      0.3517,
+      0.4621,
+      0.3561,
+      0.3794
+     ],
+     "orca_mean": 0.3282,
+     "orca_values": [
+      0.3185,
+      0.2773,
+      0.356,
+      0.3256,
+      0.3795,
+      0.3788,
+      0.2662,
+      0.3236
+     ]
+    },
+    {
+     "task": "V2Stick",
+     "short": "V2",
+     "role": "fitness",
+     "mean": 0.1505,
+     "values": [
+      0.117,
+      0.1448,
+      0.1953,
+      0.1346,
+      0.1077,
+      0.1165,
+      0.0859,
+      0.302
+     ],
+     "orca_mean": 0.0761,
+     "orca_values": [
+      0.0831,
+      0.1273,
+      0.0811,
+      0.0104,
+      0.1179,
+      0.0784,
+      0.1081,
+      0.0026
+     ]
+    },
+    {
+     "task": "H1Scissors",
+     "short": "H1",
+     "role": "filter",
+     "mean": 0.8961,
+     "values": [
+      0.5843,
+      1,
+      1,
+      1
+     ],
+     "orca_mean": 0.983,
+     "orca_values": [
+      1,
+      0.9322,
+      1,
+      1
+     ]
+    }
+   ]
   }
  ]
 }
