@@ -7,9 +7,10 @@ The camera turns once around the hand while the hand plays a fixed, scripted mov
 The movement is defined only from joint names and ranges, so the same script makes the matching video for any evolved design. Run it from the folder that holds the `taskx-presentation`, `pomdar_sim` and `evolve` checkouts, with any Python that has `mujoco` and `numpy` (for example `evolve/.venv`), plus `ffmpeg`:
 
 ```sh
-# ORCA (pomdar_sim's mesh model, an <include> fragment, so it needs --meshdir)
+# ORCA (pomdar_sim's mesh model, an <include> fragment, so it needs --meshdir); the slide's
+# orca_turntable.mp4 is the Blender render of the same loop (blender_hand_video.py below)
 python -I taskx-presentation/presentation/scripts/hand_turntable.py \
-  taskx-presentation/presentation/figures/videos/orca_turntable.mp4 \
+  /tmp/orca_turntable_mujoco.mp4 \
   pomdar_sim/hand/orca_v1.xml --meshdir pomdar_sim/assets
 
 # an evolved design: its folder (uses <dir>/2_design/model.xml) or any model.xml
@@ -139,8 +140,13 @@ manipulated object in the blue PETG, area key/fill and two rims). Two steps:
 
 1. **Export** (MuJoCo, no rendering): a folder with `parts.obj` (each visible part once, `usemtl` = material),
    `anim.npz` (each part's pose and the camera, per frame) and `meta.json`.
-   - ORCA turntable, from the ORCA CAD build `cdf3` (built as in `lineage_cover.py` above). Same scripted loop as
-     `hand_turntable.py`; the hand turns and the camera and lights stay put, so it loops seamlessly:
+   - Turntables: the same scripted loop as `hand_turntable.py`; the hand turns and the camera and lights stay put,
+     so it loops seamlessly. `figures/videos/orca_turntable.mp4` (the "A better hand?" slide) is the real ORCA,
+     pomdar_sim's mesh model, whose meshes get the cover's materials by name as in the rollouts below (run from the
+     folder with the `pomdar_sim` and `evolve` checkouts, then render with the defaults: 1920×1080, 30 fps, 12 s,
+     24 samples; rendered on Brev's CPU worker on 2026-12-13):
+     `evolve/.venv/bin/python -I $S/blender_hand_video.py turntable pomdar_sim/hand/orca_v1.xml <dir> --meshdir pomdar_sim/assets`.
+     A CAD build takes its folder instead (e.g. the ORCA replica `cdf3`, built as in `lineage_cover.py` above):
      `evolve/.venv/bin/python -I $S/blender_hand_video.py turntable $L/cad/cdf3 <dir> [--still]`
    - Rollouts, on Brev's CPU worker (the environment lives there): `policy_rollout.py ... --seed N --export <dir>`.
      ORCA meshes get the cover's materials by name (palm and finger shells pale, the rest graphite), moving task
@@ -306,21 +312,21 @@ above, set `RATE = 1`. The moves end by about 7.6 s; the slide's media duration 
 ## `case_opening.py`: the "Our best hand" slide
 
 `figures/case_opening/case_opening.mp4` (16 s, 1920×1080, 30 fps, with sound): a case-opening reel. Cards of the
-evolved hands (`figures/best_hands/renders/`) slide past a gold centre line and slow down; each card's bar is coloured by its
+evolved hands (`figures/best_hands/renders/`) slow under a thin yellow marker in a circular window over a procedural equipment case. Each card's bar is coloured by its
 fitness × ORCA (< 1.2 blue, < 1.5 purple, < 1.75 pink, else red), and the two cards beside the winner are the runners-up
 ce76 and 8662. The strip stops on a gold card (a 3D laurel and coin with a "?"), which glows, comes forward spinning, and
-opens in a flash on the best hand, 3af4, turning slowly in the cover's materials (its export `figures/best_hands/obj/tt_3af4`,
+opens in a flash on the best hand, 3af4, turning above a gold-trimmed nameplate in the cover's materials (its export `figures/best_hands/obj/tt_3af4`,
 see `best_hands.py`). Everything is built and rendered in Blender (Cycles). The sound is synthesised in the script, with no
-sampled audio: one click per card edge crossing the line, a riser, then a boom and a bell arpeggio. ffmpeg muxes it in.
+sampled audio: one click per card edge crossing the line, a filtered rush, then a bass impact and a metallic chord. ffmpeg muxes it in.
 
 ```sh
 P=taskx-presentation/presentation
 blender -b -P $P/scripts/case_opening.py -- $P/figures/case_opening/case_opening.mp4 --samples 24
-# preview frames: --frames 228:229 --samples 12 --width 960 --height 540 (writes case_opening.frames/, no mp4)
+# preview frames: --frames 195:196 --samples 8 --width 960 --height 540 (writes case_opening.frames/, no mp4)
 ffmpeg -ss 14 -i $P/figures/case_opening/case_opening.mp4 -frames:v 1 $P/figures/case_opening/poster.png
 ```
 
-The timeline is the constants `SPIN0` .. `END` at the top of the script (spin 0.3-6.6 s, glow to 7.6 s, open and flash at 8.8 s, end 16 s).
+The timeline is the constants `SPIN0` .. `END` at the top of the script (spin 0.3-6.6 s, glow to 7.15 s, open and flash at 7.55 s, end 16 s).
 The full render takes about 80 min on an M1 (about 10 s per frame). `*.frames/` and the `.wav` are not committed.
 
 ## Behaviour-cloning slides (`content/02c_behavior_cloning.typ`, Patrik)

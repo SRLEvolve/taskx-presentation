@@ -75,7 +75,6 @@
 // animation (figures/task_intro/index.html) around the turntable video from scripts/hand_turntable.py.
 #slide[
   = A better hand?
-  //TODO: replace the first hand with an a real ORCA hand not the replica.
 
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/task_intro/index.html"),

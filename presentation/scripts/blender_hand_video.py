@@ -7,10 +7,12 @@ Two steps, like lineage_cover.py. Run them from the folder that holds the `taskx
      anim.npz    per frame: each part's world position and quaternion, and the camera
      meta.json   fps, frame count, part names
    from one of
-     turntable <cad dir | model.xml> <out dir> [--seconds 12] [--fps 30] [--still]
+     turntable <cad dir | model.xml> <out dir> [--seconds 12] [--fps 30] [--still] [--meshdir DIR]
          the scripted loop of hand_turntable.py on a CAD build (model_cad.xml from
-         `python -m evolve.design.build.cad`); the hand turns, the camera and lights stay put, so the
-         video loops seamlessly.
+         `python -m evolve.design.build.cad`) or on the real ORCA (pomdar_sim/hand/orca_v1.xml, an
+         <include> fragment: --meshdir pomdar_sim/assets; its meshes get the cover's materials by name,
+         as in policy_rollout.py); the hand turns, the camera and lights stay put, so the video loops
+         seamlessly.
    (Policy rollouts are exported by policy_rollout.py --export, which writes the same three files.)
 
        evolve/.venv/bin/python -I taskx-presentation/presentation/scripts/blender_hand_video.py \
@@ -111,15 +113,17 @@ def save_anim(out: Path, pos, quat, cams, fps: float, names: list[str], **meta) 
     print(f"{out}: {len(names)} parts, {len(pos)} frames at {fps:g} fps")
 
 
-def turntable(src: Path, out: Path, seconds: float, fps: int, still: bool, zoom: float, elevation: float) -> None:
+def turntable(src: Path, out: Path, seconds: float, fps: int, still: bool, zoom: float, elevation: float,
+              meshdir: Path | None = None) -> None:
     import mujoco
     import numpy as np
 
     sys.path.insert(0, str(HERE))
-    from hand_turntable import Hand, choreography
+    from hand_turntable import Hand, choreography, load_spec
+    from policy_rollout import PALE
 
     path = src / "model_cad.xml" if src.is_dir() else src
-    m = mujoco.MjModel.from_xml_path(str(path))
+    m = load_spec(path, meshdir).compile() if meshdir else mujoco.MjModel.from_xml_path(str(path))
     m.opt.gravity[:] = 0
     hand = Hand(m)
     geoms = [g for g in range(m.ngeom) if m.geom_group[g] == 1 and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH
@@ -127,7 +131,13 @@ def turntable(src: Path, out: Path, seconds: float, fps: int, still: bool, zoom:
     if not geoms:  # not a CAD build: every visible mesh
         geoms = [g for g in hand.visible if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
     out.mkdir(parents=True, exist_ok=True)
-    material_of = lambda g: mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MATERIAL, m.geom_matid[g]) or "cad_ASA"
+    def material_of(g):
+        mat = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MATERIAL, m.geom_matid[g]) or ""
+        if mat.startswith("cad_"):
+            return mat
+        # not a CAD build (the real ORCA): palm and finger shells pale, the rest graphite, as in the rollouts
+        mesh = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MESH, m.geom_dataid[g]) or ""
+        return "cad_ASA" if any(k in mesh for k in PALE) else "cad_Graphite_PETG"
     names = write_parts(out, m, geoms, material_of)
 
     n = int(round(seconds * fps))
@@ -329,6 +339,7 @@ def main() -> None:
     tt.add_argument("--still", action="store_true")
     tt.add_argument("--zoom", type=float, default=1.3)
     tt.add_argument("--elevation", type=float, default=-12.0)
+    tt.add_argument("--meshdir", type=Path, help="mesh folder for an <include> fragment such as orca_v1.xml")
     rd = sub.add_parser("render", help="export dir -> mp4 (inside Blender)")
     rd.add_argument("src", type=Path)
     rd.add_argument("out", type=Path)
@@ -349,7 +360,7 @@ def main() -> None:
     ec.add_argument("--fps", type=float, default=30)
     a = ap.parse_args(argv)
     if a.cmd == "turntable":
-        turntable(a.src, a.out, a.seconds, a.fps, a.still, a.zoom, a.elevation)
+        turntable(a.src, a.out, a.seconds, a.fps, a.still, a.zoom, a.elevation, a.meshdir)
     elif a.cmd == "render":
         render(a.src, a.out, a.width, a.height, a.samples, a.frames, a.device, a.orbit, a.azimuth, a.elevation, a.zoom)
     else:
