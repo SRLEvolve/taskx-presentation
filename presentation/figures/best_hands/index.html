@@ -81,9 +81,14 @@ const tiles = cells.filter(c => c.rank < hands.length).sort((a, b) => a.rank - b
 });
 
 // under each of the top three: score, model, per-learner task dots
-const LX = -200, DX0 = -122, DX1 = 205, ROW = 38, RY = BY + B + 132;
+const LX = -200, DX0 = -122, DX1 = 205, ROW = 36, RY = BY + B + 132;
 // the three hands shown large: the best two and the one we built (the third best, 8662, is close to the second)
 const FEAT = [0, 1, Math.max(2, hands.findIndex(h => h.built))];
+// one row per fitness task, the same rows for all three hands (a task a hand's campaign did not score stays blank)
+const ORDER = ["G2", "G4", "C1", "C4", "H5", "V2"];
+FEAT.forEach(i => hands[i].tasks = hands[i].tasks.filter(t => t.role === "fitness"));   // fitness tasks only
+const ROWS = [...new Set(FEAT.flatMap(i => hands[i].tasks.map(t => t.short)))]
+  .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
 const details = FEAT.map(i => hands[i]).map((h, k) => {
   const cx = COLS[k], g = el("g", { transform: `translate(${cx} 0)` });
   const sc = el("text", { x: 0, y: BY + B + 56, class: "score" }, g);
@@ -92,9 +97,8 @@ const details = FEAT.map(i => hands[i]).map((h, k) => {
   const m = el("tspan", { class: "m" }, md); m.textContent = h.model;
   md.append(` · ${h.short}`);
   const px = v => DX0 + clamp(v) * (DX1 - DX0);
-  h.tasks = h.tasks.filter(t => t.role === "fitness");   // fitness tasks only, no filter row
-  h.tasks.forEach((t, r) => {
-    const y = RY + r * ROW;
+  h.tasks.forEach(t => {
+    const y = RY + ROWS.indexOf(t.short) * ROW;
     txt(t.role === "filter" ? `${t.short} filter` : t.short, { x: LX, y, class: "task" }, g);
     el("line", { x1: DX0 - 6, x2: DX1 + 6, y1: y, y2: y, class: "axis" }, g);
     t.values.forEach(v => el("circle", { cx: px(v), cy: y - 6, r: 5, fill: "var(--hand)", "fill-opacity": 0.8 }, g));
@@ -114,7 +118,7 @@ const videos = FEAT.map(i => hands[i]).map(h => {
   document.getElementById("videos").appendChild(v);
   return { v, playing: false };
 });
-const rows = Math.max(...FEAT.map(i => hands[i].tasks.length));
+const rows = ROWS.length;
 const legend = el("g", { transform: `translate(800 ${Math.min(704, RY + rows * ROW + 8)})` });
 [["var(--hand)", "evolved hand"], ["var(--orca)", "ORCA"]].forEach(([c, s], i) => {
   const x = -330 + i * 190;
