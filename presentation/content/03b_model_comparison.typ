@@ -4,7 +4,7 @@
 #import "../template/template.typ": *
 
 // Two slides, one beat each: best hand per model and its fitness; on the next click the bars fall away and each
-// model's proposals appear under its hand, the broken ones in red. failures.html starts on index.html's last frame.
+// model's proposals appear under its hand, the broken ones turn into red X marks. failures.html starts on index.html's last frame.
 #let staircase(page, name, poster, duration) = block(height: 1fr, width: 100%, layout(size => media(
   path("../figures/model_staircase/" + page),
   name: name, // the HTML figures are all index.html; presio needs distinct attachment names

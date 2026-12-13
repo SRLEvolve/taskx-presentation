@@ -22,6 +22,7 @@ const lerp = (a, b, u) => a + (b - a) * u;
 // layout
 const BASE = 740, UNIT = 215, BW = 110, HS = 190, XS = [250, 560, 870, 1180], XN = 1440;
 const CELLS = 20, COLS = 5, SQ = 36, GAP = 9, GRID_Y = 290, HAND_Y2 = 50;
+const XI = 7, XL = Math.SQRT2 * (SQ - 2 * XI); // X inset in its cell, length of one stroke
 
 const orcaLine = el("line", { x1: 120, x2: 1530, y1: BASE - UNIT, y2: BASE - UNIT, stroke: "#555", "stroke-dasharray": "7 8" });
 const orcaTxt = txt("ORCA", { x: 122, y: BASE - UNIT - 14, class: "ref" });
@@ -45,7 +46,11 @@ const M = DATA.models.map((m, i) => {
   const nOk = Math.round(m.valid * CELLS), order = [...Array(CELLS).keys()].sort(() => rnd() - .5), bad = new Set(order.slice(nOk));
   o.cells = [...Array(CELLS).keys()].map(k => {
     const cx = x + ((k % COLS) - (COLS - 1) / 2) * (SQ + GAP) - SQ / 2, cy = GRID_Y + Math.floor(k / COLS) * (SQ + GAP);
-    return { r: el("rect", { x: cx, y: cy, width: SQ, height: SQ, rx: 6, fill: "#fff", opacity: 0 }), bad: bad.has(k), cy, d: rnd() };
+    const c = { r: el("rect", { x: cx, y: cy, width: SQ, height: SQ, rx: 6, fill: "#fff", opacity: 0 }), bad: bad.has(k), cy, d: rnd() };
+    // a broken proposal: its square gives way to a red X, drawn stroke by stroke
+    if (c.bad) c.x = [[cx + XI, cy + XI, cx + SQ - XI, cy + SQ - XI], [cx + SQ - XI, cy + XI, cx + XI, cy + SQ - XI]].map(([x1, y1, x2, y2]) =>
+      el("line", { x1, y1, x2, y2, stroke: "#e5484d", "stroke-width": 6, "stroke-linecap": "round", "stroke-dasharray": XL, "stroke-dashoffset": XL }));
+    return c;
   });
   o.pct = txt(Math.round(m.valid * 100) + "%", { x, y: 580, class: "pct", opacity: 0 });
   return o;
@@ -64,8 +69,8 @@ function frame(t) {
     else set(m.cross, { opacity: seg(t, .3, .8), y: lerp(BASE - 34, 200, mv) });
     m.cells.forEach((c, k) => {
       const ap = seg(t, B2 + 1.4 + k * .02, B2 + 1.8 + k * .02), br = io(seg(t, B2 + 2.2 + c.d * .7, B2 + 2.8 + c.d * .7));
-      set(c.r, { opacity: c.bad ? ap * (1 - .2 * br) : ap, y: c.cy + (c.bad ? br * 14 : 0),
-                 fill: c.bad && br > 0 ? `rgb(${Math.round(255 - br * 26)},${Math.round(255 - br * 183)},${Math.round(255 - br * 178)})` : "#fff" });
+      set(c.r, { opacity: c.bad ? ap * (1 - br) : ap });
+      if (c.x) c.x.forEach((l, j) => set(l, { "stroke-dashoffset": XL * (1 - seg(br, j * .45, .55 + j * .45)) }));
     });
     set(m.pct, { opacity: seg(t, B2 + 3.4, B2 + 4.0) });
   });
