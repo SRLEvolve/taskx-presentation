@@ -52,7 +52,7 @@
 // the hand from its CAD build (scripts/README.md). It pulls the rod through in 6.2 s; G2 Sphere peaks at 0.81.
 #let rollout(name) = media(
   path("../figures/videos/" + name + ".mp4"),
-  placeholder: image("../figures/videos/" + name + "_poster.png"),
+  placeholder: image("../figures/videos/" + name + "_poster.jpg"),
   controls: false,
   width: 100%,
   aspect-ratio: 16 / 9,

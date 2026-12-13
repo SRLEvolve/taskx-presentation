@@ -869,7 +869,7 @@ def build(width, height, samples, device="gpu"):
 def encode(frames: Path, wav: Path, out: Path) -> None:
     ffmpeg = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", str(FPS), "-pattern_type", "glob",
-                    "-i", str(frames / "f*.png"), "-i", str(wav), "-c:v", "libx264", "-crf", "16",
+                    "-i", str(frames / "f*.png"), "-i", str(wav), "-c:v", "libx264", "-crf", "24",
                     "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     "-movflags", "+faststart", str(out)], check=True)
     print(out)

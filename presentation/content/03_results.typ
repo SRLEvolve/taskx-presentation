@@ -40,7 +40,7 @@
   // a card at each click burst and the flash lands on the clip's reveal hit. Holds the last frame.
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/case_opening/case_opening.mp4"),
-    placeholder: image("../figures/case_opening/poster.png", width: 100%, height: 100%, fit: "contain"),
+    placeholder: image("../figures/case_opening/poster.jpg", width: 100%, height: 100%, fit: "contain"),
     controls: false,
     autoplay: true,
     loop: false,
@@ -54,7 +54,7 @@
 // 3af4 pulls the rod through in 4.6 s (ORCA: 0.33 of the way); on G2 Sphere it peaks at 0.85 (ORCA 0.86).
 #let rollout(name) = media(
   path("../figures/videos/" + name + ".mp4"),
-  placeholder: image("../figures/videos/" + name + "_poster.png"),
+  placeholder: image("../figures/videos/" + name + "_poster.jpg"),
   controls: false,
   width: 100%,
   aspect-ratio: 16 / 9,
