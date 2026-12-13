@@ -25,10 +25,10 @@
     let img = image("figures/lineage/lineage_cover.png", width: w)
     context box(width: w, {
       img
-      // The last hand in drifting fog: a looping GIF of the fourth slot (scripts/fog_cover.py), laid over it.
+      // The last hand in drifting fog: a looping video of the fourth slot (scripts/fog_cover.py), laid over it.
       place(top + left, dx: 3 * w / 4, media(
-        path("figures/lineage/lineage_cover_fog.gif"),
-        placeholder: image("figures/lineage/lineage_cover_fog_poster.png", width: w / 4),
+        path("figures/lineage/lineage_cover_fog.mp4"),
+        placeholder: image("figures/lineage/lineage_cover_fog_poster.jpg", width: w / 4),
         controls: false,
         autoplay: true,
         loop: true,

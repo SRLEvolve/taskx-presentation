@@ -1,16 +1,16 @@
 # /// script
 # dependencies = ["numpy", "pillow", "scipy"]
 # ///
-"""Fog over the last (full-render) hand of the cover, as a seamless looping GIF.
+"""Fog over the last (full-render) hand of the cover, as a seamless looping video (MP4, or GIF by extension).
 
 Cuts the fourth slot out of figures/lineage/lineage_cover.png and shrouds it: thick fog
 that churns in place, the hand blurred more where the fog is thick, and a few sparkles
 that twinkle around it. The fog is a noise field that is periodic in time (filtered white
 noise on a 3D grid, x/y/t, wrapped by the FFT) and each sparkle twinkles a whole number
 of times per loop, so the last frame runs straight into the first one. The result is put on the
-slide's black background (GIF has no soft alpha).
+slide's black background (neither format has soft alpha here).
 
-    uv run scripts/fog_cover.py figures/lineage/lineage_cover_fog.gif
+    uv run scripts/fog_cover.py figures/lineage/lineage_cover_fog.mp4
 """
 
 import argparse
@@ -130,14 +130,15 @@ def main():
             Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).save(tmp / f"f{t:04d}.png")
 
         a.out.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", str(tmp / "f%04d.png"),
-             "-filter_complex",
-             "[0]split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a",
-             "-loop", "0", str(a.out)],
-            check=True,
-        )
-        Image.open(tmp / "f0000.png").save(a.out.with_name(a.out.stem + "_poster.png"))
+        if a.out.suffix == ".gif":
+            enc = ["-filter_complex",
+                   "[0]split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a",
+                   "-loop", "0"]
+        else:  # .mp4, what the slide uses: about 15x smaller than the GIF, keeps the fog grain, no dithering
+            enc = ["-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", str(tmp / "f%04d.png"),
+                        *enc, str(a.out)], check=True)
+        Image.open(tmp / "f0000.png").convert("RGB").save(a.out.with_name(a.out.stem + "_poster.jpg"), quality=88)
     finally:
         shutil.rmtree(tmp)
     print(a.out, f"{a.out.stat().st_size / 1e6:.1f} MB", f"{W}x{H}", f"{T} frames @ {a.fps} fps")

@@ -77,13 +77,13 @@ M-series GPU.
 
 ## `fog_cover.py`: the cover's last hand in fog
 
-Cuts the fourth slot (the full render) out of `lineage_cover.png` and shrouds it, as a looping GIF on black,
-`figures/lineage/lineage_cover_fog.gif` (plus `_poster.png`, its first frame, for PDF viewers): fog spread over the slot that churns
+Cuts the fourth slot (the full render) out of `lineage_cover.png` and shrouds it, as a looping video on black,
+`figures/lineage/lineage_cover_fog.mp4` (plus `_poster.jpg`, its first frame, for PDF viewers): fog spread over the slot that churns
 in place (no wind), the hand blurred more where the fog is thick, and small sparkles that twinkle around it. The
 slide lays it over that slot. The fog is noise that is periodic in time and each sparkle twinkles a whole number of
-times per loop, so the loop has no seam. Run `uv run scripts/fog_cover.py figures/lineage/lineage_cover_fog.gif` from
+times per loop, so the loop has no seam. Run `uv run scripts/fog_cover.py figures/lineage/lineage_cover_fog.mp4` from
 `presentation/` (about 30 s); the options are `--density`, `--blur`, `--sparkles`, `--sparkle`, `--frames`, `--fps`,
-`--width` and `--seed`.
+`--width` and `--seed`. A `.gif` output name still writes a GIF, but it is about 30 times larger.
 
 ## `policy_rollout.py`: video of a trained policy
 
