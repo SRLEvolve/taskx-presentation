@@ -28,10 +28,10 @@ KIDS = [["e5a3", "ebef", "2cdc", "17fa"],   # r k f r
 
 def uri(name: str, tmp: Path) -> str:
     src = FIG / "built_hand" / "orca_trim.png" if name == "orca" else FIG / "best_hands" / "renders" / f"{name}.png"
-    out = tmp / f"{name}.png"
+    out = tmp / f"{name}.webp"   # WebP: ~5x smaller than PNG in the page
     subprocess.run(["magick", str(src), "-trim", "+repage", "-resize", "160x160", "-gravity", "center",
-                    "-background", "none", "-extent", "176x176", str(out)], check=True)
-    return "data:image/png;base64," + base64.b64encode(out.read_bytes()).decode()
+                    "-background", "none", "-extent", "176x176", "-quality", "85", str(out)], check=True)
+    return "data:image/webp;base64," + base64.b64encode(out.read_bytes()).decode()
 
 
 def main() -> None:

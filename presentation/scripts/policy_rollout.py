@@ -138,7 +138,7 @@ def main() -> None:
         ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     ff = subprocess.Popen(
         [ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{a.width}x{a.height}",
-         "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "slow",
+         "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow",
          "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
 
     def frame(step, done):

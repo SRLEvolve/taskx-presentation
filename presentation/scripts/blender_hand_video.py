@@ -421,7 +421,7 @@ def encode(frames: Path, out: Path, fps: float) -> None:
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", f"{fps:g}", "-pattern_type", "glob",
                     "-i", str(frames / "f*.png"), "-filter_complex",
                     f"color=black:s=16x16:r={fps:g}[bg];[bg][0:v]scale2ref[bg][fg];[bg][fg]overlay=shortest=1,setsar=1,format=yuv420p",
-                    "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", str(out)],
+                    "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-movflags", "+faststart", str(out)],
                    check=True)
     print(out)
 

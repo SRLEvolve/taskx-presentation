@@ -43,7 +43,7 @@
         // b1f7 turning (blender_hand_video.py turntable of figures/lineage/cad/b1f7, 8 s, 720 px, as the best hands)
         #media(
           path("../figures/design/b1f7_turntable.mp4"),
-          placeholder: image("../figures/design/b1f7_turntable_poster.png", height: 8.5cm),
+          placeholder: image("../figures/design/b1f7_turntable_poster.jpg", height: 8.5cm),
           controls: false,
           autoplay: true, // turns as soon as it appears
           loop: true,
@@ -77,7 +77,7 @@
     path("../figures/evolve_loop/index.html"),
     name: "evolve_loop.html", // both HTML figures are index.html; presio needs distinct attachment names
     assets: (path("../figures/evolve_loop/Inter-Regular.ttf"), path("../figures/evolve_loop/Inter-SemiBold.ttf")),
-    placeholder: image("../figures/evolve_loop/poster.png", width: 100%, height: 100%, fit: "contain"),
+    placeholder: image("../figures/evolve_loop/poster.jpg", width: 100%, height: 100%, fit: "contain"),
     controls: false,
     duration: 78, // three scripted generations of 26 s each (SLOW = 2.5 in the page), then it repeats
     loop: true,
@@ -96,7 +96,7 @@
   #block(height: 1fr, width: 100%, layout(size => media(
     path("../figures/design_tree/index.html"),
     assets: (path("../figures/design_tree/Inter-Regular.ttf"), path("../figures/design_tree/Inter-SemiBold.ttf")),
-    placeholder: image("../figures/design_tree/poster.png", width: 100%, height: 100%, fit: "contain"),
+    placeholder: image("../figures/design_tree/poster.jpg", width: 100%, height: 100%, fit: "contain"),
     controls: false,
     duration: 5, // the tree finishes growing at about 4.5 s
     loop: false, // stop on the grown tree

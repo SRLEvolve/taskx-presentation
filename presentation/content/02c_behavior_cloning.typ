@@ -52,7 +52,7 @@
     head([Astra], [5 min], [to write the controller]),
     grid.cell(colspan: 2, media(
       path("../figures/behavior_cloning/pinch_ppo_vs_astra.mp4"),
-      placeholder: image("../figures/behavior_cloning/pinch_ppo_vs_astra_poster.png"),
+      placeholder: image("../figures/behavior_cloning/pinch_ppo_vs_astra_poster.jpg"),
       controls: false,
       loop: false,
       width: 100%,

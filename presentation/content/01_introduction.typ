@@ -144,11 +144,11 @@
       path("../figures/task_intro/Inter-Regular.ttf"),
       path("../figures/task_intro/Inter-SemiBold.ttf"),
       path("../figures/videos/orca_turntable.mp4"),
-      path("../figures/videos/orca_turntable_poster.png"),
+      path("../figures/videos/orca_turntable_poster.jpg"),
       path("../figures/videos/b1f7_turntable.mp4"), // the blurred hand behind the "?", same turntable animation as ORCA
-      path("../figures/videos/b1f7_turntable_poster.png"),
+      path("../figures/videos/b1f7_turntable_poster.jpg"),
     ),
-    placeholder: image("../figures/task_intro/poster.png", width: 100%, height: 100%, fit: "contain"),
+    placeholder: image("../figures/task_intro/poster.jpg", width: 100%, height: 100%, fit: "contain"),
     controls: false,
     autoplay: true, // starts with the slide
     duration: 60, // ORCA turns once (12 s), moves left, arrow and "?" by ~14 s; then both keep turning
@@ -313,7 +313,7 @@
 // TODO(Ben/Patrik): camera that pans around the hand during the rollout; the story: PPO with ORCA fails here.
 #let rollout(name) = media(
   path("../figures/videos/" + name + ".mp4"),
-  placeholder: image("../figures/videos/" + name + "_poster.png"),
+  placeholder: image("../figures/videos/" + name + "_poster.jpg"),
   controls: false,
   width: 100%,
   aspect-ratio: 16 / 9,

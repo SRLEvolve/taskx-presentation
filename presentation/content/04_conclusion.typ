@@ -33,11 +33,11 @@
     assets: (
       path("../figures/outlook/Inter-Regular.ttf"),
       path("../figures/outlook/Inter-SemiBold.ttf"),
-      path("../figures/outlook/orca.png"),
+      path("../figures/outlook/orca.jpg"),
       path("../figures/outlook/surf_edna.jpg"),
       path("../figures/outlook/orbit.jpg"),
     ),
-    placeholder: image("../figures/outlook/poster.png", width: 100%, height: 100%, fit: "contain"),
+    placeholder: image("../figures/outlook/poster.jpg", width: 100%, height: 100%, fit: "contain"),
     controls: false,
     autoplay: true,
     duration: 9,

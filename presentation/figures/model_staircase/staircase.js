@@ -3,10 +3,10 @@ const DATA = {
   // valid = physically valid proposals (build + collision checks, readable proposals; offline sample, standard prompt)
   models: [
     { name: "GLM 5.3",   score: null, valid: 0.00, hand: null },                  // 20261109-*: no child ever finished
-    { name: "Sol",       score: 1.25, valid: 0.80, hand: "hand_sol.png" },        // 20261113-2027 (gpt-6.1-sol), best a1e2 1.250; valid: gpt-6.2-sol, 45/56
-    { name: "Astra 6",   score: 1.89, valid: 0.81, hand: "hand_astra6.png" },     // 20261208-0926, best 2214 1.893; valid 13/16
+    { name: "Sol",       score: 1.25, valid: 0.80, hand: "hand_sol.webp" },        // 20261113-2027 (gpt-6.1-sol), best a1e2 1.250; valid: gpt-6.2-sol, 45/56
+    { name: "Astra 6",   score: 1.89, valid: 0.81, hand: "hand_astra6.webp" },     // 20261208-0926, best 2214 1.893; valid 13/16
     // TODO: 2.22 (3af4) for now; update the Astra 6.3 score and hand once all runs of 20261211-2228 are in.
-    { name: "Astra 6.3", score: 2.22, valid: 0.96, hand: "hand_astra63.png", hi: true }, // 20261211-2228, 3af4 2.223 (chosen by the user; 9bd3 2.285 is higher); valid 27/28
+    { name: "Astra 6.3", score: 2.22, valid: 0.96, hand: "hand_astra63.webp", hi: true }, // 20261211-2228, 3af4 2.223 (chosen by the user; 9bd3 2.285 is higher); valid 27/28
   ],
   next: true,
 };

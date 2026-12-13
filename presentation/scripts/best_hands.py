@@ -102,7 +102,11 @@ def main(argv=None) -> None:
                 small.parent.mkdir(exist_ok=True)
                 subprocess.run(["magick", str(png), "-resize", "256x256", str(small)], check=True)
             png = small
-        img = base64.b64encode(png.read_bytes()).decode()
+        webp = (a.out / "renders_webp" / png.name).with_suffix(".webp")   # WebP in the page: ~5x smaller than PNG
+        if not webp.exists() or webp.stat().st_mtime < png.stat().st_mtime:
+            webp.parent.mkdir(exist_ok=True)
+            subprocess.run(["magick", str(png), "-quality", "85", str(webp)], check=True)
+        img = base64.b64encode(webp.read_bytes()).decode()
         video = f"{h['short']}_turntable.mp4"  # next to index.html: blender_hand_video.py, see scripts/README.md
         page.append({k: h[k] for k in ("id", "short", "model", "generation", "vs_orca", "tasks")}
                     | {"img": img, "video": video if (a.out / video).exists() else None,

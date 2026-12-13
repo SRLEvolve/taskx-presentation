@@ -17,7 +17,7 @@
     path("../figures/speedup/index.html"),
     name: "speedup.html", // the HTML figures are all index.html; presio needs distinct attachment names
     assets: (path("../figures/speedup/Inter-Regular.ttf"), path("../figures/speedup/Inter-SemiBold.ttf")),
-    placeholder: image("../figures/speedup/poster.png", width: 100%, height: 100%, fit: "contain"),
+    placeholder: image("../figures/speedup/poster.jpg", width: 100%, height: 100%, fit: "contain"),
     controls: false,
     duration: 4, // all bars grow together (ease-out), then the callout fades in; done by about 3.8 s
     loop: false, // hold the final frame

@@ -1,5 +1,14 @@
 # Scripts
 
+**File sizes (keep the PDF small).** The PDF carries every video, animation and still, so their size is what the
+audience downloads.
+- Posters (the PDF placeholder stills) are JPEG. After making a new `*poster*.png` as described below, run
+  `python3 scripts/posters_to_jpg.py <file>.png`, which writes the `.jpg` next to it and removes the PNG.
+- Videos use `-crf 24 -an -movflags +faststart`, at most the size they are shown (about 1600 px wide full-slide).
+- Images inside animation pages are WebP (or JPEG without transparency), scaled to their size on the slide.
+- The `Inter-*.ttf` next to the animations are Latin subsets (about 70 KB). Using a character outside them
+  (e.g. Greek) needs a new subset from `template/fonts` with `pyftsubset`.
+
 ## `hand_turntable.py`: looping turntable video of a hand
 
 The camera turns once around the hand while the hand plays a fixed, scripted movement: a finger wave from the little finger to the thumb, then a fist, then a spread, then back to rest. Every motion is periodic over one loop, so the last frame runs straight into the first. The background is black (not transparent), and dark parts are drawn light grey so the hand is visible on the slides.
@@ -407,7 +416,7 @@ of 1988) equals the slide's column gutter; the empty top 60 px of both clips are
 V=taskx-presentation/presentation/figures/videos; B=taskx-presentation/presentation/figures/behavior_cloning
 ffmpeg -i $V/h5_pinch_rollout.mp4 -i $V/h5_pinch_teacher.mp4 -filter_complex \
   "[0:v]scale=960:540,crop=960:480:0:60,pad=1028:480:0:0:black[a];[1:v]scale=960:540,crop=960:480:0:60,tpad=stop_mode=clone:stop_duration=1.52[b];[a][b]hstack=inputs=2,fps=25[v]" \
-  -map "[v]" -an -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -movflags +faststart $B/pinch_ppo_vs_astra.mp4
+  -map "[v]" -an -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -movflags +faststart $B/pinch_ppo_vs_astra.mp4
 ffmpeg -ss 19.6 -i $B/pinch_ppo_vs_astra.mp4 -frames:v 1 $B/pinch_ppo_vs_astra_poster.png
 ```
 
@@ -446,9 +455,9 @@ the rails, spinner lobes, bolt head, peg in the notches); the look-at point is s
 The slide swaps the evolution loop's Train step, one click per page: `step0.html` (PPO) … `step3.html` (LLM
 controller), `step4.html` (the PPO vs Astra Pinch video, large), `step5.html` … `step8.html` (the video's last
 frame, blurred; the evolved hand large with one more blue link and label per click). Each page starts on the previous page's end state and
-animates to its own; the shared logic and the numbers are in `swap.js`, the look in `style.css`. `poster<k>.png` (the
+animates to its own; the shared logic and the numbers are in `swap.js`, the look in `style.css`. `poster<k>.jpg` (the
 PDF placeholders) are the pages opened with `?end`, screenshotted at 3200 × 1380 with a headless Chrome;
-`pinch.mp4` / `pinch_poster.png` are copies of `figures/behavior_cloning/pinch_ppo_vs_astra*`.
+`pinch.mp4` / `pinch_poster.jpg` are copies of `figures/behavior_cloning/pinch_ppo_vs_astra*`.
 `hand16.webp` … `hand12.webp` (clicks 5–9; RGBA, alpha from brightness, so they sit on the blurred video) are built by `scripts/train_swap_hands.py`
 from Patrik's Blender renders in `figures/bc_lineage/still.webp`: the 16-motor hand `tree_93f4` plus the blue links of
 the single-change renders `ring0`, `little0`, `fixed` and `pair0`. The last two come from the 13-motor geometry, so

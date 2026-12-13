@@ -36,10 +36,10 @@
         path("../figures/train_swap/step" + str(k) + ".html"),
         name: "train_swap_" + str(k) + ".html",
         assets: if k < 4 { shared } else {
-          (..shared, path(if k == 4 { "../figures/train_swap/pinch.mp4" } else { "../figures/train_swap/pinch_poster.png" }),
-           ..range(12, 17).map(n => path("../figures/train_swap/hand" + str(n) + ".webp")))
+          (..shared, path(if k == 4 { "../figures/train_swap/pinch.mp4" } else { "../figures/train_swap/pinch_poster.jpg" }),
+           ..range(16 - calc.max(0, k - 4), 17).filter(n => k >= 5).map(n => path("../figures/train_swap/hand" + str(n) + ".webp")))
         },
-        placeholder: image("../figures/train_swap/poster" + str(k) + ".png", width: 100%, height: 100%, fit: "contain"),
+        placeholder: image("../figures/train_swap/poster" + str(k) + ".jpg", width: 100%, height: 100%, fit: "contain"),
         controls: false,
         autoplay: true,
         duration: if k == 4 { 21 } else { 1.5 },  // 4: the Pinch video; 5-8: one blue link per click

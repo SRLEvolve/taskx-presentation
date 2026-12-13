@@ -164,4 +164,4 @@ if (END || AT !== null) {
 } else if (STEP === 4) setTimeout(() => vid.play(), 800);
 // the video's last frame stands in for it at the end of click 5 and on the hand clicks after it
 if (STEP > 4 || (STEP === 4 && END)) {
-  const im = document.createElement("img"); im.src = "pinch_poster.png"; im.id = "vid"; vid.replaceWith(im); }
+  const im = document.createElement("img"); im.src = "pinch_poster.jpg"; im.id = "vid"; vid.replaceWith(im); }

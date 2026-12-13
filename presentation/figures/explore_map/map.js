@@ -10,7 +10,7 @@ const W = 1600, H = 820;
 const cv = document.getElementById("c"), cx = cv.getContext("2d");
 let K = 1, OX = 0, OY = 0;
 function resize() {
-  const dpr = window.devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   K = Math.min(w / W, h / H) * dpr; OX = (cv.width - W * K) / 2; OY = (cv.height - H * K) / 2;
 }
@@ -68,10 +68,11 @@ function img(im, c, h, a) {   // image centred at c, h px tall
 // more dots -> fainter and smaller, so the cloud keeps the same overall brightness (2,700 dots: alpha .24, radius 1.6)
 const NC = DATA.corpus.length, C_ALPHA = .24 * Math.min(1, Math.pow(2700 / NC, .45)), C_R = NC > 2700 ? 1.25 : 1.6;
 function drawCorpus(u, a = 1) {
+  let last = -1;   // fillStyle only when the alpha changes: once the cloud is in, all 40k dots share one
   DATA.corpus.forEach(([x, y]) => {
     const r = Math.hypot(x, y) / 16, f = seg(u, r * .75, r * .75 + .25) * C_ALPHA * a;
     if (f <= 0) return;
-    if (NC > 2700) { const p = P(x, y); cx.fillStyle = `rgba(255,255,255,${f})`; cx.fillRect(p[0] - C_R, p[1] - C_R, 2 * C_R, 2 * C_R); }   // cheap for 40k
+    if (NC > 2700) { const p = P(x, y); if (f !== last) { cx.fillStyle = `rgba(255,255,255,${f})`; last = f; } cx.fillRect(p[0] - C_R, p[1] - C_R, 2 * C_R, 2 * C_R); }   // cheap for 40k
     else dot(P(x, y), C_R, `rgba(255,255,255,${f})`);
   });
 }
@@ -85,8 +86,8 @@ function drawOrca(a, label = 1) {
 // them when another encoder puts the dots elsewhere, so no leader line crosses the map
 const PICS = DATA.pics || { orca: [1300, 190], 252893: [1300, 590], 37147: [300, 620], 299394: [300, 330] };
 const slot = k => ({ at: PICS[k], vec: PICS[k][0] > 800 ? 180 : -180 });
-const HANDS = [{ src: "hand_orca.png", x: 0, y: 0, d: 0, z: DATA.orca_z, ...slot("orca") }].concat(
-  DATA.hands.map(h => ({ src: `hand_${h.idx}.png`, x: h.x, y: h.y, d: h.d, z: h.z, ...slot(h.idx) })));
+const HANDS = [{ src: "hand_orca.webp", x: 0, y: 0, d: 0, z: DATA.orca_z, ...slot("orca") }].concat(
+  DATA.hands.map(h => ({ src: `hand_${h.idx}.webp`, x: h.x, y: h.y, d: h.d, z: h.z, ...slot(h.idx) })));
 HANDS.forEach(h => { h.img = new Image(); h.img.src = h.src; });
 function drawHand(h, u, a = 1) {   // u: 0..1 build-up (dot, line, picture, vector)
   if (u <= 0 || a <= 0) return;

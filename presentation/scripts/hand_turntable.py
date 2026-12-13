@@ -296,7 +296,7 @@ def main() -> None:
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{a.width}x{a.height}", "-r", str(a.fps), "-i", "-",
-         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "slow",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow",
          "-movflags", "+faststart", str(a.out)], stdin=subprocess.PIPE)
     for k in range(n):                                   # frame n would equal frame 0: the loop is seamless
         phase = k / n
