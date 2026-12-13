@@ -104,14 +104,14 @@ python -I taskx-presentation/presentation/scripts/design_tree_radial.py evolve/r
 
 ## The hand we built (`figures/built_hand/`)
 
-ORCA (the replica seed `cdf3`) and the built hand `ea05` for the "The hand we built" slide: the same still as the best
+ORCA (the replica seed `cdf3`), the step in between (`d774`, the campaign's seed) and the built hand `ea05` for the "The hand we built" slide: the same still as the best
 hands, larger, then trimmed:
 
 ```sh
 P=taskx-presentation/presentation; D=$P/figures/built_hand; S=$P/scripts/blender_hand_video.py
 (cd evolve && uv run python -m evolve.design.build.cad results/design_tree/specs/20261116-orca_replica-seed-cdf3.json -o ../$D/cad/orca)
-# ea05: results/design_tree/specs/20261210-1957-g1s1c0-ea05.json -> $D/cad/ea05, same way
-for h in orca ea05; do
+# d774: results/design_tree/specs/20261210-orca_replica-seed-d774.json, ea05: ...-1957-g1s1c0-ea05.json, same way
+for h in orca d774 ea05; do
   evolve/.venv/bin/python -I $S turntable $D/cad/$h $D/obj/tt_$h --still --seconds 24 --fps 24
   blender -b -P $S -- render $D/obj/tt_$h $PWD/$D/obj/still_$h.mp4 --width 1200 --height 1200 --samples 64 --frames 0:1
   magick $D/obj/still_$h.frames/f00000.png -trim +repage -bordercolor none -border 20 $D/${h}_trim.png
