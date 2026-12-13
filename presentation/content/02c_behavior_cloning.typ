@@ -1,6 +1,7 @@
-// LLM as teacher: behaviour cloning. Included from slides.typ, after the demo, as section 04 "What's next".
+// LLM as teacher: behaviour cloning. Included from slides.typ at the end of the appendix (backup slides).
 // TODO(Oliver): Oliver takes over Patrik's slides here (decided 2026-12-13); Patrik's video stays out for now.
-// OWNER: Patrik. Can move to the backup slides if the talk runs long (decided in the call: keep it for now).
+// OWNER: Patrik. Moved to the backup slides on 13 Dec for time; the talk keeps one column on the slide "Other ways to
+// score a hand" (03e_other_approaches.typ).
 // Three slides: (1) the pinch task with PPO and with a controller Astra wrote; its first line also states the
 // limitation, so 04b_limitations.typ holds no slide; (2) how such a controller becomes a score for the hand
 // (drawing: figures/behavior_cloning/pipeline.typ); (3) the evolution tree run with it: 16 to 12 motors, "when
@@ -12,8 +13,6 @@
 #import "../template/template.typ": *
 #import "../figures/behavior_cloning/pipeline.typ": pipeline
 
-// Opens its own section after the results and the demo: what we tried beyond PPO.
-#section-slide[04][What's next]
 
 #let blue = rgb("#3d9bff")
 #let green = rgb("#2fd14a")

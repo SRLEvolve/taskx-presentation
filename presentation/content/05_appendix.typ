@@ -22,3 +22,43 @@
     Show of the specialist here if there is time
   ]
 ]
+
+// OWNER: Oliver. The agents started naming their hands, unprompted. Origin (8 Dec, campaign 20261208-0926, agent
+// evolver-20261208-1828-g4s1c1-6f45, events lines 27-30): a pose-only proposal was refused ("patch must be a non-empty
+// RFC 6902 operation list"), so the agent replaced the spec's name instead (orca_index_first_transfer). Coined names
+// start with Astra 6.3 (campaign 20261211-2228-orca_replica_astra_6_3_n, agent evolver-20261211-2252-g1s1c3-0792,
+// reasoning line 82 "Positioning the Sidewinder linkage", proposal line 86 name -> sidewinder). Hand pictures: cropped
+// from that design's 3_eval/t0_static/renders/hand_sheet.png. Write-up: outputs/evolve-naming/ in the rwr workspace.
+// TODO(Oliver): add more of the reasoning (the reasoning-summary lines around the naming). Pick them by hand: the raw
+// reasoning is sometimes gibberish, so do not paste it unedited.
+#slide[
+  = The agents started naming their hands
+
+  #speaker-notes("Nobody asked for names. It started as a workaround: an agent wanted to submit a change that touched no part of the hand, the pipeline refused an empty change, so it replaced the hand's name instead. Names stayed boring, orca_xhand_ulnar_pair, until Astra 6.3. Its first creative agent wrote 'Positioning the Sidewinder linkage' and renamed its hand sidewinder. Every hand after that got a name like this.")
+
+  #grid(
+    columns: (auto, 1fr),
+    column-gutter: 1.5cm,
+    align: horizon,
+    grid(
+      columns: 3,
+      column-gutter: 0.3cm,
+      align: center + horizon,
+      image("../figures/naming/sidewinder_parent.png", height: 6cm),
+      text(size: 1.4em, fill: muted)[→],
+      image("../figures/naming/sidewinder.png", height: 6cm),
+      text(size: 0.7em, fill: muted)[ORCA], [], text(size: 0.7em, weight: "bold")[Sidewinder],
+    ),
+    {
+      text(size: 1.25em, weight: "bold")[Sidewinder · Keelshoe · Davit · Hayfork · Swingpocket]
+      v(1.2em)
+      text(size: 0.7em, fill: muted)[How it started]
+      linebreak()
+      [An empty change was refused, so the agent replaced the hand's name instead]
+      v(0.8em)
+      text(size: 0.7em, fill: muted)[Then Astra 6.3]
+      linebreak()
+      ["Positioning the Sidewinder linkage" → every hand got a name]
+    },
+  )
+]

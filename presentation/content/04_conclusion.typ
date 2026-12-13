@@ -2,7 +2,7 @@
 // OWNER: Ben (conclusion), Klaus (outlook: the reusable pipeline), Patrik (limitations, own file).
 #import "../template/template.typ": *
 
-#section-slide[05][Conclusion]
+#section-slide[04][Conclusion]
 
 #include "04b_limitations.typ"
 

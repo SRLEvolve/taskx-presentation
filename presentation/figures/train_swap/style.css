@@ -1,0 +1,33 @@
+@font-face { font-family: Inter; src: url("Inter-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: Inter; src: url("Inter-SemiBold.ttf"); font-weight: 600; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1600px; height: 690px; transform-origin: 0 0; color: #fff;
+         font: 400 24px/1.3 Inter, sans-serif; }
+.layer { position: absolute; inset: 0; }
+.lbl { position: absolute; white-space: nowrap; color: #969696; }
+.lbl b { display: block; font-weight: 600; font-size: 32px; }
+.lbl.slot { color: #fff; } .lbl.slot b { font-size: 36px; } .lbl.slot span { color: #cfcfcf; font-size: 23px; }
+.row { position: absolute; }
+.row > b { font-weight: 600; font-size: 32px; display: block; margin-bottom: 8px; }
+.bar { display: flex; align-items: center; gap: 16px; height: 22px; }
+.bar i { display: block; height: 22px; border-radius: 3px; transform-origin: left center; }
+.bar em { font-style: normal; color: #969696; font-size: 22px; }
+.row p, .prob { margin: 8px 0 0; font-size: 24px; color: #e6e6e6; display: flex; align-items: center; gap: 12px; }
+.row s, .prob s { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+.big #vid { position: absolute; left: 0; top: 30px; width: 1600px; height: 386px; object-fit: cover; }
+.big .cap { position: absolute; left: 0; top: 428px; width: 1600px; display: flex; font-size: 28px; color: #969696; }
+.big .cap span { flex: 1; } .big .cap span + span { padding-left: 27px; } .big .cap b { color: #fff; font-weight: 600; margin-right: 8px; }
+.big .cap em { font-style: normal; font-weight: 600; }
+.big .catch { position: absolute; left: 0; top: 520px; margin: 0; font-size: 30px; color: #bdbdbd;
+              display: flex; align-items: center; gap: 12px; }
+.big .catch s { display: inline-block; width: 16px; height: 16px; border-radius: 50%; }
+.big .hand { position: absolute; transform-origin: 50% 60%; }
+.big .hand img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.big .hand img + img { opacity: 0; }
+.big .cnt b { color: #fff; font-weight: 600; }
+.big .cnt { position: absolute; left: 550px; width: 800px; top: 606px; font-size: 36px; color: #c4c4c4; }
+.big .cnt span { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+.big .cnt em { font-style: normal; font-weight: 600; }
+.big .call { position: absolute; white-space: nowrap; }
+.big .call b { display: block; font-weight: 600; font-size: 36px; }
+.big .call span { display: block; font-size: 26px; color: #bcbcbc; }

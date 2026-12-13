@@ -59,7 +59,7 @@
 #include "content/03b_model_comparison.typ" // Oliver
 #include "content/03c_best_lineage.typ" // Ben
 #include "content/03d_demo.typ" // Nelson, Andreas
-#include "content/02c_behavior_cloning.typ" // Patrik (TODO(Oliver): Oliver takes these over): section 04 "What's next" (behaviour cloning)
+#include "content/03e_other_approaches.typ" // Oliver: other ways to score a hand (BC, MPPI, world model, screen)
 #include "content/04_conclusion.typ" // Ben, Klaus; limitations (04b) Patrik
 
 #slide[
@@ -70,3 +70,4 @@
 
 // TODO: add a slide with the craziest hands 3x3 grid and rollouts on interesting tasks
 #include "content/05_appendix.typ" // backup slides (demo backup: Nelson, Andreas)
+#include "content/02c_behavior_cloning.typ" // Patrik: behaviour cloning, backup slides after the appendix

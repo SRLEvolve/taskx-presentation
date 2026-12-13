@@ -232,6 +232,27 @@ python -I explore_map.py $I out    # out/data.js, out/data.json, out/specs/<idx>
 scp 'srl-nvidia:<dir>/out/{data.js,data.json}' taskx-presentation/presentation/figures/explore_map/
 ```
 
+The grey dots are training-split hands (since 2026-12-13; before, test-split): `idea2/vae_v2/encode_map.py` encodes
+40k training hands, the campaign designs and the three slide-A hands (held-out test hands, found by part and seed), and
+stores the per-part training counts that `map.js` prints as the caption in the bottom right. The slides use the v2 VAE
+(`vae_runs/final_abde_v2_l64_g20/s0`, trained on 2.03M hands: generators A, B, D and E). The dots are 20,000 of a uniform
+400k sample of its training set (`map_latents_train_400k.npz`), drawn with the dense middle thinned: the map is cut into
+0.5-unit cells and each hand is drawn with weight 1/sqrt(hands in its cell), so the density shown is about the square
+root of the real one (`--even 0.5 --flatten 0.5`; `--flatten 1` spreads them evenly, which lets a few far outliers fill
+the slide). Distances stay exact; only which hands are drawn changes. map.js makes the dots fainter and smaller as their
+number grows; the caption, like the citation, is drawn only in the `?static` poster (the PDF).
+`--pics` moves the slide-A pictures to where the v2 dots are, so no leader line crosses the map:
+
+```sh
+python -I explore_map.py $I out --latents $I/campaign_map_v2/train_dots/map_latents_train_400k.npz \
+  --table $I/campaign_map_v2/camps_table.json --data $I/vae_data/data_abde_v2 --parts 0,1,4,5 \
+  --n-corpus 20000 --even 0.5 --flatten 0.5 \
+  --pics '{"orca": [300, 230], "252893": [300, 600], "37147": [1300, 190], "299394": [1300, 580]}'
+```
+
+The v1 VAE (567k hands, A, B, C, D) with training dots: `--latents $I/campaign_map_train/map_latents_train.npz`. With no
+options the script rebuilds the original v1 test-split map.
+
 The slide-A hands are `HANDS` in the script (indices into `vae_data/data_abcd`), picked from a contact sheet of near,
 middle and far candidates. `hand_orca.png` is a CAD render. `hand_252893.png`, `hand_37147.png` and `hand_299394.png`
 are CAD renders in the cover's style (rendered on Brev on 2026-12-13, cropped to their outline with a 20 px margin).
@@ -350,3 +371,19 @@ Typst, with no script. `sphere.png` is the frame at 2.55 s of `figures/videos/g2
 **`bc_lineage_render.py`** renders the assets of `figures/bc_lineage/`, an animation of the 16-to-12-motor path.
 **That animation is not in the deck** (Patrik would not include it; see `figures/bc_lineage/README.md` for why and
 for the commands).
+
+## "What else we tried" (`figures/train_swap/`)
+
+The slide swaps the evolution loop's Train step, one click per page: `step0.html` (PPO) … `step3.html` (LLM
+controller), `step4.html` (the PPO vs Astra Pinch video, large), `step5.html` … `step8.html` (the video's last
+frame, blurred; the evolved hand large with one more blue link and label per click). Each page starts on the previous page's end state and
+animates to its own; the shared logic and the numbers are in `swap.js`, the look in `style.css`. `poster<k>.png` (the
+PDF placeholders) are the pages opened with `?end`, screenshotted at 3200 × 1380 with a headless Chrome;
+`pinch.mp4` / `pinch_poster.png` are copies of `figures/behavior_cloning/pinch_ppo_vs_astra*`.
+`hand16.webp` … `hand12.webp` (clicks 5–9; RGBA, alpha from brightness, so they sit on the blurred video) are built by `scripts/train_swap_hands.py`
+from Patrik's Blender renders in `figures/bc_lineage/still.webp`: the 16-motor hand `tree_93f4` plus the blue links of
+the single-change renders `ring0`, `little0`, `fixed` and `pair0`. The last two come from the 13-motor geometry, so
+their links are tinted on the 16-motor hand instead (colour map fitted on the first two). Run it from
+`figures/bc_lineage/` with scipy, numpy and pillow: `python ../../scripts/train_swap_hands.py /tmp ../train_swap`.
+The callout lines (pin, elbow, label height in `swap.js` `CALLS`) come from `scripts/train_swap_routes.py`, run the
+same way: every line crosses only its own blue link, no other finger and no other line.
