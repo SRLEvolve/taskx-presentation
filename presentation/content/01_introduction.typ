@@ -260,6 +260,8 @@
 
   #v(1fr)
   // TODO: add a little color coding for the task families (V/H/C/G) in the labels, like in the previous slide.
+  // TODO: emphasise here that what we optimise for is learnability: ORCA fails these tasks because a policy can't
+  // learn them with this hand (why can't ORCA do it?), so the evolution maximises learnability.
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
