@@ -255,18 +255,21 @@
   aspect-ratio: 16 / 9,
 )
 
+// A task label with a dot in its family's colour (the colours of task-signal above).
+#let family-label(name, col) = [#box(baseline: -0.15em, circle(radius: 0.28em, fill: col)) #h(0.25em) #text(fill: col, weight: "bold", name)]
+
 #slide[
   = POMDAR
 
   #v(1fr)
-  // TODO: add a little color coding for the task families (V/H/C/G) in the labels, like in the previous slide.
   // TODO: emphasise here that what we optimise for is learnability: ORCA fails these tasks because a policy can't
   // learn them with this hand (why can't ORCA do it?), so the evolution maximises learnability.
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
     row-gutter: 0.6em,
-    [*H5 Pinch*], [#uncover("2-")[*G2 Sphere*]],
+    // Task labels in their family's colour, as on the previous slide (H horizontal, G grasping).
+    family-label("H5 Pinch", rgb("#5aa9e6")), [#uncover("2-")[#family-label("G2 Sphere", rgb("#f5b700"))]],
     rollout("h5_pinch_rollout"), only("2-")[#rollout("g2_sphere_rollout")],
   )
   #v(1fr)
