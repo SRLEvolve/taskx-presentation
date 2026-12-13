@@ -1,5 +1,5 @@
 """The "best hands" slide: the evolved hands as a grid that seems to go on (the best 16 in the middle, the rest
-around them, fading out at the edges), then the best two and the hand we built large, with their task scores and what changed.
+around them, fading out at the edges), then the best two and the hand we built large, with their task scores.
 
     python -I best_hands.py <evolve>/results/design_tree/mirror figures/best_hands [--top 90] [--max-from "GPT-6.3 Astra=1"]
 
@@ -28,12 +28,6 @@ from pathlib import Path
 
 MODELS = {"openai-codex/gpt-6.3-astra": "GPT-6.3 Astra", "openai-codex/gpt-6-astra": "GPT-6 Astra",
           "openai-codex/gpt-6.2": "GPT-6.2", "openai-codex/gpt-6.1-sol": "GPT-6.1 Sol"}
-# What changed from ORCA, two short lines under each hand shown large (the best two and the built one) (from each node's chain of proposals; the talk asked
-# for the changes to be named, since some of these hands look almost like ORCA).
-CHANGES = {"3af4": ["ring and little finger rebuilt", "as legs and feet under the palm"],
-           "ce76": ["thumb 16 mm out, turned 25° in;", "index sweeps wider"],
-           "8662": ["thumb 16 mm out, turned 25° in;", "knuckles 20 mm forward"],
-           "ea05": ["no middle finger; little finger", "turned 35°, first link 40% longer"]}
 # The hand we printed and built for the demo: the third hand shown large (no mark on the grid).
 BUILT = "ea05"
 SHORT = {"G2Sphere": "G2", "G4CylinderSmall": "G4", "C4Fidget": "C4", "H5Pinch": "H5", "V2Stick": "V2",
@@ -112,7 +106,7 @@ def main(argv=None) -> None:
         video = f"{h['short']}_turntable.mp4"  # next to index.html: blender_hand_video.py, see scripts/README.md
         page.append({k: h[k] for k in ("id", "short", "model", "generation", "vs_orca", "tasks")}
                     | {"img": img, "video": video if (a.out / video).exists() else None,
-                       "change": CHANGES.get(h["short"]), "built": h["short"] == BUILT})
+                       "built": h["short"] == BUILT})
     html = a.out / "index.html"
     text = html.read_text()
     text = re.sub(r"/\*DATA\*/.*?/\*END\*/", lambda _: "/*DATA*/" + json.dumps(page) + "/*END*/", text, flags=re.S)
