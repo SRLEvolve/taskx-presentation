@@ -3,71 +3,132 @@
 // Follows the hand sketch: task intro collage, our task (ORCA), POMDAR scenes.
 #import "../template/template.typ": *
 
-// Loose collage: items placed and tilted on the slide.
-#let tilted(body, dx, dy, width, angle) = place(
-  top + left,
-  dx: dx,
-  dy: dy,
-  rotate(angle, reflow: false, block(width: width, body)),
+// A screenshot (a post, a paper page) as a card with a thin frame, placed on the slide.
+#let card(file, width) = block(width: width, clip: true, radius: 0.25em, stroke: 0.6pt + luma(70), image(
+  "../figures/intro/" + file,
+  width: 100%,
+))
+
+// BenchCAD Vision2Code: CAD code from rendered views of a part, scored by voxel IoU, by release date.
+// Two kinds of number on the same lines (decided 2026-12-13: we trust the benchmark authors' runs):
+// - open circles: the BenchCAD paper's own runs, no tools (arXiv 2605.10865v1, 11 May 2026, Table 10, IoU column;
+//   per model the better of its thinking / no-thinking rows). o3 left out: only 5.6% of its programs ran.
+// - filled circles: vendor-reported, with a Python tool. OpenAI from its GPT-5.6 table (GPT-5.5, GPT-5.6 Sol) and
+//   its GPT-6 Astra page; Anthropic from the Claude Opus 5.5 system card (fig 8.13.2.A), which re-measures the
+//   older Claude models. OpenAI's own Astra table gives other Claude numbers (Opus 5 82.1, Fable 5.1 84.3: "3
+//   modifications to the eval"); if asked, the gap between the two kinds is partly the tool, not only the model.
+// Release dates: vendor launch posts (GPT-4o 13 May 2024, Sonnet 4.6 17 Feb, Gemini 3.1 Pro 19 Feb preview,
+// GPT-5.3 Instant 3 Mar, Opus 4.7 16 Apr 2026); the rest as before (dates: system cards / launch posts).
+// GPT-6.3 Astra (11 Dec 2026, openai.com/index/introducing-gpt-6-3-astra) has no BenchCAD score yet.
+// Each point: (label, date, score in %, label side, tools?).
+#let cad-models = (
+  (
+    name: [OpenAI],
+    color: white,
+    points: (
+      ([GPT-4o], datetime(year: 2024, month: 5, day: 13), 18.8, top, false),
+      ([GPT-5.3], datetime(year: 2026, month: 3, day: 3), 20.7, bottom, false),
+      ([GPT-5.5], datetime(year: 2026, month: 4, day: 23), 55.8, right, true),
+      ([GPT-5.6 Sol], datetime(year: 2026, month: 7, day: 9), 83.4, left, true),
+      ([*GPT-6 Astra*], datetime(year: 2026, month: 9, day: 3), 95.9, top, true),
+    ),
+  ),
+  (
+    name: [Anthropic],
+    color: rgb("#e8956b"),
+    points: (
+      ([Sonnet 4.6], datetime(year: 2026, month: 2, day: 17), 24.2, left, false),
+      ([Opus 4.7], datetime(year: 2026, month: 4, day: 16), 27.4, bottom + right, false),
+      ([Sonnet 5], datetime(year: 2026, month: 6, day: 30), 51.9, right, true),
+      ([Opus 5], datetime(year: 2026, month: 7, day: 24), 89.9, top + left, true),
+      ([Fable 5.1], datetime(year: 2026, month: 9, day: 1), 92.6, right + bottom, true),
+      ([Opus 5.5], datetime(year: 2026, month: 9, day: 22), 96.2, right, true),
+    ),
+  ),
+  (
+    name: [Google],
+    color: rgb("#5aa9e6"),
+    points: ((
+      [Gemini 3.1 Pro],
+      datetime(year: 2026, month: 2, day: 19),
+      27.9,
+      top + left,
+      false,
+    ),),
+  ),
 )
 
-// A paper: a screenshot of its first page (title and authors, cropped from the arXiv PDF) with a
-// dark tag below it carrying the one number we quote.
-#let paper(file, note) = stack(
-  block(
+// x axis with a break: 2026 is to scale (days since 1 Jan 2026); GPT-4o (2024) sits left of the break.
+#let cad-x(d) = if d.year() < 2026 { -70 } else { (d - datetime(year: 2026, month: 1, day: 1)).days() }
+
+#let cad-scaling() = {
+  import "@preview/lilaq:0.5.0" as lq
+  show: lq.theme.moon
+  set text(size: 0.5em)
+  let months = ((2, [Feb]), (4, [Apr]), (6, [Jun]), (8, [Aug]), (10, [Oct]))
+  lq.diagram(
     width: 100%,
-    clip: true,
-    radius: (top: 0.2em),
-    fill: white,
-    stroke: 0.5pt + luma(70),
-    image("../figures/intro/" + file, width: 100%),
-  ),
-  block(
-    width: 100%,
-    inset: (x: 0.6em, y: 0.45em),
-    radius: (bottom: 0.2em),
-    fill: luma(28),
-    text(size: 0.5em, note),
-  ),
-)
+    height: 100%,
+    xlim: (-95, cad-x(datetime(year: 2026, month: 10, day: 31))),
+    ylim: (0, 108),
+    // Explicit tick labels: lilaq's own are set as math, in a serif font.
+    xaxis: (
+      subticks: none,
+      mirror: false,
+      ticks: ((-70, [2024]),) + months.map(((m, l)) => (cad-x(datetime(year: 2026, month: m, day: 1)), l)),
+    ),
+    yaxis: (subticks: none, mirror: false, ticks: range(0, 6).map(i => (i * 20, [#(i * 20)%]))),
+    ylabel: [BenchCAD score @benchcad],
+    legend: (position: top + left, fill: none, stroke: none),
+    grid: none,
+    // The axis break between 2024 and 2026.
+    lq.place(-45, 0, align: center + horizon, text(size: 1.3em, fill: muted, "//")),
+    ..cad-models
+      .map(m => {
+        let xs = m.points.map(p => cad-x(p.at(1)))
+        let ys = m.points.map(p => p.at(2))
+        (
+          lq.plot(xs, ys, color: m.color, mark: none, stroke: 1.2pt + m.color, label: m.name),
+          // Filled: with a Python tool (vendor-reported); open: no tools (the BenchCAD paper's runs).
+          ..m.points.map(((label, d, y, side, tools)) => lq.place(cad-x(d), y, align: center + horizon, circle(
+            radius: 2.6pt,
+            fill: if tools { m.color } else { black },
+            stroke: 1.2pt + m.color,
+          ))),
+          ..m.points.map(((label, d, y, side, tools)) => lq.place(cad-x(d), y, align: side.inv(), pad(0.65em, text(
+            fill: m.color,
+            label,
+          )))),
+        )
+      })
+      .flatten(),
+  )
+}
 
 // LLMs got good at 3D/CAD work in 2026; Astra is the model behind our evolution loop.
+// Five steps, as little text as possible (the professor's request): the hype (three posts pop in, oldest first),
+// the trend (CAD scores rise with every release), then our question in one line under the chart. Posts captured from x.com on 2026-12-13.
+// The SAGE Hand paper (Task2Hand) moved to "A better hand?" as related work.
 #slide[
-  =
+  #speaker-notes("Over the last months, LLMs got very good at 3D. People build steam trains, turbofans, a pianist, all from a prompt. And it is not just hype: on BenchCAD, rebuild a part from pictures as CAD code, the scores went from about 20% to 96% this year. Open circles are the benchmark authors' own runs without tools, filled ones are vendor-reported with a Python tool. And two days ago GPT-6.3 Astra came out. But a CAD score only checks that a part looks right, not that it works.")
 
   #block(height: 1fr, width: 100%, {
-    tilted(
-      paper(
-        "paper_task2hand.png",
-        [An LLM agent designs a hand: its SAGE Hand beats LEAP Hand on a hexagonal prism
-          (45.6% vs 37.3% success) @task2hand],
-      ),
-      0%,
-      0.2cm,
-      40%,
-      -3deg,
-    )
-    tilted(
-      box(clip: true, radius: 0.2em, stroke: 0.5pt + luma(70), image(
-        "../figures/intro/astra_screenshot.png",
-        width: 100%,
-      )),
-      50%,
-      0cm,
-      46%,
-      2deg,
-    )
-    tilted(
-      paper(
-        "paper_benchcad.png",
-        [CAD code from rendered views (voxel IoU) @benchcad: \
-          *GPT-6 Astra 95.9%* · Claude Fable 5.1 84.3% · GPT-5.6 Sol 83.3%],
-      ),
-      18%,
-      6.8cm,
-      42%,
-      -1.5deg,
-    )
+    // A feed of posts popping in one per click, oldest/least relevant at the back; each one's header and text
+    // stay readable.
+    place(top + left, dy: 0cm, card("tweet_openaidevs.png", 8.4cm))
+    place(top + left, dy: 1.45cm, uncover("2-", card("tweet_krcha.png", 8.4cm)))
+    place(top + left, dy: 4.2cm, uncover("3-", card("tweet_adam.png", 8.4cm)))
+
+    // The trend: CAD scores by release date.
+    place(top + right, dx: 0cm, dy: 0cm, block(width: 13.6cm, height: 9.4cm, {
+      uncover("4-", cad-scaling())
+    }))
+
+    // The question, on the last click, under the chart.
+    place(top + right, dx: 0cm, dy: 10.6cm, uncover("5-", block(width: 13.6cm, align(left, text(
+      size: 0.82em,
+      weight: "bold",
+    )[Can LLMs design better hands for dexterous control?]))))
   })
 ]
 
@@ -96,6 +157,10 @@
     width: size.width,
     height: size.height,
   )))
+
+  // Related work, moved here from the intro (2026-12-13): an LLM has designed a hand before.
+  #align(right, text(size: 0.45em, fill: muted)[An LLM agent has designed a hand before: its SAGE Hand beats LEAP Hand on
+    a hexagonal prism, 45.6% vs 37.3% success @task2hand])
 ]
 
 #slide[
