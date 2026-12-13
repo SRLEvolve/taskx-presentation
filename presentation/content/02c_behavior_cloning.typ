@@ -1,4 +1,5 @@
 // LLM as teacher: behaviour cloning. Included from slides.typ, after the demo, as section 04 "What's next".
+// TODO(Oliver): Oliver takes over Patrik's slides here (decided 2026-12-13); Patrik's video stays out for now.
 // OWNER: Patrik. Can move to the backup slides if the talk runs long (decided in the call: keep it for now).
 // Three slides: (1) the pinch task with PPO and with a controller Astra wrote; its first line also states the
 // limitation, so 04b_limitations.typ holds no slide; (2) how such a controller becomes a score for the hand

@@ -21,6 +21,8 @@
 #slide[
   = The hand we built
 
+  //TODO: make a blender evolution render
+
   #speaker-notes(
     "This is the hand we printed. It is not our best hand: the best ones change the hand so much that we could no longer teleoperate them. There is no single best hand, it is a trade-off, and this one still scores 1.58 times ORCA. Three changes: the middle finger is gone, the ring finger moved in, and the little finger is turned 35 degrees towards the wrist with its first link 40 percent longer, so it can brace the object from the side. The operator (Andreas) set the first part as the seed; the evolver added the longer little finger. Fitness: CPU-scored task progress on G2, G4, C4 and H5, 8 learners each, divided by ORCA's.",
   )

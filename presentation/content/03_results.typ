@@ -35,6 +35,7 @@
   = How good can it get?
 
   // TODO(Ben): fitness relative to ORCA (= 1.0) of the best hands per task (G2, G4, C4, H5),
+  // TODO: Move to the appendix
   // e.g. the 6.3 Astra campaign at ~2.2. Chart rather than table if it reads better.
   #placeholder(height: 1fr)[
     Best fitness per task vs ORCA \
