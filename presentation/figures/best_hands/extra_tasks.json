@@ -1,0 +1,135 @@
+{
+ "note": "Tasks a hand's own campaign did not score, trained afterwards for the slide (2026-12-13): trainlab runs without an agent, the scoring campaign's recipe (8 learners, seed 1, CPU-scored, gpuq prio 0), start pose = the design's build pose. orca_values: that campaign's ORCA replica seed.",
+ "tasks": [
+  {
+   "hand": "3af4",
+   "task": "C1Thread",
+   "run": "20261213-2147-C1Thread-EvoKeelshoe-9048",
+   "values": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "orca_from": "20261210-0144-orca_replica_keep_all_fi",
+   "orca_values": [
+    1,
+    0.9886,
+    0.9969,
+    1,
+    1,
+    0.9985,
+    1,
+    1
+   ]
+  },
+  {
+   "hand": "ce76",
+   "task": "G4CylinderSmall",
+   "run": "20261213-2147-G4CylinderSmall-EvoOrcaInwardThumbWideIndex-3ed1",
+   "values": [
+    0.695,
+    0.5518,
+    0.6394,
+    0.6706,
+    0.4867,
+    0.7004,
+    0.6787,
+    0.549
+   ],
+   "orca_from": "20261211-2228-orca_replica_astra_6_3_n",
+   "orca_values": [
+    0.7366,
+    0.7502,
+    0.7593,
+    0.7142,
+    0.66,
+    0.6369,
+    0.6508,
+    0.7495
+   ]
+  },
+  {
+   "hand": "ce76",
+   "task": "C4Fidget",
+   "run": "20261213-2147-C4Fidget-EvoOrcaInwardThumbWideIndex-a806",
+   "values": [
+    0.2357,
+    0.236,
+    0.2268,
+    0.24,
+    0.2373,
+    0.2324,
+    0.2278,
+    0.2267
+   ],
+   "orca_from": "20261211-2228-orca_replica_astra_6_3_n",
+   "orca_values": [
+    0.2066,
+    0.1579,
+    0.2238,
+    0.2269,
+    0.2082,
+    0.2965,
+    0.2263,
+    0.2189
+   ]
+  },
+  {
+   "hand": "ea05",
+   "task": "C1Thread",
+   "run": "20261213-2148-C1Thread-EvoOrcaNomidLongproxUlnarBrace-b59e",
+   "values": [
+    0.9586,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "orca_from": "20261210-0144-orca_replica_keep_all_fi",
+   "orca_values": [
+    1,
+    0.9886,
+    0.9969,
+    1,
+    1,
+    0.9985,
+    1,
+    1
+   ]
+  },
+  {
+   "hand": "ea05",
+   "task": "V2Stick",
+   "run": "20261213-2148-V2Stick-EvoOrcaNomidLongproxUlnarBrace-3055",
+   "values": [
+    0.0009,
+    0.0008,
+    0.0,
+    0.0007,
+    0.0,
+    0.001,
+    0.0011,
+    0.001
+   ],
+   "orca_from": "20261211-2228-orca_replica_astra_6_3_n",
+   "orca_values": [
+    0.0831,
+    0.1273,
+    0.0811,
+    0.0104,
+    0.1179,
+    0.0784,
+    0.1081,
+    0.0026
+   ]
+  }
+ ]
+}

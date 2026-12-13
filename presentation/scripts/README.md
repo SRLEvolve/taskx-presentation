@@ -366,6 +366,12 @@ Hands 4 and on are embedded from `renders_small/` (256 px copies the script make
 few MB with ~90 hands. Hands without a render are left out (the script names them). `BUILT` at the top of
 `best_hands.py` names the built hand, shown large as the third.
 
+`extra_tasks.json` fills in tasks the large hands' own campaigns did not score, so all three show the same rows
+(3af4 C1; ce76 G4, C4; ea05 C1, V2). They were trained afterwards on Brev as trainlab runs without an agent, with the
+recipe of a campaign that scores the task (8 learners, seed 1, CPU-scored) and the design's build pose; the red dots
+are that campaign's ORCA seed. ea05's own rows use its campaign's training-time score, its C1 and V2 rows the CPU
+score. Hands without a render are left out before `--max-from`, so a newer unrendered Astra hand does not replace 3af4.
+
 The turntables in the repo are still the earlier 8 s turns (`--seconds 8`, 30 fps, 720 px, 24 samples; same
 camera, so their first frame matches the stills); the page plays them at half speed (`RATE`). With the 24 s renders
 above, set `RATE = 1`. The moves end by about 7.6 s; the slide's media duration is 60 s so the hands keep turning. `?t=2` shows the grid;

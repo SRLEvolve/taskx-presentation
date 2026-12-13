@@ -155,6 +155,34 @@
      ]
     },
     {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "extra",
+     "mean": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ],
+     "run": "20261213-2147-C1Thread-EvoKeelshoe-9048"
+    },
+    {
      "task": "H1Scissors",
      "short": "H1",
      "role": "filter",
@@ -300,6 +328,62 @@
       0.1081,
       0.0026
      ]
+    },
+    {
+     "task": "G4CylinderSmall",
+     "short": "G4",
+     "role": "extra",
+     "mean": 0.6214,
+     "values": [
+      0.695,
+      0.5518,
+      0.6394,
+      0.6706,
+      0.4867,
+      0.7004,
+      0.6787,
+      0.549
+     ],
+     "orca_mean": 0.7072,
+     "orca_values": [
+      0.7366,
+      0.7502,
+      0.7593,
+      0.7142,
+      0.66,
+      0.6369,
+      0.6508,
+      0.7495
+     ],
+     "run": "20261213-2147-G4CylinderSmall-EvoOrcaInwardThumbWideIndex-3ed1"
+    },
+    {
+     "task": "C4Fidget",
+     "short": "C4",
+     "role": "extra",
+     "mean": 0.2328,
+     "values": [
+      0.2357,
+      0.236,
+      0.2268,
+      0.24,
+      0.2373,
+      0.2324,
+      0.2278,
+      0.2267
+     ],
+     "orca_mean": 0.2206,
+     "orca_values": [
+      0.2066,
+      0.1579,
+      0.2238,
+      0.2269,
+      0.2082,
+      0.2965,
+      0.2263,
+      0.2189
+     ],
+     "run": "20261213-2147-C4Fidget-EvoOrcaInwardThumbWideIndex-a806"
     },
     {
      "task": "H1Scissors",
@@ -5714,6 +5798,62 @@
       1,
       0.3348
      ]
+    },
+    {
+     "task": "C1Thread",
+     "short": "C1",
+     "role": "extra",
+     "mean": 0.9948,
+     "values": [
+      0.9586,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "orca_mean": 0.998,
+     "orca_values": [
+      1,
+      0.9886,
+      0.9969,
+      1,
+      1,
+      0.9985,
+      1,
+      1
+     ],
+     "run": "20261213-2148-C1Thread-EvoOrcaNomidLongproxUlnarBrace-b59e"
+    },
+    {
+     "task": "V2Stick",
+     "short": "V2",
+     "role": "extra",
+     "mean": 0.0007,
+     "values": [
+      0.0009,
+      0.0008,
+      0.0,
+      0.0007,
+      0.0,
+      0.001,
+      0.0011,
+      0.001
+     ],
+     "orca_mean": 0.0761,
+     "orca_values": [
+      0.0831,
+      0.1273,
+      0.0811,
+      0.0104,
+      0.1179,
+      0.0784,
+      0.1081,
+      0.0026
+     ],
+     "run": "20261213-2148-V2Stick-EvoOrcaNomidLongproxUlnarBrace-3055"
     }
    ]
   },
