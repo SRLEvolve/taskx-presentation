@@ -1,0 +1,67 @@
+{
+ "env_id": "PoMDAR/V2Stick-Orca-v0",
+ "hand": "stock ORCA (hand/orca_v1.xml, motors renamed for the taskkit)",
+ "controller": "taskkit teacher (scripted, closed loop)",
+ "teacher": "/home/patrik/rwr/presentation_work/teachers/V2Stick_orca_astra/candidates/top",
+ "teacher_source": "written for the stock ORCA by GPT-6.3 Astra on 13 Dec in about 20 minutes (two passes: first six platforms, then the top); the replica's saved teacher reaches 0.91 or ends early on the stock hand",
+ "fps": 25.0,
+ "episode": {
+  "seed": 950001,
+  "success": true,
+  "peak": 1.0,
+  "steps": 275,
+  "finish_tick": 275,
+  "carry": {
+   "module": "v2_lift",
+   "lead": 0.003,
+   "lead_range": 0.006,
+   "max_lift_gap_mm": 18.38
+  },
+  "end": {
+   "terminated": true,
+   "truncated": false,
+   "failure": null
+  },
+  "seconds": 11.0
+ },
+ "result": "all seven platforms passed at tick 275 (stock success); 4 of 4 checked starts finish in 275-407 ticks",
+ "hold_frames": 30,
+ "simulator": "stock native MuJoCo benchmark pomdar_sim a15f9d3f (CPU), undisturbed start",
+ "checked_starts": [
+  {
+   "seed": 950000,
+   "success": true,
+   "peak": 1.0,
+   "steps": 401
+  },
+  {
+   "seed": 950001,
+   "success": true,
+   "peak": 1.0,
+   "steps": 275
+  },
+  {
+   "seed": 950002,
+   "success": true,
+   "peak": 1.0,
+   "steps": 407
+  },
+  {
+   "seed": 950003,
+   "success": true,
+   "peak": 1.0,
+   "steps": 386
+  }
+ ],
+ "camera": {
+  "recam": [
+   "--dz",
+   -0.09
+  ],
+  "azimuth": -45,
+  "elevation": 10,
+  "zoom": 0.72,
+  "orbit": 0
+ },
+ "render": "recam.py --dz -0.09; blender_hand_video.py render ... --width 1920 --height 1080 --samples 48 --azimuth -45 --elevation 10 --zoom 0.72"
+}

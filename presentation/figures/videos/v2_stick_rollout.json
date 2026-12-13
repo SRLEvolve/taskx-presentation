@@ -1,0 +1,119 @@
+{
+ "env_id": "PoMDAR/V2Stick-Orca-v0",
+ "checkpoint": "/data/lorenzo/root-archive-20261124/references/jobs/ref_Orca__V2Stick__s1__db429e6d__opt4mm/runs/train/l5/step_2406400.cleanrl_model",
+ "checkpoint_short": "references/jobs/ref_Orca__V2Stick__s1__db429e6d__opt4mm, learner l5, 2.4M steps, poses references/poses/V2Stick_opt4mm.json",
+ "sim": "deploy/pomdar_gpu/b716dd7ee02f (trained on db429e6d, no longer on the box; same score)",
+ "fps": 25.0,
+ "episode": {
+  "seed": 200000,
+  "steps": 500,
+  "seconds": 20.0,
+  "return": -57.032,
+  "peak_task_progress": 0.3903,
+  "final_task_progress": 0.3902,
+  "success": false,
+  "time_to_success_s": null,
+  "terminated": false
+ },
+ "scored_seeds": [
+  {
+   "seed": 200000,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": -57.032,
+   "peak_task_progress": 0.3903,
+   "final_task_progress": 0.3902,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200001,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": -83.407,
+   "peak_task_progress": 0.3903,
+   "final_task_progress": 0.3902,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200002,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": -63.497,
+   "peak_task_progress": 0.3903,
+   "final_task_progress": 0.3902,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200003,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": -74.848,
+   "peak_task_progress": 0.2446,
+   "final_task_progress": 0.2446,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200004,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": -57.297,
+   "peak_task_progress": 0.3903,
+   "final_task_progress": 0.3902,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200005,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": -86.934,
+   "peak_task_progress": 0.3903,
+   "final_task_progress": 0.3902,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200006,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": -60.006,
+   "peak_task_progress": 0.3903,
+   "final_task_progress": 0.3902,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  },
+  {
+   "seed": 200007,
+   "steps": 500,
+   "seconds": 20.0,
+   "return": -59.454,
+   "peak_task_progress": 0.3903,
+   "final_task_progress": 0.3902,
+   "success": false,
+   "time_to_success_s": null,
+   "terminated": false
+  }
+ ],
+ "camera": {
+  "recam": [
+   "--dz",
+   -0.09
+  ],
+  "azimuth": -45,
+  "elevation": 10,
+  "zoom": 0.72,
+  "orbit": 0
+ },
+ "note": "ORCA baseline, best of 8 learners (CPU score), best of 8 held-out seeds, deterministic policy"
+}

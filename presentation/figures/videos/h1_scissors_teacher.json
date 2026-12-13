@@ -1,0 +1,38 @@
+{
+ "env_id": "PoMDAR/H1Scissors-Orca-v0",
+ "hand": "stock ORCA (hand/orca_v1.xml, motors renamed for the taskkit)",
+ "controller": "taskkit teacher (scripted, closed loop)",
+ "teacher": "/home/patrik/rwr/taskx_reduced_hands/evo_bridge/pomdar_gpu/campaign/taskkit_report_v7/teachers/H1Scissors_orca_replica",
+ "teacher_source": "saved taskkit teacher of the evolve ORCA replica (report v7, rail governor), unchanged",
+ "fps": 25.0,
+ "episode": {
+  "seed": 950000,
+  "success": true,
+  "peak": 1.0,
+  "steps": 372,
+  "finish_tick": 372,
+  "end": {
+   "terminated": true,
+   "truncated": false,
+   "failure": null
+  },
+  "seconds": 14.88
+ },
+ "result": "scissors through all six rail waves at tick 372 (stock success); 4 of 4 checked starts",
+ "hold_frames": 30,
+ "simulator": "stock native MuJoCo benchmark pomdar_sim a15f9d3f (CPU), undisturbed start",
+ "checked_starts": "see result",
+ "camera": {
+  "recam": [
+   "--at",
+   -0.035,
+   0.069,
+   0.14
+  ],
+  "azimuth": -72,
+  "elevation": -30,
+  "zoom": 1.06,
+  "orbit": 0
+ },
+ "render": "recam.py --at -0.035 0.069 0.14; blender_hand_video.py render ... --width 1920 --height 1080 --samples 48 --azimuth -72 --elevation -30 --zoom 1.06"
+}

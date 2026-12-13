@@ -1,0 +1,43 @@
+{
+ "env_id": "PoMDAR/C1Thread-Orca-v0",
+ "hand": "stock ORCA (hand/orca_v1.xml, motors renamed for the taskkit)",
+ "controller": "taskkit teacher (scripted, closed loop)",
+ "teacher": "/home/patrik/rwr/presentation_work/teachers/C1Thread_orca_astra/candidates/sweep",
+ "teacher_source": "written for the stock ORCA by GPT-6.3 Astra on 13 Dec in about 12 minutes (limit 20); the replica's saved teacher loses the thread after 66-125 ticks on the stock hand",
+ "fps": 25.0,
+ "episode": {
+  "seed": 950000,
+  "success": false,
+  "peak": 0.0,
+  "steps": 467,
+  "finish_tick": null,
+  "carry": {
+   "module": "c1_follow",
+   "lead": 0.0,
+   "max_slide_lag_mm": 3.09
+  },
+  "end": {
+   "terminated": true,
+   "truncated": false,
+   "failure": null
+  },
+  "seconds": 18.68
+ },
+ "result": "bolt fully unscrewed at tick 467 (stock success, progress 1.0); one finger strokes, so the kit's opposed-pinch score is 0 and the kit row says success false; 4 of 4 checked starts finish in 467-472 ticks",
+ "hold_frames": 30,
+ "simulator": "stock native MuJoCo benchmark pomdar_sim a15f9d3f (CPU), undisturbed start",
+ "checked_starts": "see result",
+ "camera": {
+  "recam": [
+   "--at",
+   0,
+   0,
+   0.114
+  ],
+  "azimuth": 0,
+  "elevation": 15,
+  "zoom": 2.9,
+  "orbit": 0
+ },
+ "render": "recam.py --at 0 0 0.114; blender_hand_video.py render ... --width 1920 --height 1080 --samples 48 --azimuth 0 --elevation 15 --zoom 2.9"
+}

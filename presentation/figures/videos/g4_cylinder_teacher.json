@@ -1,0 +1,86 @@
+{
+ "env_id": "PoMDAR/G4CylinderSmall-Orca-v0",
+ "hand": "stock ORCA (hand/orca_v1.xml, motors renamed for the taskkit)",
+ "controller": "taskkit teacher (scripted, closed loop)",
+ "teacher": "/home/patrik/rwr/taskx_reduced_hands/evo_bridge/pomdar_gpu/campaign/taskkit_report_v7/teachers/G4CylinderSmall_orca_replica",
+ "teacher_source": "saved taskkit teacher of the evolve ORCA replica (report v7, 9 Dec), unchanged",
+ "fps": 25.0,
+ "episode": {
+  "seed": 950001,
+  "success": true,
+  "peak": 1.0,
+  "steps": 306,
+  "finish_tick": 306,
+  "carry": {
+   "engaged_tick": 57,
+   "final_stage": "descend",
+   "backoffs": 0
+  },
+  "grasp": {
+   "outcome": "finished",
+   "shift_mm": 6.928282024615584,
+   "turn_deg": 37.97982711162215,
+   "held_at_end": true
+  },
+  "end": {
+   "terminated": true,
+   "truncated": false,
+   "failure": null
+  },
+  "seconds": 12.24
+ },
+ "result": "stick seated in the socket at tick 306 (stock success); 4 of 4 checked starts finish in 306-308 ticks",
+ "hold_frames": 30,
+ "simulator": "stock native MuJoCo benchmark pomdar_sim a15f9d3f (CPU), undisturbed start",
+ "checked_starts": [
+  {
+   "seed": 950000,
+   "success": true,
+   "peak": 1.0,
+   "steps": 308
+  },
+  {
+   "seed": 950001,
+   "success": true,
+   "peak": 1.0,
+   "steps": 306
+  },
+  {
+   "seed": 950002,
+   "success": true,
+   "peak": 1.0,
+   "steps": 306
+  },
+  {
+   "seed": 950003,
+   "success": true,
+   "peak": 1.0,
+   "steps": 306
+  },
+  {
+   "seed": 950004,
+   "success": true,
+   "peak": 1.0,
+   "steps": 306
+  },
+  {
+   "seed": 950005,
+   "success": true,
+   "peak": 1.0,
+   "steps": 300
+  }
+ ],
+ "camera": {
+  "recam": [
+   "--at",
+   -0.105,
+   0.025,
+   0.133
+  ],
+  "azimuth": 125,
+  "elevation": 6,
+  "zoom": 0.875,
+  "orbit": 0
+ },
+ "render": "recam.py --at -0.105 0.025 0.133; blender_hand_video.py render ... --width 1920 --height 1080 --samples 48 --azimuth 125 --elevation 6 --zoom 0.875"
+}

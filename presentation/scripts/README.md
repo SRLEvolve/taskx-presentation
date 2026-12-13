@@ -372,6 +372,29 @@ Typst, with no script. `sphere.png` is the frame at 2.55 s of `figures/videos/g2
 **That animation is not in the deck** (Patrik would not include it; see `figures/bc_lineage/README.md` for why and
 for the commands).
 
+### More task videos, not on a slide (`figures/videos/`, Patrik)
+
+Five more PoMDAR tasks, each as a PPO clip (`<task>_rollout.mp4`) and a clip of a scripted taskkit teacher
+(`<task>_teacher.mp4`), all on the stock ORCA, 1920×1080, with a poster and a `.json` (run, result, camera) each.
+They are there to pick from; no slide uses them yet.
+
+| Task | `*_rollout.mp4` (PPO baseline, best of 8 learners and 8 seeds) | `*_teacher.mp4` |
+|---|---|---|
+| `g4_cylinder` | carries the stick over the socket, never inserts (0.78) | seated in 12 s; replica teacher of report v7 |
+| `h1_scissors` | finishes in 1.1 s; **shown 4× slower** | six rail waves in 15 s; replica teacher of report v7 |
+| `c4_fidget` | 0.8 knob revolutions in 20 s (0.27) | 1.8 revolutions (0.60; success would be 3); by GPT-6.3 Astra |
+| `c1_thread` | bolt out in 16.7 s | bolt out in 18.7 s, one finger; by GPT-6.3 Astra |
+| `v2_stick` | stops after two of seven platforms (0.39) | all seven platforms in 11 s; by GPT-6.3 Astra |
+
+PPO checkpoints (Brev, `~/lschen_pomdar`): `twin_ports/jobs/Orca__{G4CylinderSmall,H1Scissors}__s1__port` (l7, l0),
+`references/jobs/ref_Orca__C4Fidget__s11__b716dd7e` (l1), `ref_Orca__C1Thread__s1__e813630a` (l4),
+`ref_Orca__V2Stick__s1__db429e6d__opt4mm` (l5, with its poses file); exported with `policy_rollout.py --export`.
+The teachers ran in the stock `pomdar_sim` a15f9d3f through the taskkit (`pomdar_gpu`, `campaign/taskkit`); the three
+Astra teachers were written for the stock hand in 12 to 20 minutes each, because the replica's teachers do not
+finish on it. Cameras are fixed per task and chosen so the part that needs precision stays visible (socket, rings on
+the rails, spinner lobes, bolt head, peg in the notches); the look-at point is set per task, which
+`blender_hand_video.py` has no option for, so the camera values are in each clip's `.json` (`camera`).
+
 ## "What else we tried" (`figures/train_swap/`)
 
 The slide swaps the evolution loop's Train step, one click per page: `step0.html` (PPO) … `step3.html` (LLM

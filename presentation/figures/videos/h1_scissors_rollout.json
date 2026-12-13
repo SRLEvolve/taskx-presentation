@@ -1,0 +1,122 @@
+{
+ "env_id": "PoMDAR/H1Scissors-Orca-v0",
+ "checkpoint": "/data/lorenzo/root-archive-20261124/twin_ports/jobs/Orca__H1Scissors__s1__port/runs/train/l0/step_2406400.cleanrl_model",
+ "checkpoint_short": "twin_ports/jobs/Orca__H1Scissors__s1__port, learner l0, 2.4M steps",
+ "sim": "pomdar_gpu",
+ "fps": 25.0,
+ "episode": {
+  "seed": 200000,
+  "steps": 28,
+  "seconds": 1.12,
+  "return": 254.297,
+  "peak_task_progress": 1.0,
+  "final_task_progress": 1.0,
+  "success": true,
+  "time_to_success_s": 1.12,
+  "terminated": true
+ },
+ "scored_seeds": [
+  {
+   "seed": 200000,
+   "steps": 28,
+   "seconds": 1.12,
+   "return": 254.297,
+   "peak_task_progress": 1.0,
+   "final_task_progress": 1.0,
+   "success": true,
+   "time_to_success_s": 1.12,
+   "terminated": true
+  },
+  {
+   "seed": 200001,
+   "steps": 28,
+   "seconds": 1.12,
+   "return": 254.297,
+   "peak_task_progress": 1.0,
+   "final_task_progress": 1.0,
+   "success": true,
+   "time_to_success_s": 1.12,
+   "terminated": true
+  },
+  {
+   "seed": 200002,
+   "steps": 28,
+   "seconds": 1.12,
+   "return": 254.297,
+   "peak_task_progress": 1.0,
+   "final_task_progress": 1.0,
+   "success": true,
+   "time_to_success_s": 1.12,
+   "terminated": true
+  },
+  {
+   "seed": 200003,
+   "steps": 28,
+   "seconds": 1.12,
+   "return": 254.297,
+   "peak_task_progress": 1.0,
+   "final_task_progress": 1.0,
+   "success": true,
+   "time_to_success_s": 1.12,
+   "terminated": true
+  },
+  {
+   "seed": 200004,
+   "steps": 28,
+   "seconds": 1.12,
+   "return": 254.297,
+   "peak_task_progress": 1.0,
+   "final_task_progress": 1.0,
+   "success": true,
+   "time_to_success_s": 1.12,
+   "terminated": true
+  },
+  {
+   "seed": 200005,
+   "steps": 28,
+   "seconds": 1.12,
+   "return": 254.297,
+   "peak_task_progress": 1.0,
+   "final_task_progress": 1.0,
+   "success": true,
+   "time_to_success_s": 1.12,
+   "terminated": true
+  },
+  {
+   "seed": 200006,
+   "steps": 28,
+   "seconds": 1.12,
+   "return": 254.297,
+   "peak_task_progress": 1.0,
+   "final_task_progress": 1.0,
+   "success": true,
+   "time_to_success_s": 1.12,
+   "terminated": true
+  },
+  {
+   "seed": 200007,
+   "steps": 28,
+   "seconds": 1.12,
+   "return": 254.297,
+   "peak_task_progress": 1.0,
+   "final_task_progress": 1.0,
+   "success": true,
+   "time_to_success_s": 1.12,
+   "terminated": true
+  }
+ ],
+ "camera": {
+  "recam": [
+   "--at",
+   -0.035,
+   0.069,
+   0.14
+  ],
+  "azimuth": -72,
+  "elevation": -30,
+  "zoom": 1.06,
+  "orbit": 0
+ },
+ "note": "ORCA baseline, best of 8 learners (CPU score), best of 8 held-out seeds, deterministic policy; shown 4x slower than real time (the policy finishes in 1.1 s), poses interpolated between control steps",
+ "slow_motion_factor": 4
+}
