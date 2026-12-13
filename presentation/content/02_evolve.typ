@@ -59,7 +59,8 @@
   // One generation of the trainlab loop on Brev, as an HTML animation (figures/evolve_loop/index.html). Bigger step
   // names and one short line each (2026-12-13 dry run: less text, but say where training happens and what the score is);
   // the details are in the speaker notes.
-  // TODO: maybe replace the dots with small renders of the hands, to make it more visually interesting.
+  // The children and the base are small hand renders (scripts/evolve_loop_hands.py); the ring colour gives the
+  // outcome (blue in flight, green kept, grey rejected, red failed a check), so there is no legend.
   #speaker-notes(
     "One generation. Evolver: an LLM agent reads the last rollouts and its notes and proposes 4 children, each a patch to the JSON spec plus start poses. Build: schema, buildability and static checks; broken hands stop here (red). Train: this is where the time goes, for every task we train 8 PPO policies on the GPU twin. Score: each learner is scored on the CPU benchmark; the score is task progress from 0 to 1, averaged over learners and tasks, and divided by ORCA's, so 2x means twice ORCA's progress. Judge: a child is kept only if it beats its parent by a margin (Welch test), and the judge agent writes notes for the next round. The kept child is the new base.",
   )
@@ -69,7 +70,7 @@
     assets: (path("../figures/evolve_loop/Inter-Regular.ttf"), path("../figures/evolve_loop/Inter-SemiBold.ttf")),
     placeholder: image("../figures/evolve_loop/poster.png", width: 100%, height: 100%, fit: "contain"),
     controls: false,
-    duration: 31.2, // three scripted generations of 10.4 s each, then it repeats
+    duration: 78, // three scripted generations of 26 s each (SLOW = 2.5 in the page), then it repeats
     loop: true,
     width: size.width,
     height: size.height,

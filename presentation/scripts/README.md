@@ -118,6 +118,19 @@ for h in orca d774 ea05; do
 done
 ```
 
+## `evolve_loop_hands.py`: the hands in the evolution-loop animation
+
+The children and the base on the "Evolution loop" slide are small hand renders (the best-hands stills and
+`figures/built_hand/orca_trim.png`), inlined into `figures/evolve_loop/index.html`. Which hand goes where is at the
+top of the script. Rerun it after changing them, then make a new poster:
+
+```sh
+P=taskx-presentation/presentation; D=$P/figures/evolve_loop
+python -I $P/scripts/evolve_loop_hands.py $D/index.html
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1600,900 \
+  --virtual-time-budget=3000 --screenshot=$PWD/$D/poster.png "file://$PWD/$D/index.html?static"
+```
+
 ## `blender_hand_video.py`: the hand videos in the cover's style
 
 The ORCA turntable and the rollout videos on the slides are rendered in Blender (Cycles) with the cover's
@@ -289,6 +302,26 @@ The turntables in the repo are still the earlier 8 s turns (`--seconds 8`, 30 fp
 camera, so their first frame matches the stills); the page plays them at half speed (`RATE`). With the 24 s renders
 above, set `RATE = 1`. The moves end by about 7.6 s; the slide's media duration is 60 s so the hands keep turning. `?t=2` shows the grid;
 `?t` and `?static` show the stills, not the videos.
+
+## `case_opening.py`: the "Our best hand" slide
+
+`figures/case_opening/case_opening.mp4` (16 s, 1920×1080, 30 fps, with sound): a case-opening reel. Cards of the
+evolved hands (`figures/best_hands/renders/`) slide past a gold centre line and slow down; each card's bar is coloured by its
+fitness × ORCA (< 1.2 blue, < 1.5 purple, < 1.75 pink, else red), and the two cards beside the winner are the runners-up
+ce76 and 8662. The strip stops on a gold card (a 3D laurel and coin with a "?"), which glows, comes forward spinning, and
+opens in a flash on the best hand, 3af4, turning slowly in the cover's materials (its export `figures/best_hands/obj/tt_3af4`,
+see `best_hands.py`). Everything is built and rendered in Blender (Cycles). The sound is synthesised in the script, with no
+sampled audio: one click per card edge crossing the line, a riser, then a boom and a bell arpeggio. ffmpeg muxes it in.
+
+```sh
+P=taskx-presentation/presentation
+blender -b -P $P/scripts/case_opening.py -- $P/figures/case_opening/case_opening.mp4 --samples 24
+# preview frames: --frames 228:229 --samples 12 --width 960 --height 540 (writes case_opening.frames/, no mp4)
+ffmpeg -ss 14 -i $P/figures/case_opening/case_opening.mp4 -frames:v 1 $P/figures/case_opening/poster.png
+```
+
+The timeline is the constants `SPIN0` .. `END` at the top of the script (spin 0.3-6.6 s, glow to 7.6 s, open and flash at 8.8 s, end 16 s).
+The full render takes about 80 min on an M1 (about 10 s per frame). `*.frames/` and the `.wav` are not committed.
 
 ## Behaviour-cloning slides (`content/02c_behavior_cloning.typ`, Patrik)
 
