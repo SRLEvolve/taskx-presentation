@@ -132,61 +132,83 @@
    ]
   }
  ],
- "orca": {
-  "note": "Red dots that replace the campaign seed's for a hand whose campaign did not start from ORCA (ea05: orca_minus_middle_little started from a 4-finger ORCA knockout). Same statistic as the hand's own row: G2/G4/C4 are scored on training progress at 1.8048M samples there, so these are the ORCA reference jobs' per-learner training progress at that cut (the values behind the campaign's orcaTrain, whose means they match); H5 is CPU-scored at 2.4M, so it is the ORCA replica's CPU score, as on the other hands.",
+ "rescore": {
+  "note": "Every row shows the same statistic and the same ORCA dots on all three hands: the CPU score, ORCA = the ORCA replica seed's CPU score (as on 3af4 and ce76). ea05's campaign ranked G2/G4/C4 on training progress and started from a 4-finger ORCA knockout, so for those rows the hand's dots are its own runs' CPU scores (trained 1.8048M samples; ORCA's G2/G4 dots are 2.4M, C4 1.8048M) and the red dots are the ORCA replica's. H5 is already CPU-scored, only its red dots are replaced.",
   "tasks": [
    {
     "hand": "ea05",
     "task": "G2Sphere",
-    "orca_values": [
-     0.6631,
-     0.6889,
-     0.6522,
-     0.6658,
-     0.6324,
-     0.6663,
-     0.3907,
-     0.7095
+    "run": "20261210-2005-G2Sphere-EvoOrcaNomidLongproxUlnarBrace-442a",
+    "values": [
+     0.778,
+     0.747,
+     0.709,
+     0.755,
+     0.753,
+     0.778,
+     0.749,
+     0.766
     ],
-    "source": "ORCA reference jobs, training progress at 1.8048M"
+    "orca_values": [
+     0.7556,
+     0.7745,
+     0.7405,
+     0.7501,
+     0.7592,
+     0.7653,
+     0.7676,
+     0.7744
+    ]
    },
    {
     "hand": "ea05",
     "task": "G4CylinderSmall",
-    "orca_values": [
-     0.6861,
-     0.6629,
-     0.5907,
-     0.704,
-     0.6216,
-     0.699,
-     0.675,
-     0.7084
+    "run": "20261210-2006-G4CylinderSmall-EvoOrcaNomidLongproxUlnarBrace-1305",
+    "values": [
+     0.737,
+     0.666,
+     0.618,
+     0.691,
+     0.631,
+     0.653,
+     0.647,
+     0.616
     ],
-    "source": "ORCA reference jobs, training progress at 1.8048M"
+    "orca_values": [
+     0.7366,
+     0.7502,
+     0.7593,
+     0.7142,
+     0.66,
+     0.6369,
+     0.6508,
+     0.7495
+    ]
    },
    {
     "hand": "ea05",
     "task": "C4Fidget",
-    "orca_values": [
-     0.2206,
-     0.2627,
-     0.2115,
-     0.2178,
-     0.2177,
-     0.2333,
-     0.208,
-     0.2154,
-     0.2095,
-     0.2074,
-     0.2236,
-     0.2756,
-     0.2308,
-     0.2347,
-     0.2204,
-     0.2219
+    "run": "20261210-2006-C4Fidget-EvoOrcaNomidLongproxUlnarBrace-b712",
+    "values": [
+     0.218,
+     0.223,
+     0.221,
+     0.218,
+     0.239,
+     0.276,
+     0.225,
+     0.407
     ],
-    "source": "ORCA reference jobs, training progress at 1.8048M"
+    "orca_values": [
+     0.2066,
+     0.1579,
+     0.2238,
+     0.2269,
+     0.2082,
+     0.2965,
+     0.2263,
+     0.2189
+    ]
    },
    {
     "hand": "ea05",
@@ -200,8 +222,7 @@
      0.3788,
      0.2662,
      0.3236
-    ],
-    "source": "ORCA replica seed (keep_all_fi / astra 6.3), CPU score at 2.4M"
+    ]
    }
   ]
  }
