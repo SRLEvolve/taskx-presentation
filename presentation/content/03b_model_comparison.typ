@@ -28,8 +28,7 @@
 #slide[
   = Better models, better hands
 
-  // TODO: Astra 6.3 shows 2.22x (3af4) for now; update it (figures/model_staircase/staircase.js) once all runs are in.
-  #speaker-notes("Same loop, same tasks, only the model changes. GLM 5.3 never finished a hand. Sol barely moved: its best is ORCA with one joint tilted 2 degrees, 1.25x ORCA (its ORCA copy alone scores 1.13x). Astra 6 reached 1.89x, Astra 6.3 2.22x, and the pipeline is ready for the next model. Bars: best fitness vs ORCA, the dashboard number (Sol a1e2 in 20261113-2027, Astra 6 2214 in 20261208-0926, Astra 6.3 3af4 in 20261211-2228).")
+  #speaker-notes("Same loop, same tasks, only the model changes. GLM 5.3 never finished a hand. Sol barely moved: its best is ORCA with one joint tilted 2 degrees, 1.25x ORCA (its ORCA copy alone scores 1.13x). Astra 6 reached 1.89x, Astra 6.3 2.42x, and the pipeline is ready for the next model. Bars: best fitness vs ORCA, the dashboard number (Sol a1e2 in 20261113-2027, Astra 6 2214 in 20261208-0926, Astra 6.3 92d9 'Peelback' in 20261211-2228).")
 
   #staircase("index.html", "model_staircase.html", "poster.jpg", 4) // bars grow until 3.4 s
 ]
