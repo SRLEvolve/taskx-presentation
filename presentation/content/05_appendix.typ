@@ -38,27 +38,36 @@
 
   #grid(
     columns: (auto, 1fr),
-    column-gutter: 1.5cm,
+    column-gutter: 1.2cm,
     align: horizon,
     grid(
       columns: 3,
       column-gutter: 0.3cm,
       align: center + horizon,
-      image("../figures/naming/sidewinder_parent.png", height: 6cm),
+      image("../figures/naming/sidewinder_parent.png", height: 5cm),
       text(size: 1.4em, fill: muted)[→],
-      image("../figures/naming/sidewinder.png", height: 6cm),
+      image("../figures/naming/sidewinder.png", height: 5cm),
       text(size: 0.7em, fill: muted)[ORCA], [], text(size: 0.7em, weight: "bold")[Sidewinder],
     ),
     {
       text(size: 1.25em, weight: "bold")[Sidewinder · Keelshoe · Davit · Hayfork · Swingpocket]
-      v(1.2em)
+      v(0.9em)
       text(size: 0.7em, fill: muted)[How it started]
       linebreak()
       [An empty change was refused, so the agent replaced the hand's name instead]
-      v(0.8em)
+      v(0.6em)
       text(size: 0.7em, fill: muted)[Then Astra 6.3]
       linebreak()
       ["Positioning the Sidewinder linkage" → every hand got a name]
+      v(0.6em)
+      // Sources: reasoning header in campaign 20261212-1650-simplify_foldhelm_84b1, agent evolver-20261212-1929-g1.2s1-7992,
+      // events line 97 (2026-12-12 19:41 UTC). Judge in 20261211-2228-orca_replica_astra_6_3_n, events.jsonl seq 449
+      // (judge_finished, gen 3, 2026-12-12 12:23 UTC).
+      text(size: 0.7em, fill: muted)[Then the names became words]
+      linebreak()
+      text(size: 0.85em)["Planning sidewinder elbow stiffening"]
+      linebreak()
+      text(size: 0.85em)["Scoopwing qualified only as a stick specialist"]
     },
   )
 ]
