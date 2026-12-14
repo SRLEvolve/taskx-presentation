@@ -568,3 +568,16 @@ for m in tree sdf props; do
   env CUDA_VISIBLE_DEVICES= $BL -b -t 32 -P embedding_blender.py -- render $W/obj/hand.obj orca.json $W/$m.png --mode $m --samples 64 --device cpu
 done
 ```
+
+## Demo videos (`figures/demo/`, Andreas)
+
+`content/03d_demo.typ` shows two phone recordings of the built hand (`sphere_good.MOV`, `pinch_good.MOV`, not in the
+repo: 45 MB of HDR HEVC). They are tonemapped from HLG to SDR, scaled to 1280 × 720 and sped up 1.5×, without audio;
+the poster is one frame from each clip:
+
+```sh
+VF="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,scale=1280:720:flags=lanczos,setpts=PTS/1.5,fps=30"
+ffmpeg -i sphere_good.MOV -map 0:v:0 -an -vf "$VF" -c:v libx264 -crf 26 -preset slow -movflags +faststart \
+  -color_primaries bt709 -color_trc bt709 -colorspace bt709 figures/demo/sphere_demo.mp4   # same for pinch
+ffmpeg -ss 5 -i figures/demo/sphere_demo.mp4 -frames:v 1 -q:v 3 figures/demo/sphere_demo_poster.jpg  # pinch: -ss 4
+```
