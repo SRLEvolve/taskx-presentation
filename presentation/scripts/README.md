@@ -117,6 +117,19 @@ checkpoint, best of 8 seeds. Runs are under `~/lschen_pomdar/trainlab/runs/`, si
 | `ea05_g2_sphere_rollout.mp4` | `20261210-2005-G2Sphere-EvoOrcaNomidLongproxUlnarBrace-442a`, l5 | 200000 | 0.81 |
 | `ea05_h5_pinch_rollout.mp4` | `20261210-2007-H5Pinch-EvoOrcaNomidLongproxUlnarBrace-c036`, l0 | 200000 | 1.0, success in 6.2 s |
 
+Since 2026-12-14 "Our best hand on the tasks" shows 92d9 (2.42× ORCA, same campaign as 3af4) instead, with a successful
+episode on each task, picked from its CPU-scoring episodes (`cpu_scores/l<k>.s<j>.json`) and re-run with
+`policy_rollout.py --seed` on the scored checkpoint (`step_2406400`); the replays match the scores exactly.
+
+| Video | Run, learner | Seed | Result |
+|---|---|---|---|
+| `92d9_g2_sphere_rollout.mp4` | `20261213-2101-G2Sphere-EvoPeelback-9034`, l6 | 200014 | success in 9.68 s (2 of 160 scoring episodes succeed) |
+| `92d9_h5_pinch_rollout.mp4` | `20261213-2341-H5Pinch-EvoPeelback-a9f9`, l5 | 200013 | success in 3.68 s (160 of 160 succeed; the fastest) |
+
+3af4 also has a G2 success (`20261212-0904-G2Sphere-EvoKeelshoe-84d2`, l2, seed 200003, 5.92 s; 2 of 320 episodes over
+its two G2 runs), rendered on Brev as `presentation_renders/rollouts/3af4_g2_success_cad_rollout.mp4` but not on the
+slides. ea05 has none: 0 of 160 scoring episodes and 0 of 320 more seeds (200020-200059, all 8 learners).
+
 An evolved hand's sim model is capsules and boxes, so after the export, `blender_hand_video.py cadswap` puts the hand's
 CAD parts (its CAD build, e.g. `figures/best_hands/cad/3af4`) on the sim bodies of the same name. The export's
 `bodies.npz` has every body's pose per frame. Then render with the camera of the ORCA clip of that task (from its
@@ -383,8 +396,8 @@ above, set `RATE = 1`. The moves end by about 7.6 s; the slide's media duration 
 `figures/case_opening/case_opening.mp4` (26.6 s, 1920×1080, 30 fps, with sound): a case-opening reel. Cards of the
 evolved hands (`figures/best_hands/renders/`) slow under a thin yellow marker in a circular window over a procedural
 equipment case. Each card's bar is coloured by its fitness × ORCA (< 1.2 blue, < 1.5 purple, < 1.75 pink, else red), and
-the two cards beside the winner are the runners-up ce76 and 8662. The strip stops on a gold card (a 3D laurel and coin
-with a "?"), which comes forward spinning and opens in a flash on the best hand, 3af4. It then turns for 20 s above a
+the two cards beside the winner are runners-up (`--near`, now 3af4 and ce76). The strip stops on a gold card (a 3D laurel and coin
+with a "?"), which comes forward spinning and opens in a flash on the best hand, 92d9 (`--best`; until 2026-12-14 3af4). It then turns for 20 s above a
 gold-trimmed nameplate, in the cover's materials (its export `figures/best_hands/obj/tt_3af4`, see `best_hands.py`).
 Everything is built and rendered in Blender (Cycles).
 
@@ -401,7 +414,9 @@ each of the last six bursts (`REF_CROSS`, measured from the clip; a cubic throug
 The gold card comes forward on the clip's swell and the flash peaks on its reveal hit (`OPEN1`). The other timeline
 constants are at the top of the script.
 
-Rendered on Brev's CPU worker in two chunks, then muxed (`--encode-only`). Inputs: `scripts/{case_opening,lineage_cover}.py`,
+Rendered on Brev's CPU worker in two chunks, then muxed (`--encode-only`). 92d9 is newer than the hands slide, so it is not in
+`figures/best_hands/data.json`; the render copy of that file gets its entry appended (short `92d9`, model "GPT-6.3 Astra",
+`vs_orca` 2.424) and its turntable export `obj/tt_92d9` (CAD build of `results/design_tree/specs/20261213-2019-g9s2c0-92d9.json`). Inputs: `scripts/{case_opening,lineage_cover}.py`,
 `template/fonts/`, `figures/best_hands/{data.json,renders/,obj/tt_3af4/}` and the clip, copied into the same layout
 under `~/lschen_pomdar/presentation_renders/case_opening/presentation/`:
 
@@ -411,7 +426,7 @@ F=$L/venv313/lib/python3.13/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x
 for r in 0:400 400:799; do
   $L/gpuq/bin/gpuq submit --gpu 0 --cpus 48 --name pres_case --log $C/render_${r/:/_}.log -- env CUDA_VISIBLE_DEVICES= \
     $B -b -t 48 -P $C/presentation/scripts/case_opening.py -- $C/presentation/figures/case_opening/case_opening.mp4 \
-    --samples 48 --device cpu --frames $r
+    --samples 48 --device cpu --frames $r --best 92d9 --near 3af4,ce76
 done
 # when both are done
 FFMPEG=$F $B -b -P $C/presentation/scripts/case_opening.py -- $C/presentation/figures/case_opening/case_opening.mp4 --encode-only

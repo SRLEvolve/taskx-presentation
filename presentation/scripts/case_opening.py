@@ -32,7 +32,8 @@ PRES = HERE.parent
 HANDS = PRES / "figures/best_hands"
 FONTS = PRES / "template/fonts"
 
-BEST = "3af4"
+BEST = "3af4"                # --best: the hand the gold card opens on (its data.json entry and obj/tt_<id>)
+NEAR = ("ce76", "8662")      # --near: the runners-up either side of the gold card
 FPS = 30
 # timeline (s)
 # The timeline follows the reference clip (REF_CLIP, from REF_START on, played from video time 0): its card
@@ -538,7 +539,7 @@ def build(width, height, samples, device="gpu"):
     weights = [5.0 if h["vs_orca"] < 1.2 else 3.0 if h["vs_orca"] < 1.5 else 1.4 if h["vs_orca"] < 1.75 else 0.5
                for h in pool]
     seq = rng.choices(pool, weights, k=N_CARDS)
-    seq[GOLD_I - 1], seq[GOLD_I + 1] = by_short["ce76"], by_short["8662"]   # near misses either side
+    seq[GOLD_I - 1], seq[GOLD_I + 1] = by_short[NEAR[0]], by_short[NEAR[1]]   # near misses either side
 
     for i in range(1, N_CARDS):
         if i in (GOLD_I - 1, GOLD_I, GOLD_I + 1):
@@ -876,6 +877,7 @@ def encode(frames: Path, wav: Path, out: Path) -> None:
 
 
 def main():
+    global BEST, NEAR
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("out", type=Path)
@@ -888,7 +890,10 @@ def main():
                     help="cpu: never touch a GPU (Brev's CPU worker; also set CUDA_VISIBLE_DEVICES=)")
     ap.add_argument("--encode-only", action="store_true",
                     help="only mux the frames already in <out>.frames (e.g. after rendering in chunks with --frames)")
+    ap.add_argument("--best", default=BEST, help="short id of the revealed hand (default %(default)s)")
+    ap.add_argument("--near", default=",".join(NEAR), help="the two runners-up beside the gold card, a,b")
     a = ap.parse_args(argv)
+    BEST, NEAR = a.best, tuple(a.near.split(","))
     out = a.out.resolve()
     wav = out.with_suffix(".wav")
     write_audio(wav)
