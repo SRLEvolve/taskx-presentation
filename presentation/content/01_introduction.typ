@@ -333,6 +333,16 @@
     name,
   )]
 
+// presio autoplays only one plain video per slide, so each slide's two clips are one side-by-side video
+// (scripts/README.md, "Side-by-side video pairs"); the shorter clip holds its last frame.
+#let pair(name) = grid.cell(colspan: 2, media(
+  path("../figures/videos/" + name + ".mp4"),
+  placeholder: image("../figures/videos/" + name + "_poster.jpg"),
+  controls: false,
+  width: 100%,
+  aspect-ratio: 1988 / 540,
+))
+
 #slide[
   = POMDAR
 
@@ -345,7 +355,7 @@
     row-gutter: 0.6em,
     // Task labels in their family's colour, as on the previous slide (H horizontal, G grasping).
     family-label("H5 Pinch", rgb("#5aa9e6")), family-label("G2 Sphere", rgb("#f5b700")),
-    rollout("h5_pinch_rollout"), rollout("g2_sphere_rollout"), // both on one step, so both start together
+    pair("pomdar_pair"), // H5 Pinch | G2 Sphere, one video so both start together
   )
   #v(1fr)
 ]
