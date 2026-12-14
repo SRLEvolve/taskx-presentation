@@ -581,18 +581,3 @@ ffmpeg -i sphere_good.MOV -map 0:v:0 -an -vf "$VF" -c:v libx264 -crf 26 -preset 
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 figures/demo/sphere_demo.mp4   # same for pinch
 ffmpeg -ss 5 -i figures/demo/sphere_demo.mp4 -frames:v 1 -q:v 3 figures/demo/sphere_demo_poster.jpg  # pinch: -ss 4
 ```
-
-## Side-by-side video pairs (POMDAR, Our best hand on the tasks, Demo)
-
-presio autoplays only one plain video per slide: the first that starts claims the slide and the other stays paused.
-So each slide's two clips are one video, each side 960 × 540 with a 68 px black gap (the grid's 1.5em gutter at
-351.9 pt columns). The shorter clip holds its last frame. Run from `figures/`:
-
-```sh
-pair(){ # left right out fps duration
-  ffmpeg -v error -y -i "$1.mp4" -i "$2.mp4" -filter_complex "[0:v]fps=$4,scale=960:540,setsar=1,tpad=stop_mode=clone:stop_duration=60[a];[1:v]fps=$4,scale=960:540,setsar=1,tpad=stop_mode=clone:stop_duration=60,pad=1028:540:68:0:black[b];[a][b]hstack=inputs=2,trim=duration=$5[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart "$3.mp4"
-  ffmpeg -v error -y -i "$1_poster.jpg" -i "$2_poster.jpg" -filter_complex "[0:v]scale=960:540,setsar=1[a];[1:v]scale=960:540,setsar=1,pad=1028:540:68:0:black[b];[a][b]hstack=inputs=2" -q:v 3 "$3_poster.jpg"; }
-pair videos/h5_pinch_rollout videos/g2_sphere_rollout videos/pomdar_pair 25 20.04
-pair videos/3af4_h5_pinch_rollout videos/3af4_g2_sphere_rollout videos/3af4_pair 25 20.04
-pair demo/pinch_demo demo/sphere_demo demo/demo_pair 30 15.63
-```

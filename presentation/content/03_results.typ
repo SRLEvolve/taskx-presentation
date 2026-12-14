@@ -61,16 +61,6 @@
 )
 #let family-label(name, col) = [#box(baseline: -0.15em, circle(radius: 0.28em, fill: col)) #h(0.25em) #text(fill: col, weight: "bold", name)]
 
-// presio autoplays only one plain video per slide, so each slide's two clips are one side-by-side video
-// (scripts/README.md, "Side-by-side video pairs"); the shorter clip holds its last frame.
-#let pair(name) = grid.cell(colspan: 2, media(
-  path("../figures/videos/" + name + ".mp4"),
-  placeholder: image("../figures/videos/" + name + "_poster.jpg"),
-  controls: false,
-  width: 100%,
-  aspect-ratio: 1988 / 540,
-))
-
 #slide[
   = Our best hand on the tasks
 
@@ -80,7 +70,7 @@
     column-gutter: 1.5em,
     row-gutter: 0.6em,
     family-label("H5 Pinch", rgb("#5aa9e6")), family-label("G2 Sphere", rgb("#f5b700")),
-    pair("3af4_pair"), // H5 Pinch | G2 Sphere, one video so both start together
+    rollout("3af4_h5_pinch_rollout"), rollout("3af4_g2_sphere_rollout"),
   )
   #v(1fr)
 ]
