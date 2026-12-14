@@ -77,13 +77,13 @@ M-series GPU.
 
 ## `fog_cover.py`: the cover's last hand in fog
 
-Cuts the fourth slot (the full render) out of `lineage_cover.png` and shrouds it, as a looping GIF on black,
-`figures/lineage/lineage_cover_fog.gif` (plus `_poster.png`, its first frame, for PDF viewers): fog spread over the slot that churns
+Cuts the fourth slot (the full render) out of `lineage_cover.png` and shrouds it, as a looping video on black,
+`figures/lineage/lineage_cover_fog.mp4` (plus `_poster.jpg`, its first frame, for PDF viewers): fog spread over the slot that churns
 in place (no wind), the hand blurred more where the fog is thick, and small sparkles that twinkle around it. The
 slide lays it over that slot. The fog is noise that is periodic in time and each sparkle twinkles a whole number of
-times per loop, so the loop has no seam. Run `uv run scripts/fog_cover.py figures/lineage/lineage_cover_fog.gif` from
+times per loop, so the loop has no seam. Run `uv run scripts/fog_cover.py figures/lineage/lineage_cover_fog.mp4` from
 `presentation/` (about 30 s); the options are `--density`, `--blur`, `--sparkles`, `--sparkle`, `--frames`, `--fps`,
-`--width` and `--seed`.
+`--width` and `--seed`. A `.gif` output name still writes a GIF, but it is about 30 times larger.
 
 ## `policy_rollout.py`: video of a trained policy
 
@@ -365,6 +365,12 @@ python -I $P/scripts/best_hands.py $M $D --max-from "GPT-6.3 Astra=1"
 Hands 4 and on are embedded from `renders_small/` (256 px copies the script makes with `magick`), so the page stays a
 few MB with ~90 hands. Hands without a render are left out (the script names them). `BUILT` at the top of
 `best_hands.py` names the built hand, shown large as the third.
+
+`extra_tasks.json` fills in tasks the large hands' own campaigns did not score, so all three show the same rows
+(3af4 C1; ce76 G4, C4; ea05 C1, V2). They were trained afterwards on Brev as trainlab runs without an agent, with the
+recipe of a campaign that scores the task (8 learners, seed 1, CPU-scored) and the design's build pose; the red dots
+are that campaign's ORCA seed. ea05's own rows use its campaign's training-time score, its C1 and V2 rows the CPU
+score. Hands without a render are left out before `--max-from`, so a newer unrendered Astra hand does not replace 3af4.
 
 The turntables in the repo are still the earlier 8 s turns (`--seconds 8`, 30 fps, 720 px, 24 samples; same
 camera, so their first frame matches the stills); the page plays them at half speed (`RATE`). With the 24 s renders

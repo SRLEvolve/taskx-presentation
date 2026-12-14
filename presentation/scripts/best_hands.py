@@ -11,6 +11,8 @@ hands evolved by that model (the slide keeps one GPT-6.3 Astra hand: its best on
 
 For every hand it keeps the per-learner progress on each fitness and filter task, and the same task's per-learner
 values of its campaign's ORCA replica seed (the red dots, as the dashboard's "compare to" on a design page).
+<out>/extra_tasks.json adds tasks a hand's own campaign did not score, trained afterwards so the three hands shown
+large cover the same tasks (role "extra"; ORCA = the seed of a campaign that scores the task, see its "note").
 
 The pictures are Blender renders of each hand's CAD model, <out>/renders/<short id>.png (RGBA, transparent
 background), made with lineage_cover.py as in scripts/README.md; `--list` prints the chosen hands and their spec
@@ -34,7 +36,11 @@ SHORT = {"G2Sphere": "G2", "G4CylinderSmall": "G4", "C4Fidget": "C4", "H5Pinch":
          "C1Thread": "C1", "H1Scissors": "H1", "G1Wheel": "G1"}
 
 
-def load(mirror: Path) -> list[dict]:
+def load(mirror: Path, extra_file: Path | None = None) -> list[dict]:
+    extra: dict[str, list[dict]] = {}
+    if extra_file and extra_file.exists():
+        for x in json.loads(extra_file.read_text())["tasks"]:
+            extra.setdefault(x["hand"], []).append(x)
     hands = []
     for camp in sorted(p for p in mirror.iterdir() if (p / "campaign.json").exists()):
         if "simplify" in camp.name:
@@ -56,7 +62,12 @@ def load(mirror: Path) -> list[dict]:
                               "mean": round(s["mean"], 4), "values": [round(v, 4) for v in s["values"]],
                               "orca_mean": round(o["mean"], 4) if o.get("values") else None,
                               "orca_values": [round(v, 4) for v in o.get("values", [])]})
-            tasks.sort(key=lambda t: t["role"] != "fitness")  # fitness tasks first, then the filter
+            for x in extra.get(n["id"][-4:], []):
+                o = x["orca_values"]
+                tasks.append({"task": x["task"], "short": SHORT.get(x["task"], x["task"][:2]), "role": "extra",
+                              "mean": round(sum(x["values"]) / len(x["values"]), 4), "values": x["values"],
+                              "orca_mean": round(sum(o) / len(o), 4), "orca_values": o, "run": x["run"]})
+            tasks.sort(key=lambda t: t["role"] == "filter")  # fitness and extra tasks first, then the filter
             hands.append({"id": n["id"], "short": n["id"][-4:], "campaign": camp.name, "generation": n["generation"],
                           "accepted": bool(n.get("accepted")), "model": MODELS.get(model, model), "model_id": model,
                           "vs_orca": fit["vsOrca"], "fitness": round(fit["mean"], 4), "fitness_sem": round(fit["sem"], 4),
@@ -77,7 +88,14 @@ def main(argv=None) -> None:
 
     cap = {m: int(n) for m, n in (x.rsplit("=", 1) for x in a.max_from)}
     hands, used = [], {}
-    for h in load(a.mirror):
+    found = load(a.mirror, a.out / "extra_tasks.json")
+    if not a.list:  # hands without a render are left out before the --max-from caps, so a newer, unrendered hand
+        # does not push a rendered one of the same model off the slide
+        missing = [h["short"] for h in found[: a.top] if not (a.out / "renders" / f"{h['short']}.png").exists()]
+        if missing:
+            print("no render yet, left out:", " ".join(missing))
+        found = [h for h in found if (a.out / "renders" / f"{h['short']}.png").exists()]
+    for h in found:
         used[h["model"]] = used.get(h["model"], 0) + 1
         if used[h["model"]] <= cap.get(h["model"], a.top):
             hands.append(h)
@@ -86,10 +104,6 @@ def main(argv=None) -> None:
         for h in hands:
             print(h["short"], a.mirror.parent / "specs" / f"{h['id']}.json")
         return
-    missing = [h["short"] for h in hands if not (a.out / "renders" / f"{h['short']}.png").exists()]
-    if missing:
-        print("no render yet, left out:", " ".join(missing))
-        hands = [h for h in hands if h["short"] not in missing]
     (a.out / "data.json").write_text(json.dumps({"source": str(a.mirror), "hands": hands}, indent=1) + "\n")
 
     page = []
