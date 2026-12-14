@@ -5,13 +5,32 @@
 #slide[
   = Our best hand
 
-  // TODO(Ben): reuse figures/task_intro (ORCA → blurred hand), unblur the best evolved hand at the end,
-  // and morph through its lineage with each change highlighted (red / a "pop" around the edit).
-  // Ends on: "and now in the real world" → demo.
-  #placeholder(height: 1fr)[
-    Lineage replay: ORCA → … → best hand, changes highlighted \
-    Still rendering.
-  ]
+  #speaker-notes(
+    "This is how the best hand came about, three accepted steps from the ORCA replica. Each step rebuilds one finger: the old parts come off in red, the new ones dock. Step 1, the little finger becomes an arm that sweeps under the object: 1.50 times ORCA. Step 2, the middle finger folds back over an arch: 1.88. Step 3, the ring finger becomes a long beam with a foot: 2.22 times ORCA. The replica itself scores 1.07, so that is the spread between two runs of nearly the same hand.",
+  )
+
+  // The best hand's lineage (campaign 20261211-2228-orca_replica_astra_6_3_n: seed 76e4 -> 0792 -> 915a -> 3af4),
+  // replayed as a rebuild on one fixed mount: per step the old finger's parts turn red and come off, the new ones dock,
+  // and the score vs ORCA appears below. A 14.75 s Blender movie of the four CAD builds with an HTML caption layer
+  // (figures/best_lineage/index.html, scripts/best_lineage_replay.py; see scripts/README.md). Added by Patrik on
+  // 14 Dec while this slide was still the placeholder; Ben: replace or drop it as you see fit.
+  // Before (Ben's plan): reuse figures/task_intro (ORCA → blurred hand) and unblur the best hand at the end.
+  #block(height: 1fr, width: 100%, layout(size => media(
+    path("../figures/best_lineage/index.html"),
+    name: "best_lineage.html", // the HTML figures are all index.html; presio needs distinct attachment names
+    assets: (
+      path("../figures/best_lineage/Inter-Regular.ttf"),
+      path("../figures/best_lineage/Inter-SemiBold.ttf"),
+      path("../figures/best_lineage/our_best_hand.mp4"),
+    ),
+    placeholder: image("../figures/best_lineage/poster.jpg", width: 100%, height: 100%, fit: "contain"),
+    controls: false,
+    autoplay: true, // starts with the slide
+    duration: 15, // three rebuilds (little, middle, ring finger), then the best hand turns; holds the last frame
+    loop: false,
+    width: size.width,
+    height: size.height,
+  )))
 ]
 
 // The hand we printed and built: ea05 (campaign 20261210-1954-orca_minus_middle_little, gen 1), next to ORCA. Not

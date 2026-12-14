@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Our best hand</title>
+<!-- The frame is the 25.7 cm wide slide content area. ?static holds the last video frame
+     with its captions for poster.jpg. ?t=<seconds> holds a chosen moment. -->
+<style>
+  @font-face { font-family: Inter; src: url("Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: Inter; src: url("Inter-SemiBold.ttf"); font-weight: 600; }
+  :root { --cm: calc(100vw / 25.7); --em: calc(var(--cm) * 16.5 / 28.3465); --muted: #969696; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Inter, system-ui, sans-serif; }
+  video { position: absolute; display: block; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  /* From 16:9 to 2:1 the contained movie uses the entire height. Its bottom 19% is clear. */
+  #edit, #steps { position: absolute; color: white; line-height: 1; white-space: nowrap; text-align: center; }
+  #edit { top: 84.5%; transform: translateY(-50%); width: 100%; font-size: calc(0.8 * var(--em)); }
+  #steps { inset: 88% 9% 1.4%; display: grid; grid-template-columns: repeat(4, 1fr);
+           padding: 0; margin: 0; list-style: none; }
+  li { position: relative; display: grid; grid-template-rows: 40% 60%; align-items: center; }
+  li + li::before { content: "→"; position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%);
+                    font-size: calc(0.95 * var(--em)); color: var(--mark, var(--muted)); }
+  .name { font-size: calc(0.6 * var(--em)); color: var(--mark, var(--muted)); }
+  .score { font-size: calc(0.9 * var(--em)); font-weight: 600; color: var(--score, white); }
+  .future { --mark: #575757; }
+  .future .score, .waiting .score { visibility: hidden; }
+  #steps.final li:last-child .score { font-size: calc(1.14 * var(--em)); }
+</style></head>
+<body>
+<video id="v" src="our_best_hand.mp4" muted autoplay playsinline preload="auto"></video>
+<div id="edit"></div>
+<ol id="steps" aria-label="Hand designs and scores relative to ORCA">
+  <li><span class="name">ORCA replica</span><span class="score">1.07×</span></li>
+  <li class="future"><span class="name">Little finger</span><span class="score">1.50×</span></li>
+  <li class="future"><span class="name">Middle finger</span><span class="score">1.88×</span></li>
+  <li class="future"><span class="name">Ring finger</span><span class="score">2.22 × ORCA</span></li>
+</ol>
+<script>
+// Caption cues from timeline.json, in zero-based video frames. End is exclusive.
+const TIMELINE = {
+  fps: 48, // 708 frames rendered for 30 fps, encoded at 48 fps: 14.75 s
+  steps: [
+    { start: 30,  dock: 143, fade_start: 144, end: 168 },
+    { start: 222, dock: 335, fade_start: 336, end: 360 },
+    { start: 414, dock: 527, fade_start: 528, end: 552 }
+  ],
+  final_hold: { start: 552, last_frame: 707 }
+};
+const lines = [
+  "Little finger: sweeping arm and contact shoe",
+  "Middle finger: folded back over an arch",
+  "Ring finger: long beam with a foot"
+];
+const v = document.getElementById("v"), edit = document.getElementById("edit");
+const steps = document.getElementById("steps");
+const ease = x => x * x * (3 - 2 * x);
+const tint = (end, f) => "rgb(" + [255, 90, 54].map(c => Math.round(c + (end - c) * f)).join(",") + ")";
+
+// Derive the entire caption state from the displayed frame, including after a seek.
+function frame(t, presented = false) {
+  // Presented timestamps are frame boundaries rounded to microseconds.
+  // An arbitrary seek time, in contrast, can fall anywhere inside a frame.
+  const k = presented ? Math.round(t * TIMELINE.fps) : Math.floor(t * TIMELINE.fps + 0.00001);
+  const final = k >= TIMELINE.final_hold.start;
+  let line = "";
+  TIMELINE.steps.forEach((cue, i) => {
+    const item = steps.children[i + 1];
+    if (k >= cue.start) line = lines[i];
+    item.className = k < cue.start ? "future" : k < cue.dock ? "waiting" : "";
+    if (k >= cue.start && k < cue.end) {
+      const f = ease(Math.max(0, (k - cue.fade_start) / (cue.end - cue.fade_start)));
+      item.style.setProperty("--mark", tint(150, f));
+      item.style.setProperty("--score", tint(255, f));
+    } else {
+      item.style.removeProperty("--mark");
+      item.style.removeProperty("--score");
+    }
+  });
+  steps.classList.toggle("final", final);
+  if (final) line = "Our best hand so far";
+  if (edit.textContent !== line) edit.textContent = line;
+}
+
+const qs = new URLSearchParams(location.search);
+if (qs.has("static") || qs.has("t")) {
+  v.autoplay = false;
+  v.pause();
+  // Seek inside the last frame, avoiding the end-of-stream boundary.
+  const last = (TIMELINE.final_hold.last_frame + 0.5) / TIMELINE.fps;
+  const t = qs.has("static") ? last : Math.min(last, Math.max(0, parseFloat(qs.get("t")) || 0));
+  const seek = () => { v.currentTime = t; };
+  if (v.readyState >= 1) seek();
+  else v.addEventListener("loadedmetadata", seek, { once: true });
+  frame(t);
+} else {
+  frame(0);
+  // Follow the movie clock through startup, buffering and the final frame.
+  if (v.requestVideoFrameCallback) {
+    const tick = (_, data) => { frame(data.mediaTime, true); v.requestVideoFrameCallback(tick); };
+    v.requestVideoFrameCallback(tick);
+  } else {
+    const tick = () => { frame(v.currentTime); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  v.addEventListener("ended", () => frame(TIMELINE.final_hold.last_frame / TIMELINE.fps));
+  // The deck viewer can pause, scrub and restart the movie: follow every seek, also after the end.
+  v.addEventListener("seeked", () => frame(v.currentTime));
+}
+</script>
+</body></html>
