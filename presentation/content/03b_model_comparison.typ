@@ -46,7 +46,7 @@
 // random corpus fades in, ORCA and three corpus hands appear with their embeddings; the last frame holds.
 // index.html starts on that frame: each model draws its best line of descent, then the camera tilts, the map becomes
 // the ORCA level, and every scored design rises to its fitness.
-#let explore-map(page, name, poster, duration, autoplay: true) = block(height: 1fr, width: 100%, layout(size => media(
+#let explore-map(page, name, poster, duration) = block(height: 1fr, width: 100%, layout(size => media(
   path("../figures/explore_map/" + page),
   name: name, // the HTML figures are all index.html; presio needs distinct attachment names
   assets: (
@@ -62,7 +62,6 @@
   placeholder: image("../figures/explore_map/" + poster, width: 100%, height: 100%, fit: "contain"),
   controls: false,
   duration: duration,
-  autoplay: autoplay,
   loop: false,
   width: size.width,
   height: size.height,
@@ -74,7 +73,10 @@
   #speaker-notes("Better models make better hands. But where do they look? To see that, we represent every hand as an embedding. An encoder turns the hand into a vector of 64 numbers. It is the encoder half of an autoencoder over the hand's joint tree, adapted from GLSO. Similar hands get similar vectors, so they land close together. Each grey dot is a hand the encoder was trained on: ORCA changed at random, 20 thousand of the 2 million, with the dense middle thinned so the outskirts show. The three hands we show were held out. Little finger splayed: right next to ORCA, and its numbers barely change. No thumb: further out. Three fingers: far away, very different numbers. If asked: distance to ORCA is exact, the direction is a projection.")
 
   #cite(<hu2022glso>, form: none) // the figure's footnote names GLSO; this puts it in the references
-  #explore-map("embed.html", "explore_map_embed.html", "poster_embed.jpg", 13, autoplay: false) // starts on click, not with the slide; hands in by 12.8 s, then hold
+  // Starts on the next click: step 1 is empty (the animation's first frame is black too), step 2 brings in the
+  // animation, which plays at once.
+  #only(1, block(height: 1fr, width: 100%))
+  #only("2-", explore-map("embed.html", "explore_map_embed.html", "poster_embed.jpg", 13)) // hands in by 12.8 s, then hold
 ]
 
 #slide[
