@@ -304,6 +304,14 @@ python -I explore_map.py $I out --latents $I/campaign_map_v2/train_dots/map_late
   --pics '{"orca": [300, 230], "252893": [300, 600], "37147": [1300, 190], "299394": [1300, 580]}'
 ```
 
+Since 2026-12-14 the campaign designs come from `idea2/campaign_map_v3/` (`map_v3.sh`). It holds the finished Astra 6.3 campaign
+(41 nodes, best 92d9). The designs are re-prepped and re-encoded with the same v2 run by `vae_v2/encode_camps.py`, and the 400k
+corpus latents are reused. `--table $I/campaign_map_v3/camps_table.json --g1-table $I/campaign_map_v2/camps_table.json`
+keeps G1 from the older design set, so the corpus, slide A and the old designs stay exactly where they were.
+`--score vsorca` sets the pin heights and labels to the dashboard's `fitness.vsOrca` (the staircase's numbers: Sol 1.25,
+Astra 6 1.89, Astra 6.3 2.42) instead of fitness over the campaign's own ORCA seed, so the seeds sit at 1.07-1.32x.
+The slide's data is `campaign_map_v3/out_vsorca` (`map_v3_vsorca.sh`).
+
 The v1 VAE (567k hands, A, B, C, D) with training dots: `--latents $I/campaign_map_train/map_latents_train.npz`. With no
 options the script rebuilds the original v1 test-split map.
 

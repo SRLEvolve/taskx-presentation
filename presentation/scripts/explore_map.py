@@ -79,6 +79,10 @@ def main():
     ap.add_argument("--flatten", type=float, default=1.0, help="with --even: 1 = about the same dots per cell, 0.5 = "
                     "density -> its square root, 0 = uniform over hands")
     ap.add_argument("--parts", default=",".join(map(str, CORPUS_PARTS)), help="corpus parts drawn as dots")
+    ap.add_argument("--score", choices=("seed", "vsorca"), default="seed", help="pin height: fitness / the campaign's own "
+                    "ORCA seed (seed), or the dashboard's fitness.vsOrca, the number the staircase slide shows (vsorca)")
+    ap.add_argument("--g1-table", type=Path, help="compute G1 only from the designs in this (older) camps_table.json, so "
+                    "a campaign that grew keeps the map's directions: corpus, slide-A hands and old designs stay put")
     a = ap.parse_args()
     cm_dir, data = a.idea2 / "campaign_map", a.data or a.idea2 / "vae_data" / "data_abcd"
     spec_data = a.idea2 / "vae_data" / "data_abcd"   # the slide-A hands' specs (HANDS are data_abcd test indices)
@@ -93,11 +97,12 @@ def main():
     # campaigns, seeds, G1
     camp = {m: [i for i, t in enumerate(T) if t["camp"].startswith(p)] for m, p in CAMPS.items()}
     seed = {m: next(i for i in camp[m] if T[i]["gen"] == 0) for m in CAMPS}
-    disp = np.array([Z[i] - Z[seed[m]] for m in G1_CAMPS for i in camp[m]])
+    g1_ids = {t["id"] for t in json.load(open(a.g1_table)) if t["enc_i"] is not None} if a.g1_table else None
+    disp = np.array([Z[i] - Z[seed[m]] for m in G1_CAMPS for i in camp[m] if g1_ids is None or T[i]["id"] in g1_ids])
     B = np.linalg.svd(disp, full_matrices=False)[2][:2]
     # SVD signs are arbitrary: orient so Astra 6.3's edits head +x and Astra 6's +y (the v1 slide's [-1, 1] flip)
     for k, m in ((0, "Astra 6.3"), (1, "Astra 6")):
-        if (np.array([Z[i] - Z[seed[m]] for i in camp[m]]) @ B[k]).mean() < 0:
+        if (np.array([Z[i] - Z[seed[m]] for i in camp[m] if g1_ids is None or T[i]["id"] in g1_ids]) @ B[k]).mean() < 0:
             B[k] = -B[k]
 
     def radial(v):   # exact length, G1 direction
@@ -109,7 +114,7 @@ def main():
         rows = sorted(camp[m], key=lambda i: T[i]["gen"])
         fit0 = T[seed[m]]["fit"]
         scored = [i for i in rows if T[i]["fit"] is not None]
-        best = max(scored, key=lambda i: T[i]["fit"])
+        best = max(scored, key=lambda i: T[i]["vsOrca"] if a.score == "vsorca" else T[i]["fit"])
         lin, i = set(), best
         while i is not None:
             lin.add(i); i = row.get(T[i]["parent"])
@@ -133,7 +138,8 @@ def main():
             designs.append({"m": m, "id": t["id"][-4:], "gen": t["gen"], "parent": t["parent"][-4:], "status": t["status"],
                             "lin": i in lin, "x": round(float(p[0]), 3), "y": round(float(p[1]), 3),
                             "d": round(float(np.linalg.norm(Z[i] - zo)), 2),
-                            "rel": round(t["fit"] / fit0, 3) if t["fit"] is not None else None})
+                            "rel": (None if t["fit"] is None else
+                                    round(t["vsOrca"], 3) if a.score == "vsorca" else round(t["fit"] / fit0, 3))})
     print(f"designs: {len(designs)}, worst distance error {err:.1e}")
 
     # corpus sample and slide-A hands (same rows and order as encode_all.py)
