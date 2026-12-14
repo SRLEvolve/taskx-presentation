@@ -27,7 +27,5 @@
     family-label("H5 Pinch", rgb("#5aa9e6")), family-label("G2 Sphere", rgb("#f5b700")),
     demo("pinch"), demo("sphere"),
   )
-  #v(0.6em)
-  #align(center, text(size: 0.8em, fill: muted)[The built hand (ea05) · 1.5× speed · live demo after the talks])
   #v(1fr)
 ]
