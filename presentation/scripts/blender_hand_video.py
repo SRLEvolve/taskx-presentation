@@ -114,7 +114,7 @@ def save_anim(out: Path, pos, quat, cams, fps: float, names: list[str], **meta) 
 
 
 def turntable(src: Path, out: Path, seconds: float, fps: int, still: bool, zoom: float, elevation: float,
-              meshdir: Path | None = None) -> None:
+              meshdir: Path | None = None, primitives: bool = False) -> None:
     import mujoco
     import numpy as np
 
@@ -130,11 +130,16 @@ def turntable(src: Path, out: Path, seconds: float, fps: int, still: bool, zoom:
              and m.geom_dataid[g] >= 0]
     if not geoms:  # not a CAD build: every visible mesh
         geoms = [g for g in hand.visible if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
+    if primitives:  # a sim model with no CAD build: its capsules and boxes too (links pale, palm graphite)
+        geoms = list(hand.visible)
     out.mkdir(parents=True, exist_ok=True)
     def material_of(g):
         mat = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MATERIAL, m.geom_matid[g]) or ""
         if mat.startswith("cad_"):
             return mat
+        if primitives:
+            name = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g) or ""
+            return "cad_Graphite_PETG" if name.startswith(("palm", "mount")) else "cad_ASA"
         # not a CAD build (the real ORCA): palm and finger shells pale, the rest graphite, as in the rollouts
         mesh = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MESH, m.geom_dataid[g]) or ""
         return "cad_ASA" if any(k in mesh for k in PALE) else "cad_Graphite_PETG"
@@ -439,6 +444,8 @@ def main() -> None:
     tt.add_argument("--zoom", type=float, default=1.3)
     tt.add_argument("--elevation", type=float, default=-12.0)
     tt.add_argument("--meshdir", type=Path, help="mesh folder for an <include> fragment such as orca_v1.xml")
+    tt.add_argument("--primitives", action="store_true",
+                    help="a sim model.xml without a CAD build: export its primitive geoms too")
     rd = sub.add_parser("render", help="export dir -> mp4 (inside Blender)")
     rd.add_argument("src", type=Path)
     rd.add_argument("out", type=Path)
@@ -463,7 +470,7 @@ def main() -> None:
     ec.add_argument("--fps", type=float, default=30)
     a = ap.parse_args(argv)
     if a.cmd == "turntable":
-        turntable(a.src, a.out, a.seconds, a.fps, a.still, a.zoom, a.elevation, a.meshdir)
+        turntable(a.src, a.out, a.seconds, a.fps, a.still, a.zoom, a.elevation, a.meshdir, a.primitives)
     elif a.cmd == "cadswap":
         cadswap(a.src, a.cad, a.out)
     elif a.cmd == "render":

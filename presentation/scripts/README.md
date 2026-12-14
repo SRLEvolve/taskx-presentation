@@ -475,3 +475,27 @@ their links are tinted on the 16-motor hand instead (colour map fitted on the fi
 `figures/bc_lineage/` with scipy, numpy and pillow: `python ../../scripts/train_swap_hands.py /tmp ../train_swap`.
 The callout lines (pin, elbow, label height in `swap.js` `CALLS`) come from `scripts/train_swap_routes.py`, run the
 same way: every line crosses only its own blue link, no other finger and no other line.
+
+## `crazy_hands.py`: the "The craziest hands" slide
+
+`figures/crazy_hands/index.html` shows every hand as a wall of tiles (the hands of the "best hands" slide plus the
+renders in `figures/crazy_hands/renders/`), then nine unusual ones move out into a 3×3 grid with a name, what the hand
+is and its fitness relative to ORCA. The nine and their captions are `PICKS` at the top of the script.
+
+Four picks (`0ffd`, `52bb`, `320e`, `b820`) are creative-angle children of campaign
+`20261209-1338-open_ideas_v1_fix_copy_c`, which ran on a separate supervisor and is not in the design tree. That
+campaign's ORCA replica seed scores 1.50× ORCA, so none of its children on the slide beats its seed. There is no CAD
+build of these hands or of Triad (`evolve` branch `lorenzo/triad`, `designs/triad-r6-e1c2/hand.xml`): their pictures
+are the simulation model (capsules) in the cover's lights and materials, through the `--primitives` option of
+`blender_hand_video.py turntable`:
+
+```sh
+S=taskx-presentation/presentation/scripts/blender_hand_video.py; D=taskx-presentation/presentation/figures/crazy_hands
+python -I $S turntable <design>/2_design/model.xml /tmp/tt_0ffd --still --seconds 24 --fps 24 --primitives
+blender -b -P $S -- render /tmp/tt_0ffd /tmp/still_0ffd.mp4 --width 640 --height 640 --samples 16 --frames 0:1
+magick /tmp/still_0ffd.frames/f00000.png -resize 600x600 $D/renders/0ffd.png
+# Triad: no --primitives (it has meshes), render with --elevation -55
+uv run --with pillow python -I $P/scripts/crazy_hands.py $P/figures/best_hands $D     # from presentation/: paths without $P
+```
+
+Poster: the same Chrome call as for the best hands, on `figures/crazy_hands/index.html?static`, then `posters_to_jpg.py`.

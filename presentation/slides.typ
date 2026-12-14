@@ -78,6 +78,7 @@
   #bibliography("main.bib", style: "ieee")
 ]
 
-// TODO: add a slide with the craziest hands 3x3 grid and rollouts on interesting tasks
+// TODO: rollouts of the craziest hands (content/03f_crazy_hands.typ) on interesting tasks
 #include "content/05_appendix.typ" // backup slides (demo backup: Nelson, Andreas)
+#include "content/03f_crazy_hands.typ" // Lorenzo: the craziest hands, wall of all designs -> 3x3 grid
 #include "content/02c_behavior_cloning.typ" // Patrik: behaviour cloning, backup slides after the appendix
