@@ -6,7 +6,7 @@ The wall is the hands of the "best hands" slide (figures/best_hands/data.json an
 figures/crazy_hands/renders/. The nine hands, their names and captions are PICKS below. Scores are fitness relative to
 ORCA, as on the other slides. Four picks come from campaign 20261209-1338-open_ideas_v1_fix_copy_c (creative angle,
 GPT-6.2 Astra), which is not in the design tree; that campaign's ORCA replica seed scores 1.50x on this scale, so
-its children are not better than their seed. Triad's score is for one task (see PICKS). Their pictures and Triad's are Blender renders of the simulation model
+its children are not better than their seed. Triad's score comes from its own campaign's runs (see PICKS). Their pictures and Triad's are Blender renders of the simulation model
 (capsules, no CAD build): blender_hand_video.py turntable --primitives, see scripts/README.md.
 
 Writes index.html (pictures as data URIs between /*DATA*/ and /*END*/); ?static shows the last frame, ?t=<s> a moment.
@@ -32,10 +32,11 @@ PICKS = [
     ("320e", "Ball applicator", "a pusher in the palm ejects the sphere", "1.35× ORCA · not kept"),
     ("f928", "Reverse ring clamp", "the ring finger turned 180° to face the others", "1.19× ORCA · not kept"),
     ("b820", "Fruit-picker fork", "a fork on the palm around the sphere's post", "failed in training"),
-    # Triad: its own campaign (evolve branch lorenzo/triad), best hand e1_c2 after 10 generations. Against ORCA from the
-    # benchmark start pose (30 Nov, 3 learners): spinner 0.739 vs 0.217; ahead on sphere, level on small cylinder,
-    # behind on scissors (0.75 vs 1.00) and pinch (0 vs 0.08). So the claim is per task, not overall.
-    ("triad", "Triad", "three digits: prompted by us, then evolved", "3.4× ORCA on the spinner"),
+    # Triad: its own campaign (evolve branch lorenzo/triad), best hand e1_c2 after 10 generations. Not the dashboard's
+    # number: against ORCA from the benchmark start pose (experiments/orca_rebaseline there, 30 Nov, 3 learners, CPU
+    # scored), Triad / ORCA is sphere 0.744 / 0.548, small cylinder 0.705 / 0.663, spinner 0.739 / 0.217, pinch
+    # 0 / 0.082: mean of the four ratios 1.46, ratio of the sums 1.45. Scissors (the filter) 0.752 / 1.000.
+    ("triad", "Triad", "three digits: prompted by us, then evolved", "1.45× ORCA"),
 ]
 
 
