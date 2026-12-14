@@ -79,7 +79,7 @@ M-series GPU.
 
 Cuts the fourth slot (the full render) out of `lineage_cover.png` and shrouds it, as a looping video on black,
 `figures/lineage/lineage_cover_fog.mp4` (plus `_poster.jpg`, its first frame, for PDF viewers): fog spread over the slot that churns
-in place (no wind), the hand blurred more where the fog is thick, and small sparkles that twinkle around it. The
+in place (no wind) around the sharp hand (`--blur 1.5` or more blurs it, more where the fog is thick), and small sparkles that twinkle around it. The
 slide lays it over that slot. The fog is noise that is periodic in time and each sparkle twinkles a whole number of
 times per loop, so the loop has no seam. Run `uv run scripts/fog_cover.py figures/lineage/lineage_cover_fog.mp4` from
 `presentation/` (about 30 s); the options are `--density`, `--blur`, `--sparkles`, `--sparkle`, `--frames`, `--fps`,

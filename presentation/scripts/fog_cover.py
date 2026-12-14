@@ -48,8 +48,8 @@ def main():
     p.add_argument("--width", type=int, default=600, help="output width in px")
     p.add_argument("--frames", type=int, default=96)
     p.add_argument("--fps", type=int, default=24)
-    p.add_argument("--density", type=float, default=1.6, help="fog opacity scale (capped at 0.85)")
-    p.add_argument("--blur", type=float, default=3.0, help="blur of the hand in clear air, px (x4 in thick fog)")
+    p.add_argument("--density", type=float, default=3.2, help="fog opacity scale (capped at 0.95)")
+    p.add_argument("--blur", type=float, default=0.0, help="blur of the hand in clear air, px (x4 in thick fog); 0 = sharp")
     p.add_argument("--sparkles", type=int, default=45)
     p.add_argument("--sparkle", type=float, default=1.3, help="sparkle brightness")
     p.add_argument("--seed", type=int, default=3)
@@ -70,10 +70,10 @@ def main():
     yy, xx = np.mgrid[0:H, 0:W] / np.array([H, W])[:, None, None]
     rad = np.hypot((xx - 0.5) / 0.5, (yy - 0.5) / 0.5)
     # The edge is a soft super-Gaussian in rad, roughened per frame by the fog noise (below), so it is no clean circle.
-    oval = np.exp(-((rad / 0.78) ** 4))
+    oval = np.exp(-((rad / 0.9) ** 4))
     low = 0.75 + 0.25 * yy
-    edge = np.clip(np.minimum.reduce([xx, 1 - xx, yy, 1 - yy]) / 0.1, 0, 1) ** 2  # zero at the slot edge, always
-    inner = np.clip(0.75 + 0.4 * halo, 0, 1) * low * edge
+    edge = np.clip(np.minimum.reduce([xx, 1 - xx, yy, 1 - yy]) / 0.2, 0, 1) ** 1.5  # zero at the slot edge, always
+    inner = np.clip(0.85 + 0.3 * halo, 0, 1) * low * edge
 
     # Fog that churns in place (no drift): two noise layers, periodic in t and stretched in t so it moves slowly.
     s = 4  # noise grid is 1/s of the output
@@ -83,13 +83,13 @@ def main():
     small = periodic_noise((T, gh, gw), beta=2.2, seed=a.seed + 1, t_stretch=3)
 
     # The hand, premultiplied, sharp-ish and very blurred; thick fog shows the blurred one.
-    hand = 0.75 * rgb * alpha  # a little dimmed
+    hand = 0.65 * rgb * alpha  # a little dimmed
     soft = np.stack([gaussian_filter(hand[..., c], a.blur) for c in range(3)], -1)
     blurry = np.stack([gaussian_filter(hand[..., c], a.blur * 4) for c in range(3)], -1)
 
     # Sparkles: points near the hand that twinkle a whole number of times per loop.
     rng = np.random.default_rng(a.seed + 2)
-    weight = (np.sqrt(halo) * oval).ravel() ** 1.5
+    weight = (np.sqrt(halo) * oval).ravel()
     idx = rng.choice(H * W, size=a.sparkles, replace=False, p=weight / weight.sum())
     sy, sx = np.divmod(idx, W)
     cycles = rng.integers(1, 4, a.sparkles)
@@ -112,8 +112,8 @@ def main():
             n = 0.65 * big[t] + 0.35 * small[t]
             n = np.asarray(Image.fromarray(n.astype(np.float32)).resize((W, H), Image.BICUBIC))
             fog = np.clip((n + 1.2) / 2.4, 0, 1) ** 1.2
-            envelope = inner * np.exp(-((rad * (1 - 0.12 * np.clip(n, -2, 2))) / 0.78) ** 4)
-            d = np.clip(a.density * fog * envelope, 0, 0.85)[..., None]
+            envelope = inner * np.exp(-((rad * (1 - 0.12 * np.clip(n, -2, 2))) / 0.9) ** 4)
+            d = np.clip(a.density * fog * envelope, 0, 0.95)[..., None]
             m = np.clip(0.3 + 1.2 * fog * envelope, 0, 1)[..., None]
             h = soft * (1 - m) + blurry * m
             # Thin fog is dim and hides more than it lights; only the dense wisps glow.
