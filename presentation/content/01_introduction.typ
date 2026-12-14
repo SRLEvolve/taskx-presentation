@@ -344,8 +344,8 @@
     column-gutter: 1.5em,
     row-gutter: 0.6em,
     // Task labels in their family's colour, as on the previous slide (H horizontal, G grasping).
-    family-label("H5 Pinch", rgb("#5aa9e6")), [#uncover("2-")[#family-label("G2 Sphere", rgb("#f5b700"))]],
-    rollout("h5_pinch_rollout"), only("2-")[#rollout("g2_sphere_rollout")],
+    family-label("H5 Pinch", rgb("#5aa9e6")), family-label("G2 Sphere", rgb("#f5b700")),
+    rollout("h5_pinch_rollout"), rollout("g2_sphere_rollout"), // both on one step, so both start together
   )
   #v(1fr)
 ]
