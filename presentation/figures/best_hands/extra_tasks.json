@@ -1,5 +1,5 @@
 {
- "note": "Tasks a hand's own campaign did not score, trained afterwards for the slide (2026-12-13): trainlab runs without an agent, the scoring campaign's recipe (8 learners, seed 1, CPU-scored, gpuq prio 0), start pose = the design's build pose. orca_values: that campaign's ORCA replica seed.",
+ "note": "Tasks a hand's own campaign did not score, trained afterwards for the slide (2026-12-13): trainlab runs without an agent, the scoring campaign's recipe (8 learners, seed 1, CPU-scored, gpuq prio 0), start pose = the design's build pose. orca_values: that campaign's ORCA replica seed (all three hands then show the same ORCA dots on a CPU-scored row).",
  "tasks": [
   {
    "hand": "3af4",
@@ -131,5 +131,78 @@
     0.0026
    ]
   }
- ]
+ ],
+ "orca": {
+  "note": "Red dots that replace the campaign seed's for a hand whose campaign did not start from ORCA (ea05: orca_minus_middle_little started from a 4-finger ORCA knockout). Same statistic as the hand's own row: G2/G4/C4 are scored on training progress at 1.8048M samples there, so these are the ORCA reference jobs' per-learner training progress at that cut (the values behind the campaign's orcaTrain, whose means they match); H5 is CPU-scored at 2.4M, so it is the ORCA replica's CPU score, as on the other hands.",
+  "tasks": [
+   {
+    "hand": "ea05",
+    "task": "G2Sphere",
+    "orca_values": [
+     0.6631,
+     0.6889,
+     0.6522,
+     0.6658,
+     0.6324,
+     0.6663,
+     0.3907,
+     0.7095
+    ],
+    "source": "ORCA reference jobs, training progress at 1.8048M"
+   },
+   {
+    "hand": "ea05",
+    "task": "G4CylinderSmall",
+    "orca_values": [
+     0.6861,
+     0.6629,
+     0.5907,
+     0.704,
+     0.6216,
+     0.699,
+     0.675,
+     0.7084
+    ],
+    "source": "ORCA reference jobs, training progress at 1.8048M"
+   },
+   {
+    "hand": "ea05",
+    "task": "C4Fidget",
+    "orca_values": [
+     0.2206,
+     0.2627,
+     0.2115,
+     0.2178,
+     0.2177,
+     0.2333,
+     0.208,
+     0.2154,
+     0.2095,
+     0.2074,
+     0.2236,
+     0.2756,
+     0.2308,
+     0.2347,
+     0.2204,
+     0.2219
+    ],
+    "source": "ORCA reference jobs, training progress at 1.8048M"
+   },
+   {
+    "hand": "ea05",
+    "task": "H5Pinch",
+    "orca_values": [
+     0.3185,
+     0.2773,
+     0.356,
+     0.3256,
+     0.3795,
+     0.3788,
+     0.2662,
+     0.3236
+    ],
+    "source": "ORCA replica seed (keep_all_fi / astra 6.3), CPU score at 2.4M"
+   }
+  ]
+ }
 }

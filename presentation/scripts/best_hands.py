@@ -12,7 +12,8 @@ hands evolved by that model (the slide keeps one GPT-6.3 Astra hand: its best on
 For every hand it keeps the per-learner progress on each fitness and filter task, and the same task's per-learner
 values of its campaign's ORCA replica seed (the red dots, as the dashboard's "compare to" on a design page).
 <out>/extra_tasks.json adds tasks a hand's own campaign did not score, trained afterwards so the three hands shown
-large cover the same tasks (role "extra"; ORCA = the seed of a campaign that scores the task, see its "note").
+large cover the same tasks (role "extra"; ORCA = the seed of a campaign that scores the task, see its "note"), and its
+"orca" section replaces the red dots of a hand whose campaign did not start from ORCA (ea05) with real ORCA values.
 
 The pictures are Blender renders of each hand's CAD model, <out>/renders/<short id>.png (RGBA, transparent
 background), made with lineage_cover.py as in scripts/README.md; `--list` prints the chosen hands and their spec
@@ -38,9 +39,13 @@ SHORT = {"G2Sphere": "G2", "G4CylinderSmall": "G4", "C4Fidget": "C4", "H5Pinch":
 
 def load(mirror: Path, extra_file: Path | None = None) -> list[dict]:
     extra: dict[str, list[dict]] = {}
+    orca: dict[tuple[str, str], list[float]] = {}  # (hand, task) -> real ORCA dots replacing a non-ORCA seed's
     if extra_file and extra_file.exists():
-        for x in json.loads(extra_file.read_text())["tasks"]:
+        xf = json.loads(extra_file.read_text())
+        for x in xf["tasks"]:
             extra.setdefault(x["hand"], []).append(x)
+        for x in (xf.get("orca") or {}).get("tasks", []):
+            orca[(x["hand"], x["task"])] = x["orca_values"]
     hands = []
     for camp in sorted(p for p in mirror.iterdir() if (p / "campaign.json").exists()):
         if "simplify" in camp.name:
@@ -58,6 +63,9 @@ def load(mirror: Path, extra_file: Path | None = None) -> list[dict]:
                 if s.get("role") not in ("fitness", "filter") or not s.get("values"):
                     continue
                 o = (seed or {}).get("scores", {}).get(task) or {}
+                if (n["id"][-4:], task) in orca:
+                    vs = orca[(n["id"][-4:], task)]
+                    o = {"values": vs, "mean": sum(vs) / len(vs)}
                 tasks.append({"task": task, "short": SHORT.get(task, task[:2]), "role": s["role"],
                               "mean": round(s["mean"], 4), "values": [round(v, 4) for v in s["values"]],
                               "orca_mean": round(o["mean"], 4) if o.get("values") else None,
