@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Our best hand (content/03c_best_lineage.typ): the best hand's lineage replayed as a rebuild, finger by finger.
+"""Our best hand (content/03a_best_lineage_replay.typ): the best hand's lineage replayed as a rebuild, finger by finger.
 
 MuJoCo export, deterministic Blender frame evaluation, ffmpeg encode. Written by GPT-6.3 Astra (see scripts/README.md).
-Run from the replay's work folder (or set REPLAY_DIR), which holds cad/<id>/ (the four CAD builds), specs/<id>.json and
+Run from the replay's work folder (or set REPLAY_DIR), which holds cad/<id>/ (the seven CAD builds), specs/<id>.json and
 steps.json; the script writes build/ and timeline.json there. All frame intervals are zero-based and half open.
 Coordinate data in the build are metres, WXYZ.
 
@@ -26,37 +26,38 @@ SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
 # All times are integer frames. Local offsets are measured from the first pulse.
-FPS = 30       # the animation's own clock: every timing below is in these frames
-PLAY_FPS = 48  # the movie plays the same frames faster, 708 frames in 14.75 s (the slide's slot is 15 s)
-LEAD, EDIT, TURN, FINALE = 30, 138, 54, 156
-STARTS = tuple(LEAD + n * (EDIT + TURN) for n in range(3))
-HERO = STARTS[-1] + EDIT
+FPS = 48
+LEAD, FINALE, POSTER_REST = 18, 106, 6
+EDIT = (100, 94, 78, 96, 94, 54)
+TURN = (26, 26, 28, 0, 0, 0)
+STARTS = tuple(LEAD + sum(EDIT[:i]) + sum(TURN[:i]) for i in range(len(EDIT)))
+HERO = STARTS[-1] + EDIT[-1]
 N = HERO + FINALE
-PULSE_PEAK, PULSE_END, RELEASE = 10, 20, 14
-LAST_RELEASE, EXIT_FLIGHT = 31, 22
-ARRIVE, FIRST_CONTACT, LAST_CONTACT = 54, 76, 106
-SETTLE, FADE = 7, 24
-FADE_START = EDIT - FADE
-# Local morph windows. The existing middle fingertip lifts first, waits above
-# the pin during extraction and comes to rest on the assembled vault last.
-BASE_SLIDE = (47, 78)
-FORK_RESIZE = (53, 76)
-TIP_LIFT, TIP_TRAVEL, TIP_SEAT = (11, 25), (52, 94), (91, 112)
-BEAM_GROW = (49, 76)
-# Fractions of a flight. A part reaches full scale well before its pin seats.
+assert N <= 15*FPS and FINALE-POSTER_REST-1 >= 2*FPS
+PULSE_PEAK, PULSE_END = 7, 14
+SETTLE = 4
+# One cue per assembly. Lists are distal first on exit, proximal first on entry.
+RELEASES = ((10,17,24), (18,), (9,17), (10,21), (9,16,23), (7,))
+CONTACTS = ((55,63,71,80), (55,), (49,61), (52,61,69,77), (55,65,75), ())
+OUTBOUND = (15,18,15,16,16,11)
+INBOUND = (16,18,17,15,16,0)
+MORPH = ((32,58),(34,55),(25,48),(30,52),(32,55),(10,24))
+TIP_LIFT, TIP_SEAT = (7,18), (59,76)
+UNFOLD = (24,35,46)
+DOCK = (84,76,65,81,79,46)
+FADE_START = (85,77,66,82,80,46)
 PIN_CLEAR, SHRINK_FROM, SHRINK_TO = .30, .64, 1.
 TURN_RAMP = .28
-POSTER_REST = 9
-SHEET_OFFSETS = (0, PULSE_PEAK, 25, 39, 53, EDIT//2, 81, 94, 106, 114, 127, EDIT+TURN//2)
-SHEET_FRAMES = [s+offset for s in STARTS for offset in SHEET_OFFSETS]
-SHEET_FRAMES[0] = 0
-SHEET_FRAMES[-1] = HERO-1
-SHEET_FRAMES += [HERO+d for d in (12, 40, 68, 90, 116, FINALE-1)]
-KEY_FRAMES = [s + EDIT // 2 for s in STARTS] + [N - 1]
+SHEET_OFFSETS = ((7,21,34,49,67,84), (8,26,36,47,62,76), (7,20,29,41,54,65),
+                 (7,21,32,48,64,81), (7,20,32,48,61,79), (6,13,19,24,35,46))
+SHEET_FRAMES = [s+t for s,offsets in zip(STARTS,SHEET_OFFSETS) for t in offsets]
+SHEET_FRAMES += [HERO+d for d in (0,20,40,60,80,FINALE-1)]
+KEY_FRAMES = [s+d for s,d in zip(STARTS,DOCK)] + [N-1]
 
 CURL = .15
-# MuJoCo azimuth, degrees above horizontal. Unwrapped for a continuous orbit.
-VIEWS = [(-53., 11.), (45., 15.), (156., 10.), (251., 11.)]
+RING_VIEW = (-157., 10.)
+VIEWS = [(-53., 11.), (45., 15.), (-43., 12.), RING_VIEW, RING_VIEW, RING_VIEW, (-294., 13.)]
+
 CAM_DISTANCE = .58
 LOOK = [0., 0., .09]
 VIEW_HEIGHT = .260
@@ -99,11 +100,13 @@ def ease_turn(x):
 def view(k):
     a, e = VIEWS[0]
     for i, start in enumerate(STARTS):
-        t = k - start - EDIT
+        t = k - start - EDIT[i]
         if t <= 0:
             break
+        if i < len(STARTS)-1 and not TURN[i]:
+            continue
         b, f = VIEWS[i+1]
-        u = ease_turn(t / (TURN if i < 2 else FINALE - POSTER_REST - 1))
+        u = ease_turn(t / (TURN[i] if i < len(STARTS)-1 else FINALE - POSTER_REST - 1))
         a, e = a + u*(b-a), e + u*(f-e)
     return [*LOOK, CAM_DISTANCE, a, -e, VFOV]
 
@@ -113,17 +116,22 @@ def timing(hands, edits):
         return dict(frame=f, seconds=round(f / FPS, 6))
     steps = []
     for i, (e, s) in enumerate(zip(edits, STARTS)):
+        contact = min(CONTACTS[i]) if CONTACTS[i] else MORPH[i][1]
         step = dict(parent=hands[i]['id'], child=hands[i+1]['id'], digit=hands[i+1]['digit'],
-                    x_orca=hands[i+1]['x_orca'], start=at(s), first_release=at(s+RELEASE),
-                    parts_off=at(s+LAST_RELEASE+EXIT_FLIGHT), arrival_start=at(s+ARRIVE),
-                    first_contact=at(s+FIRST_CONTACT), dock=at(s+LAST_CONTACT+SETTLE),
-                    fade_start=at(s+FADE_START), end=at(s+EDIT),
+                    x_orca=hands[i+1]['x_orca'], start=at(s), first_release=at(s+min(RELEASES[i])),
+                    parts_off=at(s+max(RELEASES[i])+OUTBOUND[i]),
+                    arrival_start=at(s+(contact-INBOUND[i] if CONTACTS[i] else MORPH[i][0])),
+                    first_contact=at(s+contact), dock=at(s+DOCK[i]),
+                    fade_start=at(s+FADE_START[i]), end=at(s+EDIT[i]),
                     releases={p: at(s+t) for p,t in e['release'].items()},
                     contacts={p: at(s+t) for p,t in e['contact'].items()})
+        if i==5:
+            step['coupled_motion']=[at(s+t) for t in UNFOLD]
+
         steps.append(step)
     return dict(fps=FPS, frames=N, duration_s=N/FPS, end_exclusive=True,
                 initial=hands[0]['id'], steps=steps,
-                turns=[dict(start=at(s+EDIT), end=at(t)) for s,t in zip(STARTS,STARTS[1:])],
+                turns=[dict(start=at(s+d), end=at(t)) for s,d,t in zip(STARTS,EDIT,STARTS[1:]) if s+d<t],
                 final_hold=dict(hand=hands[-1]['id'],start=at(HERO),
                                 poster=at(N-POSTER_REST-1),last_frame=at(N-1),end=at(N)))
 
@@ -141,7 +149,23 @@ def role_of(p, digits):
     item = links[j]
     def axis(row):
         return row['joint'].get('axis_deg',0) % 180
-    if j == len(links)-1:
+    if digit=='little' and links[0]['joint'].get('axis_deg')==90:
+        if j==0:
+            tag='sweep'
+        elif j==1:
+            tag='elbow.'+str(axis(item))
+        else:
+            tag=('shoe' if len(links)==3 else 'scoop')+str(j)
+    elif digit=='ring':
+        if j==0:
+            tag='carrier'
+        elif len(links)==3:
+            tag='stock.'+str(j)
+        elif links[2].get('material')=='rubber':
+            tag={1:'pitch',2:'trough',3:'tip'}[j]
+        else:
+            tag={1:'steer',2:'drop',3:'jaw'}[j]
+    elif j == len(links)-1:
         # A normal tip survives renumbering. A rubber shoe or steering foot
         # with a different joint is a new end effector.
         tag = f"tip.{item.get('material','normal')}.{axis(item)}"
@@ -156,7 +180,7 @@ def role_of(p, digits):
     return '.'.join([digit,tag,*cover])
 
 
-def hand_data(h):
+def hand_data(h, motion=None):
     import numpy as np
     import mujoco as mj
     from scipy.spatial.transform import Rotation
@@ -207,6 +231,32 @@ def hand_data(h):
                             volume=p['volume_mm3'], verts=v, faces=tri.copy(), pos=anchor,
                             R=R, layout={k:x for k,x in l.items() if k not in ('place','mesh','name','body','geom')})
     print(h, len(parts),'parts. Flange centre (mm)', origin*1000,flush=True)
+    if motion is not None:
+        # Run the actual child through one excursion of its coupled hinge.
+        # Apply each rigid body delta to the pin-space CAD frame.
+        driver,tip=d.joint('ring_flex3'),d.joint('ring_flex4')
+        gain=m.equality('couple_ring_flex4').data[1]
+        base=driver.qpos[0]
+        home=tip.qpos[0]
+        assert abs(gain*base-home)<1e-5
+        peak=min(m.joint('ring_flex3').range[1],m.joint('ring_flex4').range[0]/gain)
+        home_x,home_R=d.xpos.copy(),d.xmat.copy()
+        a,b,c=UNFOLD
+        for t in range(a+1,c):
+            u=span(t,a,b)-span(t,b,c)
+            driver.qpos[0]=base+(peak-base)*u
+            tip.qpos[0]=gain*driver.qpos[0]
+            mj.mj_forward(m,d)
+            frame=motion[str(t)]={}
+            for part in result.values():
+                name=part['name']
+                if not name.startswith(('ring_link3','ring_link4')):
+                    continue
+                idx=m.geom_bodyid[m.geom('cad_'+name).id]
+                delta=d.xmat[idx].reshape(3,3)@home_R[idx].reshape(3,3).T
+                pos=axes.T@(d.xpos[idx]+delta@(origin+axes@part['pos']-home_x[idx])-origin)
+                R=axes.T@delta@axes@part['R']
+                frame[name]=[pos.tolist(),np.roll(Rotation.from_matrix(R).as_quat(),1).tolist()]
     return result
 
 
@@ -239,9 +289,23 @@ def order(name):
     return 2*int(name.split('_link')[1].split('_')[0]) + int(name.endswith('_cover'))
 
 
-def schedule(names, first, last, reverse=False):
-    names = sorted(names,key=order,reverse=reverse)
-    return {n:round(first+(last-first)*i/max(1,len(names)-1)) for i,n in enumerate(names)}
+def carrier(name,i,incoming):
+    # Move shells with their cores. Bring in both fixed halves of the arch
+    # and the short upturned shoe as single rigid subassemblies.
+    core=name.removesuffix('_cover')
+    if incoming and i==1:
+        return 'middle_link2'
+    if incoming and i==2 and core=='little_link4':
+        return 'little_link3'
+    return core
+
+
+def schedule(names,i,incoming):
+    cues=(CONTACTS if incoming else RELEASES)[i]
+    groups={name:carrier(name,i,incoming) for name in names}
+    keys=sorted(set(groups.values()),key=order,reverse=not incoming)
+    assert len(keys)==len(cues), (keys,cues)
+    return {n:cues[keys.index(k)] for n,k in groups.items()}
 
 
 def export():
@@ -252,9 +316,9 @@ def export():
     hands = read(ROOT/'steps.json')['hands']
     assert len(hands)==len(STARTS)+1
     meshes, states, edits, diffs = {}, [], [], []
-    prev = {}
+    prev, motion = {}, {}
     for i,h in enumerate(hands):
-        curr = hand_data(h['id'])
+        curr = hand_data(h['id'], motion if i==len(hands)-1 else None)
         state, kept, changed, checks = {}, [], {}, []
         removed = [p['name'] for r,p in prev.items() if r not in curr]
         added = [p['name'] for r,p in curr.items() if r not in prev]
@@ -292,8 +356,8 @@ def export():
                               removed=removed,added=added,changed_in_place=changed,
                               measurements=checks,reassigned_names=reassigned))
             edits.append(dict(digit=h['digit'],changed=changed,
-                              release=schedule(removed,RELEASE,LAST_RELEASE,True),
-                              contact=schedule(added,FIRST_CONTACT,LAST_CONTACT)))
+                              release=schedule(removed,i-1,False),
+                              contact=schedule(added,i-1,True)))
         states.append(state)
         prev = curr
     write(BUILD/'diff.json', diffs)
@@ -319,7 +383,7 @@ def export():
     # analytically below and has no dependency on a preceding render range.
     deck.save_anim(BUILD,[[p['pos'] for p in data.values()]],[[p['quat'] for p in data.values()]],
                    [view(0)],FPS,list(data))
-    write(BUILD/'replay.json',dict(parts=data,states=states,edits=edits))
+    write(BUILD/'replay.json',dict(parts=data,states=states,edits=edits,motion=motion))
 
 
 # ----- Blender. Each frame is a pure evaluation of k. ------------------------
@@ -344,7 +408,10 @@ def prepare_morph(obj, parent, old, new):
     obj.data.vertices.foreach_get('co',pts)
     pts = pts.reshape(-1,3)*1000
     z = pts[:,2]
-    if a['kind']=='base':
+    if a['kind']=='palm':
+        v=np.array([v.co[:] for v in parent.data.vertices])*1000
+        pts[:]=(pts-pts.min(0))*np.ptp(v,axis=0)/np.ptp(pts,axis=0)+v.min(0)
+    elif a['kind']=='base':
         ra,rb = a['hinge']['radius'], b['hinge']['radius']
         pts[:,0] *= ra/rb
         pts[:,1] *= a['hinge']['extent']/b['hinge']['extent']
@@ -359,7 +426,7 @@ def prepare_morph(obj, parent, old, new):
         z[:] = np.interp(z,stations(b),stations(a))
     elif a['kind']=='cover':
         z[:] = np.interp(z,[b['start'],b['stop']],[a['start'],a['stop']])
-    elif 'cap' in a:
+    elif a.get('cap') and b.get('cap'):
         z[:] += (a['cap']['start']-b['cap']['start'])*np.clip(z/b['cap']['start'],0,1)
     # The local closest-surface solve takes up the remaining hinge, sleeve
     # and thickness changes. Constrain the fit to avoid folding across holes.
@@ -386,18 +453,18 @@ def pick_path(name, digit, incoming, q, info, camrot):
     cover = l['kind']=='cover'
     # Split shells and structural links into two slightly fanned paths.
     if digit=='little':
-        reach = .117 if incoming else .121
-        height = (.010 + .015*j) if not incoming else (.014 - .010*(j-1))
+        reach = .096 if incoming else .104
+        height = (.006 + .008*j) if not incoming else (.014 - .010*(j-1))
         depth = .015
     elif digit=='middle':
         # The old span passes below the parked tip as it clears the fork.
-        reach, height, depth = .166, (.014 if j==2 else -.006) if incoming else -.047, .064
+        reach, height, depth = .145, -.018 if incoming else -.047, .048
     else:
         reach = (.129 if j<=2 else .114 if j==3 else .098) if incoming else .135
-        height = .013 if not incoming else .016 if j==1 else -.017
+        height = (.012 if j<4 else -.024) if not incoming else (.018 if j<3 else -.008 if j==3 else -.025)
         depth = .036
     if cover:
-        height += .013 if (not incoming or j<3) else -.008
+        height += .013 if j<3 else -.012
     travel = side*reach*right + height*up + depth*front
     # Initial clearance is a short pull along the hinge pin, or along the
     # local +Z of a cap. The offset dies away as parts fan into the free side.
@@ -436,6 +503,7 @@ class Replay:
         from mathutils import Vector,Quaternion
         self.deck = deck
         rig = read(BUILD/'replay.json')
+        self.motion=rig['motion']
         self.parts, self.states, self.edits = rig['parts'],rig['states'],rig['edits']
         # Zero frames invokes the actual deck scene builder without entering
         # its animation loop. This imports the same OBJ smoothing, styled
@@ -503,19 +571,15 @@ class Replay:
             self.keys[key].value=0.
         self.light(key,weight)
 
-    def morph(self,src,dst,t,weight):
+    def morph(self,src,dst,i,t,weight):
         from mathutils import Vector
         n = self.parts[src]['name']
         lift = 0.
-        if n=='little_base':
-            u = span(t,*BASE_SLIDE)
-        elif n.startswith('ring'):
-            u = span(t,*BEAM_GROW)
-        elif n=='middle_link1':
-            u = span(t,*FORK_RESIZE)
-        else:
-            u = span(t,*TIP_TRAVEL)
-            lift = .011*(span(t,*TIP_LIFT)-span(t,*TIP_SEAT))
+        u=span(t,*MORPH[i])
+        if i==1 and n.startswith('middle_link3'):
+            u=span(t,*TIP_SEAT)
+            lift=.011*(span(t,*TIP_LIFT)-u)
+
         # Keep the exact original triangulation until the deformation starts.
         # Transfer to the registered shape key in the same pin frame.
         key = src if u==0 else dst
@@ -527,7 +591,7 @@ class Replay:
             self.keys[dst].value=1-u
             obj.rotation_quaternion=q.slerp(w,u)
             obj.location=p.lerp(r,u)
-            if n=='little_base':
+            if n=='little_base' and i==0:
                 obj.location += Vector((.013,0.,.006))*math.sin(math.pi*u)
         if lift:
             obj.location.z += lift
@@ -542,7 +606,7 @@ class Replay:
         cam.data.shift_y=BASE_Y-.5-base.y/base.z*CAM_DISTANCE/VIEW_HEIGHT
         for obj in self.objects.values():
             obj.hide_render=True
-        i=sum(k>=s+EDIT for s in STARTS)
+        i=sum(k>=s+d for s,d in zip(STARTS,EDIT))
         if i==len(STARTS) or k<STARTS[i]:
             for key in self.states[i].values():
                 self.place(key)
@@ -551,31 +615,44 @@ class Replay:
         e=self.edits[i]
         before,after=self.states[i:i+2]
         pulse=span(t,0,PULSE_PEAK)*(1.52-.59*span(t,PULSE_PEAK,PULSE_END))
-        glow=1-span(t,FADE_START,EDIT)
+        glow=1-span(t,FADE_START[i],EDIT[i])
         for name,key in before.items():
             if name in e['release']:
                 age=t-e['release'][name]
                 if age<0:
                     self.place(key,pulse)
-                elif age<EXIT_FLIGHT:
-                    self.fly(key,name,e['digit'],False,rot,age,EXIT_FLIGHT,pulse)
+                elif age<OUTBOUND[i]:
+                    self.fly(i,before,name,False,rot,age,OUTBOUND[i],pulse)
             elif name in e['changed']:
-                self.morph(key,after[e['changed'][name]],t,WEAK*span(t,0,PULSE_PEAK)*glow)
+                self.morph(key,after[e['changed'][name]],i,t,WEAK*span(t,0,PULSE_PEAK)*glow)
             else:
                 assert key==after[name]
                 self.place(key)
         for name,contact in e['contact'].items():
             until=contact-t
-            if until < FIRST_CONTACT-ARRIVE:
+            if until < INBOUND[i]:
                 strength=WEAK if name.startswith('palm_') else 1.
-                self.fly(after[name],name,e['digit'],True,rot,until,FIRST_CONTACT-ARRIVE,strength*glow)
+                self.fly(i,after,name,True,rot,until,INBOUND[i],strength*glow)
+        if i==5:
+            for name,(pos,quat) in self.motion.get(str(t),{}).items():
+                obj=self.objects[after[name]]
+                obj.location=pos
+                obj.rotation_quaternion=quat
 
-    def fly(self,key,name,digit,incoming,rot,age,duration,weight):
+    def fly(self,i,state,name,incoming,rot,age,duration,weight):
+        key=state[name]
         drive,lead,scale=flight(age,duration)
         if scale<=0:
             return
-        travel,initial=pick_path(name,digit,incoming,self.pose[key][1],self.parts[key],rot)
-        self.place(key,weight,travel*drive+initial*lead,scale)
+        # Keep a whole subassembly together even during its scale ramp.
+        group=carrier(name,i,incoming)
+        leader=state[group] if group in self.edits[i]['contact' if incoming else 'release'] else key
+        pos,q,c=self.pose[leader]
+        part=self.parts[leader]
+        travel,initial=pick_path(part['name'],self.edits[i]['digit'],incoming,q,part,rot)
+        p,w,v=self.pose[key]
+        correction=(pos+q@c-p-w@v)*(1-scale)
+        self.place(key,weight,travel*drive+initial*lead+correction,scale)
 
 
 def ranges(spec):
@@ -614,9 +691,9 @@ def encode(out):
     w,h=size
     # Explicit numbered sequence and frame count protect parallel renders
     # against a missed range or stale PNGs left by a longer edit.
-    subprocess.run([os.getenv('FFMPEG','ffmpeg'),'-y','-loglevel','error','-xerror','-framerate',str(PLAY_FPS),
+    subprocess.run([os.getenv('FFMPEG','ffmpeg'),'-y','-loglevel','error','-xerror','-framerate',str(FPS),
                     '-start_number','0','-i',str(folder/'f%05d.png'),'-filter_complex',
-                    f'color=black:s={w}x{h}:r={PLAY_FPS}[bg];[bg][0:v]overlay=shortest=1,setsar=1,format=yuv420p',
+                    f'color=black:s={w}x{h}:r={FPS}[bg];[bg][0:v]overlay=shortest=1,setsar=1,format=yuv420p',
                     '-frames:v',str(N),'-c:v','libx264','-crf','18','-preset','slow',
                     '-movflags','+faststart',str(out)],check=True)
 
@@ -650,9 +727,6 @@ def sheet(folder):
             black=Image.new('RGB',im.size,'black')
             black.paste(im,(0,0),im.getchannel('A'))
         key=k in KEY_FRAMES
-        if key:
-            assert black.size==(960,540)
-            black.save(out/f'key_{KEY_FRAMES.index(k)+1}.png')
         x,y=(i%columns)*(w+gap),(i//columns)*(h+gap)
         board.paste(black.resize((w,h),Image.Resampling.LANCZOS),(x,y))
         draw.text((x+14,y+h-17),f'{k/FPS:05.2f} s',font=timeface,anchor='lm',

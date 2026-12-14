@@ -445,35 +445,41 @@ Local preview frames: `blender -b -P $P/scripts/case_opening.py -- $P/figures/ca
 --width 640 --height 360` takes about 10 min on an M1. Poster: `ffmpeg -ss 12 -i case_opening.mp4 -frames:v 1 poster.png`.
 `*.frames/`, the `.wav` files and the clip are not committed.
 
-## `best_lineage_replay.py`: the lineage replay on "Our best hand" (`figures/best_lineage/`, Patrik)
+## `best_lineage_replay.py`: the lineage replay "How our best hand evolved" (`figures/best_lineage/`, Patrik)
 
-`figures/best_lineage/our_best_hand.mp4` (14.75 s, 1920×1080, 48 fps, no text): the best hand's lineage as a rebuild on
-one fixed mount. Campaign `20261211-2228-orca_replica_astra_6_3_n`, fitness vs ORCA from the dashboard (CPU scoring,
-8 learners per task):
+`figures/best_lineage/our_best_hand.mp4` (15.0 s, 1920×1080, 48 fps, 720 frames, no text): the best hand's lineage as
+a rebuild on one fixed mount. Slide: `content/03a_best_lineage_replay.typ`, right after the case-opening reel. Campaign
+`20261211-2228-orca_replica_astra_6_3_n`, fitness vs ORCA from the dashboard (CPU scoring, 8 learners per task):
 
 | Step | Design | × ORCA | What changes |
 |---|---|---|---|
 | start | `76e4` (seed, evolve's ORCA replica) | 1.07 | |
-| 1 | `0792` | 1.50 | little finger: a two-link arm off the palm that sweeps under the object, with a contact shoe |
-| 2 | `915a` | 1.88 | middle finger: folded back 30° over a vaulted first link |
-| 3 | `3af4` | 2.22 | ring finger: a 53 mm beam, a bent shin and a return foot |
+| 1 | `0792` Sidewinder | 1.50 | little finger: a two-link arm off the palm that sweeps under the object, with a contact shoe |
+| 2 | `915a` Bowbridge | 1.88 | middle finger: folded back 30° over a vaulted first link |
+| 3 | `49b5` Scoopwing | 1.85 | little finger again: arm moved in, 3 → 4 links, angled elbow (accepted as V2 Stick specialist) |
+| 4 | `51bd` Gantry ring | 2.06 | ring finger: 3 → 4 links, two steering hinges on top, a 60 mm drop and a 63 mm jaw |
+| 5 | `917d` Swingpocket | 2.32 | ring finger again: a 46 mm pitch link and a steered 28 + 23 mm trough |
+| 6 | `92d9` Peelback | 2.42 | ring finger tip: no longer fixed, coupled to the steering joint, unfolds from hook to straight |
+
+`92d9` has the campaign's highest score but was not accepted over `917d` (+0.08, p = 0.22). The first version of this
+figure (14 Dec morning, in git history) showed the then-best hand `3af4`: `76e4` → `0792` → `915a` → `3af4` (2.22×).
 
 Per step the old finger's parts turn red, come off tip first and shrink away; the new parts fly in and dock base first;
-the red fades. Parts that only move or change shape (finger bases, a first link, the extra palm support of step 1) morph
-in place with a weaker tint. The view turns between steps so that each edit faces the camera, and the best hand turns
-95° at the end. The script finds the changed parts itself: it compares the four CAD builds part by part (volume, CAD
-parameters, mesh extent, posed anchor) and keeps identical parts as one fixed mesh.
+the red fades. Parts that only move or change shape (finger bases, first links, the palm support of steps 1 and 3) morph
+in place with a weaker tint. The view turns before steps 2, 3 and 4; the three ring-finger steps share one view, and
+step 6 shows the new joint unfolding once. The finished hand turns at the end. The script finds the changed parts
+itself: it compares the CAD builds part by part (volume, CAD parameters, mesh extent, posed anchor) and keeps identical
+parts as one fixed mesh.
 
 `figures/best_lineage/index.html` plays the movie and adds the captions (step names, scores, one line per edit) from
 the frame cues at its top; `?static` holds the last frame and `?t=<seconds>` any moment. `poster.jpg` is a screenshot
 of `?static` at 2400×1056.
 
-Written by GPT-6.3 Astra (script and caption page, in two time-boxed stages) and rendered on a laptop GPU (RTX 5080,
-OptiX, 64 samples, about 7 min). It was rendered for 30 fps (23.6 s) and is encoded at 48 fps to fit a 15 s slot
-(`PLAY_FPS`). Inputs, in a work folder outside git: `cad/<id>/` for the four designs, built on Brev from each design's
-`spec.json` with evolve (`uv run --frozen --no-sync python -m evolve.design.build.cad <spec.json> -o cad/<id>`; rewrite
-the absolute mesh paths in `model_cad.xml` after copying), the same specs as `specs/<id>.json`, and `steps.json` (the
-table above as `{"hands": [{"id", "x_orca", "digit", "change"}, ...]}`).
+Written by GPT-6.3 Astra (script and caption page, time-boxed) and rendered on a laptop GPU (RTX 5080, OptiX, 64
+samples, 0.65 s per frame, 8 min). Inputs, in a work folder outside git: `cad/<id>/` for the seven designs, built on
+Brev from each design's `spec.json` with evolve (`uv run --frozen --no-sync python -m evolve.design.build.cad
+<spec.json> -o cad/<id>`; rewrite the absolute mesh paths in `model_cad.xml` after copying), the same specs as
+`specs/<id>.json`, and `steps.json` (the table above as `{"hands": [{"id", "x_orca", "digit", "change"}, ...]}`).
 
 ```sh
 cd <work folder>                                   # or REPLAY_DIR=<work folder>
@@ -482,8 +488,8 @@ blender --factory-startup -b --python-exit-code 1 -P $P/scripts/best_lineage_rep
   render our_best_hand.mp4 --width 1920 --height 1080 --samples 64 --device gpu
 ```
 
-`--frames a:b` renders a range (frames land in `our_best_hand.frames/`), `--encode-only` joins them; a 960×540,
-16-sample preview takes about 2 min.
+`--frames a:b` renders a range (frames land in `our_best_hand.frames/`), `--encode-only` joins them. On Brev one lane
+on an H100 takes 1.7 s per frame (CPU-bound), so it only pays with several lanes.
 
 ## Behaviour-cloning slides (`content/02c_behavior_cloning.typ`, Patrik)
 

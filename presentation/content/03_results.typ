@@ -49,6 +49,9 @@
   )))
 ]
 
+// How that hand came about: its lineage replayed as a rebuild (Patrik, content/03a_best_lineage_replay.typ).
+#include "03a_best_lineage_replay.typ"
+
 // The same two tasks as the POMDAR slide (ORCA's PPO fails H5 Pinch), now with the best hand: a successful episode per task,
 // rendered with the ORCA clips' cameras, the hand from its CAD build (scripts/README.md, policy_rollout.py).
 // 92d9 pulls the rod through in 3.7 s (ORCA: 0.33 of the way; every one of 92d9's 160 scoring episodes succeeds,

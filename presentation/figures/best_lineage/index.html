@@ -8,10 +8,10 @@
   :root { --cm: calc(100vw / 25.7); --em: calc(var(--cm) * 16.5 / 28.3465); --muted: #969696; }
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Inter, system-ui, sans-serif; }
   video { position: absolute; display: block; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-  /* From 16:9 to 2:1 the contained movie uses the entire height. Its bottom 19% is clear. */
+  /* From 16:9 to 2.27:1 the contained movie uses the entire height. Its bottom 19% is clear. */
   #edit, #steps { position: absolute; color: white; line-height: 1; white-space: nowrap; text-align: center; }
   #edit { top: 84.5%; transform: translateY(-50%); width: 100%; font-size: calc(0.8 * var(--em)); }
-  #steps { inset: 88% 9% 1.4%; display: grid; grid-template-columns: repeat(4, 1fr);
+  #steps { inset: 88% 1% 1.4%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.45fr);
            padding: 0; margin: 0; list-style: none; }
   li { position: relative; display: grid; grid-template-rows: 40% 60%; align-items: center; }
   li + li::before { content: "→"; position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%);
@@ -29,23 +29,32 @@
   <li><span class="name">ORCA replica</span><span class="score">1.07×</span></li>
   <li class="future"><span class="name">Little finger</span><span class="score">1.50×</span></li>
   <li class="future"><span class="name">Middle finger</span><span class="score">1.88×</span></li>
-  <li class="future"><span class="name">Ring finger</span><span class="score">2.22 × ORCA</span></li>
+  <li class="future"><span class="name">Little finger</span><span class="score">1.85×</span></li>
+  <li class="future"><span class="name">Ring finger</span><span class="score">2.06×</span></li>
+  <li class="future"><span class="name">Ring finger</span><span class="score">2.32×</span></li>
+  <li class="future"><span class="name">Ring finger</span><span class="score">2.42 × ORCA</span></li>
 </ol>
 <script>
 // Caption cues from timeline.json, in zero-based video frames. End is exclusive.
 const TIMELINE = {
-  fps: 48, // 708 frames rendered for 30 fps, encoded at 48 fps: 14.75 s
-  steps: [
-    { start: 30,  dock: 143, fade_start: 144, end: 168 },
-    { start: 222, dock: 335, fade_start: 336, end: 360 },
-    { start: 414, dock: 527, fade_start: 528, end: 552 }
+  "fps": 48,
+  "steps": [
+    { "start": 18, "dock": 102, "fade_start": 103, "end": 118 },
+    { "start": 144, "dock": 220, "fade_start": 221, "end": 238 },
+    { "start": 264, "dock": 329, "fade_start": 330, "end": 342 },
+    { "start": 370, "dock": 451, "fade_start": 452, "end": 466 },
+    { "start": 466, "dock": 545, "fade_start": 546, "end": 560 },
+    { "start": 560, "dock": 606, "fade_start": 606, "end": 614 }
   ],
-  final_hold: { start: 552, last_frame: 707 }
+  "final_hold": { "start": 614, "last_frame": 719 }
 };
 const lines = [
   "Little finger: sweeping arm and contact shoe",
   "Middle finger: folded back over an arch",
-  "Ring finger: long beam with a foot"
+  "Little finger: inset arm and angled elbow",
+  "Ring finger: overhead hinges and a long jaw",
+  "Ring finger: pitch link and steered trough",
+  "Ring finger: the tip now unfolds"
 ];
 const v = document.getElementById("v"), edit = document.getElementById("edit");
 const steps = document.getElementById("steps");
