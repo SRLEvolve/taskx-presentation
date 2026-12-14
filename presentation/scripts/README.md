@@ -545,3 +545,25 @@ uv run --with pillow python -I $P/scripts/crazy_hands.py $P/figures/best_hands $
 ```
 
 Poster: the same Chrome call as for the best hands, on `figures/crazy_hands/index.html?static`, then `posters_to_jpg.py`.
+
+## `embedding_pipeline.py` and `embedding_blender.py`: the two embedding backup slides
+
+`content/05b_embedding_pipeline.typ` ("From hand to embedding", "How the encoder is trained") shows ORCA going through
+the v2 Tree VAE (run `final_abde_v2_l64_g20/s0`). `figures/embedding_pipeline/orca.json` holds the real model outputs
+(encoding, decoding, property prediction, z = mean), made on Brev by `taskx-astra-analysis/idea2/vae_v2/slide_pipeline_export.py`
+(`enc` stage with torch, `geo` stage with mujoco + evolve).
+
+- `embedding_pipeline.py` draws `tree.png` (joint types coloured as in the slide legend) and `latent.png` (the 64
+  numbers): `uv run --no-project --with matplotlib python scripts/embedding_pipeline.py`.
+- `embedding_blender.py` renders the three training pictures from ORCA's CAD build in the cover's materials. `export`
+  writes the CAD at the zero pose in the design's frame (rigid fit of the CAD's digit bases and tips onto the spec's;
+  residual 0.0 mm for ORCA); `render --mode tree|sdf|props` draws the tree rods, the palm's 5 × 5 × 4 SDF grid or the
+  property boxes. Rendered on Brev's CPU worker (2026-12-14), then scaled to 900 px tall WebP:
+
+```sh
+W=/data/oliver/cad-render/emb; BL=~/lschen_pomdar/tools/blender-5.3.1-linux-x64/blender
+/data/oliver/cad-render/evolve/.venv/bin/python -I embedding_blender.py export /data/oliver/cad-render/out/orca $W/obj --json orca.json
+for m in tree sdf props; do
+  env CUDA_VISIBLE_DEVICES= $BL -b -t 32 -P embedding_blender.py -- render $W/obj/hand.obj orca.json $W/$m.png --mode $m --samples 64 --device cpu
+done
+```
