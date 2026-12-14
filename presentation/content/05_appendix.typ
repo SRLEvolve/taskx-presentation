@@ -3,25 +3,25 @@
 
 #section-slide[A][Appendix]
 
-// OWNER: Nelson (+ Andreas). Shown only if the live demo (03d_demo.typ) fails.
-// TODO(Nelson): a video of the real hand doing the task.
-#slide[
-  = Demo (backup)
+// // OWNER: Nelson (+ Andreas). Shown only if the live demo (03d_demo.typ) fails.
+// // TODO(Nelson): a video of the real hand doing the task.
+// #slide[
+//   = Demo (backup)
 
-  #placeholder(height: 1fr)[Video: physical hand on the task (To be recorded)]
-]
+//   #placeholder(height: 1fr)[Video: physical hand on the task (To be recorded)]
+// ]
 
-// OWNER: Ben. Moved here from the results (2026-12-13).
-#slide[
-  = How good can it get?
+// // OWNER: Ben. Moved here from the results (2026-12-13).
+// #slide[
+//   = How good can it get?
 
-  // TODO(Ben): fitness relative to ORCA (= 1.0) of the best hands per task (G2, G4, C4, H5),
-  // e.g. the 6.3 Astra campaign at ~2.2. Chart rather than table if it reads better.
-  #placeholder(height: 1fr)[
-    Best fitness per task vs ORCA \
-    Show of the specialist here if there is time
-  ]
-]
+//   // TODO(Ben): fitness relative to ORCA (= 1.0) of the best hands per task (G2, G4, C4, H5),
+//   // e.g. the 6.3 Astra campaign at ~2.2. Chart rather than table if it reads better.
+//   #placeholder(height: 1fr)[
+//     Best fitness per task vs ORCA \
+//     Show of the specialist here if there is time
+//   ]
+// ]
 
 // OWNER: Oliver. The agents started naming their hands, unprompted. Origin (8 Dec, campaign 20261208-0926, agent
 // evolver-20261208-1828-g4s1c1-6f45, events lines 27-30): a pose-only proposal was refused ("patch must be a non-empty
@@ -34,7 +34,9 @@
 #slide[
   = The agents started naming their hands
 
-  #speaker-notes("Nobody asked for names. It started as a workaround: an agent wanted to submit a change that touched no part of the hand, the pipeline refused an empty change, so it replaced the hand's name instead. Names stayed boring, orca_xhand_ulnar_pair, until Astra 6.3. Its first creative agent wrote 'Positioning the Sidewinder linkage' and renamed its hand sidewinder. Every hand after that got a name like this.")
+  #speaker-notes(
+    "Nobody asked for names. It started as a workaround: an agent wanted to submit a change that touched no part of the hand, the pipeline refused an empty change, so it replaced the hand's name instead. Names stayed boring, orca_xhand_ulnar_pair, until Astra 6.3. Its first creative agent wrote 'Positioning the Sidewinder linkage' and renamed its hand sidewinder. Every hand after that got a name like this.",
+  )
 
   #grid(
     columns: (auto, 1fr),
@@ -47,6 +49,7 @@
       image("../figures/naming/sidewinder_parent.png", height: 5cm),
       text(size: 1.4em, fill: muted)[→],
       image("../figures/naming/sidewinder.png", height: 5cm),
+
       text(size: 0.7em, fill: muted)[ORCA], [], text(size: 0.7em, weight: "bold")[Sidewinder],
     ),
     {
